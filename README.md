@@ -42,7 +42,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for pull request checks and context file
 
 | Path | Purpose |
 | --- | --- |
-| `src/SoloVault/`, `tests/SoloVault.Tests/` | Scaffold library and tests until Epic E1 defines Cli/Core/Azure (or simpler) |
+| `src/SoloVault/`, `tests/SoloVault.Tests/` | Product library (`SoloVault.Manifest`, slice R1); CLI host not yet |
 | `specs/` | Epic roadmaps; Spec Kit feature work when initialised |
 | `docs/` | Product and stack documentation |
 | `adr/` | Architectural decision records |

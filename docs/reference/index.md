@@ -7,8 +7,8 @@ permalink: /reference
 
 # Reference
 
-Technical reference for repository configuration and the `sv` CLI. Content will expand when the manifest schema and commands are specified in Epic E1.
+Technical reference for repository configuration and the `sv` CLI. The `solo-vault.json` contract is normative for slice R1. CLI command reference will expand when Epic E1 ships the host.
 
 ## Pages
 
-- [Repository manifest](repository-manifest.md) - intended committed configuration shape (schema TBD)
+- [Repository manifest](repository-manifest.md) - normative `solo-vault.json` contract for slice R1

@@ -19,7 +19,7 @@ The first delivery is **Epic E1** (`sv run`): clone a repo, sign in to Azure, an
 
 ## Technology direction (headline)
 
-[`SoloVault.slnx`](SoloVault.slnx) already ships a minimal `SoloVault` library and `SoloVault.Tests` scaffold. Epic E1 specify work may replace that with projects such as `SoloVault.Cli`, `SoloVault.Core`, and `SoloVault.Azure` (or a simpler split). Exact layout is decided at specify time, not in this roadmap. Testing defaults: xUnit v3, NSubstitute where needed, built-in asserts; unit tests must not require real Azure credentials.
+[`SoloVault.slnx`](SoloVault.slnx) ships a `SoloVault` library with the R1 manifest reader (`SoloVault.Manifest`) and `SoloVault.Tests`. Epic E1 may add projects such as `SoloVault.Cli`, `SoloVault.Core`, and `SoloVault.Azure` (or a simpler split). Exact CLI layout is decided at specify time, not in this roadmap. Testing defaults: xUnit v3, NSubstitute where needed, built-in asserts; unit tests must not require real Azure credentials.
 
 ## Epics
 
@@ -27,6 +27,8 @@ The first delivery is **Epic E1** (`sv run`): clone a repo, sign in to Azure, an
 |------|------|--------|------------|--------|-------------|
 | E1 | `sv run` (MVP) | Prove clone → `az login` → `sv run <cmd>` with secrets only in the child process | - | planned | [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md) |
 | E2 | CLI operations | Secondary commands (`doctor`, `set`, `list`, `init`, profiles, vault discovery, then lower-priority `get`, `sync`, `env`) after the MVP foundation exists | E1 (at minimum slice R2; several slices also need R1 and/or R4) | planned | [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) |
+
+On GitHub, open pull requests for epic work use milestones [**E1: sv run (MVP)**](https://github.com/markheydon/solo-vault/milestone/1) and [**E2: CLI operations**](https://github.com/markheydon/solo-vault/milestone/2) (see [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md)). Tracking issues are optional until slice specify work needs them.
 
 Epic **E2** is not required for the MVP success criterion. Specify its slices only after the dependencies named in each epic roadmap are **done**.
 
@@ -59,3 +61,4 @@ Do not open new slices for the following without an explicit scope change:
 |------|--------|
 | 2026-12-01 | Initial product roadmap decomposition (root + epics E1, E2) |
 | 2026-12-01 | Epic E2 slices R12–R14 (`sv doctor`, `sv init`, profiles); `sv get` lower product priority |
+| 2026-12-01 | Slice R1 repository manifest (library reader and normative `solo-vault.json` contract) |

@@ -1,50 +1,101 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: (unratified template) → 1.0.0
+- Modified principles: N/A (initial ratification from template placeholders)
+- Added sections: Core Principles (5), Additional Constraints, Development Workflow, Governance
+- Removed sections: none
+- Follow-up TODOs: none
+-->
+# Solo Vault Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Secrets Safety (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Secret values MUST NOT appear in git, logs, serialised output, exception messages, telemetry, or
+user-facing diagnostics unless an explicitly scoped command is designed to display a value (Epic E2
+and later, with deliberate safeguards). Repository manifests MUST contain only non-secret metadata
+(vault selection, secret **names**, environment variable names). **`sv run`** MUST inject secrets
+only into the child process environment; the parent shell MUST remain unchanged. Child exit codes
+MUST be preserved.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale:** The product exists so developers can run commands with credentials without copying
+secrets into notes, shells, or the repository. Any leak path undermines trust and scope.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Azure Key Vault and Entra Identity
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+v1 authentication MUST use the developer's Microsoft Entra identity (`az login` or equivalent).
+The design MUST NOT depend on a repository-wide bootstrap client secret (no
+`SOLOVAULT_CLIENT_SECRET` pattern). Secret material MUST be read from Azure Key Vault under
+existing Azure RBAC. Multi-cloud or hosted Solo Vault API backends are out of scope for v1 unless
+scope is formally changed.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale:** Aligns with goals G1 and G2: frictionless local runs with platform-native identity
+and vault storage.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Tests Runnable Without Live Azure (NON-NEGOTIABLE)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The default test suite MUST pass without real Azure credentials or network access to Key Vault.
+Unit tests MUST use substitutes (for example NSubstitute) at boundaries; optional integration
+tests MAY require Azure but MUST NOT block CI or the standard contributor loop. Tests MUST use
+xUnit v3 with Microsoft Testing Platform and built-in assertions only, per repository conventions.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale:** Goal G4 keeps contribution and agent workflows fast and safe; credential-dependent
+default suites exclude most contributors.
+
+### IV. Scope and Architecture Discipline
+
+Features MUST respect [SCOPE.md](../../SCOPE.md) and the active epic in [ROADMAP.md](../../ROADMAP.md).
+Work outside scope requires an explicit scope change, not incremental drift. Significant architecture
+or public API changes MUST be recorded in `adr/` before or with the implementing change. Complexity
+MUST be justified against the smallest change that meets the spec; YAGNI applies.
+
+**Rationale:** Solo Vault v1 is intentionally narrow (`sv run` and manifest-driven dev workflows).
+Uncontrolled expansion dilutes delivery and security review.
+
+### V. Engineering Quality Gates
+
+All projects MUST target `net10.0` unless an ADR documents otherwise. Warnings MUST be treated as
+errors. Public API members MUST have XML documentation. Documentation and comments MUST use UK
+English; product-scope markdown MUST NOT use the Unicode em dash (U+2014). Before merge, changes
+MUST pass `scripts/verify-no-em-dash.sh`, `dotnet format --verify-no-changes`, Release build, and
+the full test suite unless a documented exception applies.
+
+**Rationale:** Consistent quality bars keep agent and human contributors aligned and match CI
+enforcement.
+
+## Additional Constraints
+
+- **Stack:** .NET 10 SDK band pinned in `global.json`; central package management via
+  `Directory.Packages.props`. Do not add or remove NuGet packages without explicit approval recorded
+  in contributor guidance.
+- **Security:** Never commit API keys, client secrets, or tokens. Pull requests MUST be reviewed by
+  a human before merge.
+- **Product boundaries:** Not a password manager, production runtime loader for Azure-hosted apps,
+  multi-cloud backend, or Blazor UI in v1 (see GOALS and SCOPE).
+- **Spec Kit features:** Feature specifications under `specs/` MUST remain consistent with this
+  constitution; contradictions are resolved by amending the constitution or revising the spec.
+
+## Development Workflow
+
+- **Feature work:** Use Spec Kit (`/speckit-specify` → plan → tasks → implement) for epic-sized
+  product work. Implementation MUST follow [CONVENTIONS.md](../../CONVENTIONS.md) and
+  [AGENTS.md](../../AGENTS.md).
+- **Pull requests:** Follow [plan/PULL_REQUEST_POLICY.md](../../plan/PULL_REQUEST_POLICY.md) title,
+  label, and checklist rules. Agent-authored PRs require human review.
+- **Dependencies:** NuGet version changes MUST update central versions appropriately and re-run the
+  full test suite after upgrades when dependency work is authorised.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution defines non-negotiable quality and product gates for Spec Kit planning and
+implementation. It supersedes informal habit when they conflict. Amendments MUST be made via
+`/speckit-constitution` (or a documented human process that updates
+`.specify/memory/constitution.md` with the same review bar), with version and dates updated per
+semantic versioning: MAJOR for incompatible principle changes, MINOR for new principles or
+material expansions, PATCH for clarifications only. Pull request and spec reviews MUST check
+compliance with applicable principles; unjustified complexity MUST be challenged. Day-to-day
+development guidance lives in [AGENTS.md](../../AGENTS.md) and [CONVENTIONS.md](../../CONVENTIONS.md);
+those files MUST NOT weaken constitution principles without a constitution amendment.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-01 | **Last Amended**: 2026-12-01
