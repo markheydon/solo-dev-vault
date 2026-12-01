@@ -1,0 +1,60 @@
+# Roadmap: Solo Vault
+
+Solo Vault is an open-source developer secrets workflow built around **Azure Key Vault** and **Microsoft Entra ID**. It does not replace a password manager or maintain a proprietary secrets database. Secret **values** stay in Key Vault; repositories may commit only **non-secret** configuration that maps environment variable names to Key Vault secret names and names the vault to use.
+
+The first delivery is **Epic E1** (`sv run`): clone a repo, sign in to Azure, and run the application without copying credentials from notes or persisting them in the parent shell. **Epic E2** covers secondary CLI operations to design for later, not to ship in the MVP.
+
+**Status legend**: planned · in-progress · done
+
+## Core principles
+
+- Actual secret values live in Azure Key Vault; Solo Vault does not maintain its own database of values.
+- Authentication uses Microsoft Entra ID wherever possible; avoid a "secret required to retrieve secrets" bootstrap.
+- Prefer Azure RBAC over legacy Key Vault access policies for newly created vaults.
+- Repository configuration may describe required secrets but must never contain their values.
+- Support development on Windows, WSL/Ubuntu, Dev Containers, and GitHub Codespaces.
+- Applications under `sv run` receive ordinary environment variables and need no Key Vault dependency.
+- Limit secret exposure to the shortest practical lifetime; the CLI should remain useful outside .NET even though the initial implementation is .NET/C# oriented.
+- Keep the first implementation deliberately small. A future Blazor UI may share core services with the CLI; it is not v1.
+
+## Technology direction (headline)
+
+Modern .NET solution when implementation begins (for example `SoloVault.Cli`, `SoloVault.Core`, `SoloVault.Azure` and matching test projects). Exact layout is decided at specify time, not in this roadmap. Testing defaults: xUnit v3, NSubstitute where needed, built-in asserts; unit tests must not require real Azure credentials.
+
+## Epics
+
+| Epic | Name | Intent | Depends on | Status | Sub-roadmap |
+|------|------|--------|------------|--------|-------------|
+| E1 | `sv run` (MVP) | Prove clone → `az login` → `sv run <cmd>` with secrets only in the child process | - | planned | [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md) |
+| E2 | CLI operations | Secondary commands (`get`, `list`, `set`, `sync`, `env`, vault discovery) after the MVP foundation exists | E1 (at minimum slice R2; R9/R10 also need R1) | planned | [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) |
+
+Epic **E2** is not required for the MVP success criterion. Specify its slices only after the dependencies named in each epic roadmap are **done**.
+
+## Slice index (global IDs)
+
+Stable IDs **R1**–**R11** are defined in the epic sub-roadmaps. Do not renumber once a sub-spec references an ID.
+
+| IDs | Epic | Sub-roadmap |
+|-----|------|-------------|
+| R1–R5 | E1 `sv run` (MVP) | [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md) |
+| R6–R11 | E2 CLI operations | [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) |
+
+When a slice runs through Spec Kit, set its `Sub-spec` column in the epic roadmap to that feature directory and update `Status` as work progresses.
+
+## Outside this roadmap
+
+Do not open new slices for the following without an explicit scope change:
+
+- General password manager, browser extensions, encrypted local database, master-password infrastructure, custom cryptography
+- Cloud-hosted Solo Vault API, multi-user SaaS
+- Blazor UI in v1 (future UI is an interface over Azure, not another store)
+- Secret sharing, automatic rotation
+- HashiCorp Vault, AWS Secrets Manager, GCP Secret Manager backends
+- Elaborate Azure provisioning
+- Using `sv run` for Azure-hosted production applications (use platform mechanisms and managed identities instead)
+
+## Revision
+
+| Date | Change |
+|------|--------|
+| 2026-12-01 | Initial product roadmap decomposition (root + epics E1, E2) |
