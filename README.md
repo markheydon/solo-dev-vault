@@ -1,36 +1,53 @@
-# C# OSS project template (full)
+# Solo Vault
 
-GitHub template for **Mark Heydon**-style open source .NET repositories: governance markdown, agent skills and rules, CI, optional GitHub Releases on tags, Dev Containers / Codespaces, **Aspire**, **Spec Kit**, and xUnit v3 tests. Works for apps, tools, and general OSS code; use a dedicated library or API-client template when NuGet is the primary deliverable.
+Open-source developer secrets workflow around **Azure Key Vault** and **Microsoft Entra ID**. Secret values stay in Key Vault; repositories commit only **non-secret** maps from environment variable names to Key Vault secret names.
 
-**Need a lighter scaffold?** Use the [basic template](https://github.com/markheydon/csharp-oss-template) (no Aspire or Spec Kit). You can slim this repo with `bash scripts/remove-aspire.sh` and `bash scripts/remove-spec-kit.sh`.
+The first delivery is **`sv run`**: clone a repo, sign in to Azure, and run your app with credentials injected into a **child process** only. That CLI is **not implemented yet**; see [ROADMAP.md](ROADMAP.md) and [docs/product.md](docs/product.md).
 
-**Using this template:** click **Use this template** on GitHub, then follow [TEMPLATE.md](TEMPLATE.md).
+This repository began from [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) and is now the Solo Vault product repo.
 
-**HTTP API client SDK?** Start from [dotnet-api-client-template](https://github.com/markheydon/dotnet-api-client-template) instead (NuGet, typed `HttpClient`, sample console, Pages docs).
+## Intended MVP workflow
 
-## Quick start
+```text
+git clone <repository>
+cd <repository>
+az login
+sv run dotnet run
+```
 
-In a dev environment with the .NET 10 SDK, or inside the [Dev Container](.devcontainer/devcontainer.json):
+## Documentation
+
+| Resource | Purpose |
+| --- | --- |
+| [docs/index.md](docs/index.md) | Documentation index |
+| [docs/product.md](docs/product.md) | Product model, security, non-goals |
+| [docs/tech-stack.md](docs/tech-stack.md) | Stack today vs Epic E1 |
+| [ROADMAP.md](ROADMAP.md) | Epics E1 (`sv run`) and E2 (CLI operations) |
+| [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md) | Contributor and agent context |
+
+## Development
+
+With the .NET 10 SDK, or inside the [Dev Container](.devcontainer/devcontainer.json) (includes Azure CLI for `az login`):
 
 ```bash
-dotnet build Repo.slnx -c Release -warnaserror
-dotnet test Repo.slnx -c Release --no-build
+bash scripts/verify-no-em-dash.sh
+dotnet format SoloVault.slnx --verify-no-changes
+dotnet build SoloVault.slnx -c Release -warnaserror
+dotnet test SoloVault.slnx -c Release --no-build
 ```
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for pull request checks and context files.
 
 ## Repository layout
 
 | Path | Purpose |
-|------|---------|
-| `GOALS.md`, `SCOPE.md`, `CONVENTIONS.md` | Product and coding context for humans and agents |
-| `AGENTS.md` | Operating rules for coding agents |
-| `.agents/skills/` | Agent Skills (`SKILL.md` per folder) |
-| `.cursor/rules/`, `.cursor/commands/` | Optional Cursor-specific rules and commands |
-| `.devcontainer/` | Dev Container for local VS Code / GitHub Codespaces |
-| `scripts/remove-*.sh` | Optional-stack removal (Aspire, Spec Kit, em-dash CI) |
-| `plan/` | Release and PR policy |
+| --- | --- |
+| `src/SoloVault/`, `tests/SoloVault.Tests/` | Scaffold library and tests until Epic E1 defines Cli/Core/Azure (or simpler) |
+| `specs/` | Epic roadmaps; Spec Kit feature work when initialised |
+| `docs/` | Product and stack documentation |
 | `adr/` | Architectural decision records |
-
-Private repositories can use the same layout; see [TEMPLATE.md](TEMPLATE.md) (section 5).
+| `plan/` | Release and PR policy |
+| `.agents/skills/` | Project agent skills |
 
 ## Licence
 

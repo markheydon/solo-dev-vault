@@ -1,46 +1,67 @@
 # Goals
 
-**Project:** Acme.Project (rename after using this template)
-**Owner:** (your name)
-**Last updated:** (date)
+**Project:** Solo Vault  
+**Owner:** Mark Heydon  
+**Last updated:** 2026-12-01
 
 ---
 
 ## Why This Exists
 
-Describe the problem this repository solves.
+Developers need API keys, client secrets, and tokens across machines, WSL, Dev Containers, and Codespaces. Copying values from notes, exporting into the parent shell, or repeating `dotnet user-secrets set` is slow and error-prone. Solo Vault aims to make **running** a repo with development credentials nearly frictionless while keeping values in **Azure Key Vault**, not in git or a proprietary Solo Vault database.
 
 ---
 
-## Goals for v1.0
+## Goals for v1.0 (Epic E1)
 
-- **G1:** …
-- **G2:** …
+- **G1:** Deliver **`sv run`** so a developer can `az login` and run a project command with required secrets in the **child process** only, using a committed non-secret repository manifest.
+- **G2:** Authenticate with Microsoft Entra ID without a bootstrap secret (no `SOLOVAULT_CLIENT_SECRET` pattern).
+- **G3:** Support Windows, WSL/Linux, Dev Containers, and GitHub Codespaces for the primary workflow.
+- **G4:** Keep normal test suites runnable without real Azure credentials (unit tests with substitutes; optional integration tests separately).
 
 ---
 
 ## Success Looks Like
 
-- …
+On a new development machine, after Solo Vault is installed and Azure RBAC allows access:
+
+```text
+git clone <oss-repo-with-manifest>
+cd <repo>
+az login
+sv run dotnet run
+```
+
+That experience is substantially easier and safer than storing credentials in a note or pasting into the shell.
 
 ---
 
 ## Kill Criteria
 
-- …
+If `sv run` does not materially improve that workflow after Epic E1 is implemented, stop expanding scope and revisit whether the approach or Azure-only v1 assumption was wrong.
 
 ---
 
 ## What This Is NOT For
 
-(See also: SCOPE.md)
+(See also: [SCOPE.md](SCOPE.md) and [ROADMAP.md](ROADMAP.md#outside-this-roadmap).)
 
-- …
+- A general password manager, browser extension, or encrypted local secrets database
+- Production runtime secret loading for Azure-hosted apps (use managed identities and platform mechanisms)
+- Multi-cloud secret backends or a hosted Solo Vault API in v1
+- Blazor or other UI in v1
+
+---
+
+## Documentation audience
+
+- **README** and **[docs/](docs/index.md)** explain the product for visitors, evaluators, and adopters.
+- **GOALS**, **SCOPE**, **CONVENTIONS**, and **AGENTS** orient contributors and coding agents.
 
 ---
 
 ## Revision History
 
 | Date | Change | Reason |
-|---|---|---|
-| (date) | Initial draft from csharp-oss-template | New repository |
+| --- | --- | --- |
+| 2026-12-01 | Solo Vault product goals | Replace template placeholders |

@@ -1,0 +1,45 @@
+# Technology stack
+
+This page describes what the repository uses today and what Epic E1 is expected to add. It does not fix implementation choices that remain open until specify time (see [product.md](product.md)).
+
+## Today (repository scaffold)
+
+| Area | Choice |
+| --- | --- |
+| Language | C# on **.NET 10** (`net10.0`; SDK pinned in [`global.json`](../global.json)) |
+| Solution | [`SoloVault.slnx`](../SoloVault.slnx) with [`src/SoloVault/`](../src/SoloVault/) and [`tests/SoloVault.Tests/`](../tests/SoloVault.Tests/) until E1 defines the CLI layout |
+| Tests | **xUnit v3** with Microsoft.Testing.Platform; **NSubstitute** where mocks are needed; built-in `Assert` only |
+| Quality | Warnings as errors; nullable reference types; UK English in docs and comments |
+| Agents | [`AGENTS.md`](../AGENTS.md), project skills under `.agents/skills/`, Cursor dotnet/Aspire plugin skills as configured |
+| Feature planning | Spec Kit and `specs/` roadmaps; no vendored spec implementation yet |
+| CI | Build, test, format verify, and em dash check on pull requests and `main` |
+
+## Intended (Epic E1 and beyond)
+
+| Area | Direction |
+| --- | --- |
+| Product shape | Cross-platform **CLI** (`sv`) for developer secret workflow, not a hosted API or password manager |
+| Secret store | **Azure Key Vault** as the only backend for secret **values** in v1 |
+| Identity | **Microsoft Entra ID**; local dev expects a signed-in Azure identity (typically `az login`) |
+| Authorisation | **Azure RBAC** on Key Vault; the tool should not exceed the signed-in user's existing permissions |
+| SDKs | Azure Identity and Azure Key Vault client libraries (packages and credential strategy chosen at E1 specify time) |
+| Distribution | Installable `sv` on Windows, WSL/Linux, Dev Containers, and GitHub Codespaces (slice R5) |
+| Future UI | Optional Blazor app later, sharing core services with the CLI; not v1 |
+
+## Development environments
+
+The [Dev Container](../.devcontainer/devcontainer.json) targets .NET 10 and agent-oriented tooling. It includes **Azure CLI** so `az login` works inside the container, which matches the intended MVP developer flow.
+
+The container also carries **Aspire**, **Docker-in-Docker**, and **Spec Kit** from the original C# OSS template. Those features support orchestration experiments and roadmap specify work; they are not Solo Vault product architecture. Trimming them is a separate decision if the Dev Container should shrink later.
+
+For HTTPS when the Dev Container runs on WSL, [`scripts/export-dev-cert-for-windows-host.sh`](../scripts/export-dev-cert-for-windows-host.sh) can export the ASP.NET dev cert for a Windows browser.
+
+## Open design questions (not decided in docs)
+
+- Repository manifest filename and JSON schema
+- CLI parsing approach (framework versus minimal hand-rolled parser)
+- Project split (`SoloVault.Cli`, `SoloVault.Core`, `SoloVault.Azure`, or simpler)
+- `DefaultAzureCredential` versus more explicit Azure Identity credentials (without introducing `SOLOVAULT_CLIENT_SECRET`)
+- Resource tag names for vault discovery (Epic E2)
+
+Implementation should follow [ROADMAP.md](../ROADMAP.md) slices and an ADR when architecture is committed.

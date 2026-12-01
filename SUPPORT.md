@@ -1,5 +1,7 @@
 # Support
 
-Open a [GitHub issue](https://github.com/markheydon/csharp-oss-template/issues) for bugs and questions about this template.
+Open a [GitHub issue](https://github.com/markheydon/solo-vault/issues) for bugs and feature requests.
 
-After forking, replace this link with your repository issue tracker.
+For questions and ideas before opening an issue, use [GitHub Discussions](https://github.com/markheydon/solo-vault/discussions) if enabled on the repository.
+
+Read [docs/product.md](docs/product.md) for intended product behaviour. The `sv` CLI may not exist yet; check [ROADMAP.md](ROADMAP.md) for delivery status.

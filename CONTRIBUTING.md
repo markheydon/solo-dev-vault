@@ -1,16 +1,14 @@
 # Contributing
 
-This repository is the **full** C# OSS template. The [basic template](https://github.com/markheydon/csharp-oss-template) is refreshed from here; see [plan/TEMPLATE_SYNC.md](plan/TEMPLATE_SYNC.md).
-
-Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), and [VERSIONING.md](VERSIONING.md).
+Solo Vault is an open-source product repository. Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), [VERSIONING.md](VERSIONING.md), and [ROADMAP.md](ROADMAP.md) before non-trivial changes. For intended product behaviour and stack direction, see [docs/index.md](docs/index.md).
 
 ## Development
 
 ```bash
 bash scripts/verify-no-em-dash.sh
-dotnet format Repo.slnx --verify-no-changes
-dotnet build Repo.slnx -c Release -warnaserror
-dotnet test Repo.slnx -c Release --no-build
+dotnet format SoloVault.slnx --verify-no-changes
+dotnet build SoloVault.slnx -c Release -warnaserror
+dotnet test SoloVault.slnx -c Release --no-build
 ```
 
 For documentation-only or mixed changes, run `bash scripts/verify-no-em-dash.sh` to guard against em dashes in product-scope markdown.

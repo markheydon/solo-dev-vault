@@ -17,8 +17,8 @@ Canonical taxonomy: [`solo-dev-board/plan/LABEL_STRATEGY.md`](https://github.com
 Examples:
 
 ```text
-[Chore] Rename Acme.Project template placeholders (#1)
-[Story] Add first domain feature behind GOALS.md scope (#2)
+[Story] Implement repository manifest parsing (R1) (#1)
+[Documentation] Align CONTRIBUTING with Solo Vault workflow (#2)
 ```
 
 Do not use Conventional Commits prefixes (`feat:`, `fix:`) or raw label names in titles.
@@ -27,7 +27,7 @@ Do not use Conventional Commits prefixes (`feat:`, `fix:`) or raw label names in
 
 ## Body
 
-Complete [`.github/pull_request_template.md`](../.github/PULL_REQUEST_TEMPLATE.md). Use `Closes #N` when merging should close the issue.
+Complete [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md). Use `Closes #N` when merging should close the issue.
 
 ---
 
@@ -62,4 +62,4 @@ Dependabot PRs: `type/chore`, `priority/medium`, `status/todo` (see [dependabot.
 2. Title matches policy.
 3. Template completed.
 4. Labels applied (`type/*`, `priority/*`, `status/in-review`).
-5. `bash scripts/verify-no-em-dash.sh`, `dotnet format` / build / test pass for `Repo.slnx` (Release).
+5. `bash scripts/verify-no-em-dash.sh`, `dotnet format` / build / test pass for `SoloVault.slnx` (Release).

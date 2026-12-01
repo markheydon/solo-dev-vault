@@ -19,7 +19,7 @@ The first delivery is **Epic E1** (`sv run`): clone a repo, sign in to Azure, an
 
 ## Technology direction (headline)
 
-Modern .NET solution when implementation begins (for example `SoloVault.Cli`, `SoloVault.Core`, `SoloVault.Azure` and matching test projects). Exact layout is decided at specify time, not in this roadmap. Testing defaults: xUnit v3, NSubstitute where needed, built-in asserts; unit tests must not require real Azure credentials.
+[`SoloVault.slnx`](SoloVault.slnx) already ships a minimal `SoloVault` library and `SoloVault.Tests` scaffold. Epic E1 specify work may replace that with projects such as `SoloVault.Cli`, `SoloVault.Core`, and `SoloVault.Azure` (or a simpler split). Exact layout is decided at specify time, not in this roadmap. Testing defaults: xUnit v3, NSubstitute where needed, built-in asserts; unit tests must not require real Azure credentials.
 
 ## Epics
 

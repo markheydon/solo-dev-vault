@@ -9,6 +9,7 @@ Read before non-trivial changes:
 - `GOALS.md`
 - `SCOPE.md`
 - `CONVENTIONS.md`
+- `ROADMAP.md` and `docs/` (product and stack)
 - `adr/` - accepted decisions
 <!-- BEGIN STACK:SPECKIT -->
 - `.specify/memory/constitution.md` - when present and you are doing Spec Kit feature work (principles and quality gates)
@@ -37,7 +38,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 | Aspire workflow bundle | `aspire-skills/aspire` |
 <!-- END STACK:ASPIRE -->
 <!-- BEGIN STACK:SPECKIT -->
-| Spec Kit | `.cursor/skills/speckit-*` after `specify init` (not vendored in the template) |
+| Spec Kit | `.cursor/skills/speckit-*` after `specify init` (when not yet initialised in the repo) |
 <!-- END STACK:SPECKIT -->
 | `dotnet-inspect` companion | Vendored [`.agents/skills/dotnet-inspect/`](.agents/skills/dotnet-inspect/) ([richlander/dotnet-inspect](https://github.com/richlander/dotnet-inspect)); separate from the Microsoft plugin bundles |
 
@@ -143,56 +144,19 @@ Before opening a PR:
 
 ```bash
 bash scripts/verify-no-em-dash.sh
-dotnet format Repo.slnx --verify-no-changes
-dotnet build Repo.slnx -c Release -warnaserror
-dotnet test Repo.slnx -c Release --no-build
+dotnet format SoloVault.slnx --verify-no-changes
+dotnet build SoloVault.slnx -c Release -warnaserror
+dotnet test SoloVault.slnx -c Release --no-build
 ```
 
 Title shape: `[Type] Imperative summary (#NNN)` with labels from [plan/LABEL_STRATEGY.md](plan/LABEL_STRATEGY.md).
 
 All agent-authored pull requests require human review before merge.
 
-## Template variants
+## Repository note
 
-| Template | Repository |
-| --- | --- |
-| Full (Aspire, Spec Kit, optional stack removal scripts) | [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) |
-| Basic (minimal Dev Container; this repo when refreshed from full) | [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) |
+This is the **Solo Vault product repository**, scaffolded from [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full). Do not treat it as a template to slim with stack-removal scripts; those scripts are not maintained here.
 
-## Optional stack removal
+The Dev Container includes **Azure CLI** intentionally for `az login`. **Spec Kit** and `specs/` support epic specify work.
 
-Remove optional stacks with repository scripts (full template only). Do not remove both stacks in one command; run each script separately when you are sure you do not need that stack.
-
-<!-- BEGIN STACK:ASPIRE -->
-### Aspire
-
-Run:
-
-```bash
-bash scripts/remove-aspire.sh
-```
-
-Then commit the result and run build/test. Leave `**/aspire.config.json` in `.gitignore` (harmless if unused).
-
-<!-- END STACK:ASPIRE -->
-<!-- BEGIN STACK:SPECKIT -->
-### Spec Kit
-
-Run:
-
-```bash
-bash scripts/remove-spec-kit.sh
-```
-
-Then commit the result and run build/test. If `specify init` already ran, the script also deletes `.specify/`, `.cursor/skills/speckit-*`, and `specs/` when present.
-
-<!-- END STACK:SPECKIT -->
-### Em dash CI rule
-
-Run:
-
-```bash
-bash scripts/remove-no-em-dash-ci.sh
-```
-
-Or delete [`.github/workflows/no-em-dash.yml`](.github/workflows/no-em-dash.yml) manually.
+To drop the em dash CI check, delete [`.github/workflows/no-em-dash.yml`](.github/workflows/no-em-dash.yml). Use [`scripts/verify-no-em-dash.sh`](scripts/verify-no-em-dash.sh) locally before large documentation edits.
