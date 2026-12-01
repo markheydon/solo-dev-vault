@@ -162,6 +162,45 @@ public sealed class RepositoryManifestReaderRejectionTests
         Assert.Equal("VAR_A", outcome.Diagnostic!.EnvironmentVariableNames[0]);
     }
 
+    [Fact]
+    public void Parse_TrailingJsonAfterRootObject_RejectedNotJsonObject()
+    {
+        const string json = """{"vault":"mark-dev-secrets","environment":{"VAR_A":"secret-a"}}{}""";
+        var outcome = ManifestTestHelpers.Reader.Parse(ManifestTestHelpers.Utf8(json));
+        AssertRejected(outcome, ManifestRule.NotJsonObject, ManifestLocation.File, []);
+    }
+
+    [Fact]
+    public void Parse_TrailingArrayAfterRootObject_RejectedNotJsonObject()
+    {
+        const string json = """{"vault":"mark-dev-secrets","environment":{"VAR_A":"secret-a"}}[]""";
+        var outcome = ManifestTestHelpers.Reader.Parse(ManifestTestHelpers.Utf8(json));
+        AssertRejected(outcome, ManifestRule.NotJsonObject, ManifestLocation.File, []);
+    }
+
+    [Fact]
+    public void Parse_TrailingNonJsonAfterRootObject_RejectedNotJsonObject()
+    {
+        const string json = """{"vault":"mark-dev-secrets","environment":{"VAR_A":"secret-a"}}not-json""";
+        var outcome = ManifestTestHelpers.Reader.Parse(ManifestTestHelpers.Utf8(json));
+        AssertRejected(outcome, ManifestRule.NotJsonObject, ManifestLocation.File, []);
+    }
+
+    [Fact]
+    public void Parse_EnvironmentFirstWithVaultAndSecretFaults_RejectedVaultNameFirst()
+    {
+        const string json = """
+            {
+              "environment": {
+                "VAR_A": "bad_secret"
+              },
+              "vault": "https://mark-dev-secrets.vault.azure.net/"
+            }
+            """;
+        var outcome = ManifestTestHelpers.Reader.Parse(ManifestTestHelpers.Utf8(json));
+        AssertRejected(outcome, ManifestRule.VaultName, ManifestLocation.Vault, [VaultSentinel]);
+    }
+
     private static void AssertRejected(
         ManifestOutcome outcome,
         ManifestRule rule,

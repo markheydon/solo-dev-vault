@@ -29,10 +29,10 @@ internal static class ManifestJsonParser
             var rootKeys = new HashSet<string>(StringComparer.Ordinal);
             var vaultPresent = false;
             var environmentPresent = false;
+            JsonTokenType vaultTokenType = default;
             string? vaultName = null;
-            var vaultWasString = false;
-            var environmentWasObject = false;
-            List<EnvironmentMapping>? mappings = null;
+            JsonTokenType environmentTokenType = default;
+            List<RawEnvironmentEntry>? rawEnvironment = null;
 
             while (reader.Read())
             {
@@ -65,36 +65,35 @@ internal static class ManifestJsonParser
                 if (propertyName == VaultProperty)
                 {
                     vaultPresent = true;
+                    vaultTokenType = reader.TokenType;
                     if (reader.TokenType == JsonTokenType.String)
                     {
                         vaultName = reader.GetString();
-                        vaultWasString = true;
-                    }
-                    else
-                    {
-                        return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.VaultNotText));
                     }
                 }
                 else
                 {
                     environmentPresent = true;
-                    if (reader.TokenType != JsonTokenType.StartObject)
+                    environmentTokenType = reader.TokenType;
+                    if (reader.TokenType == JsonTokenType.StartObject)
                     {
-                        return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.EnvironmentNotObject));
-                    }
+                        var environmentResult = ReadEnvironmentRaw(ref reader);
+                        if (environmentResult.Outcome is not null)
+                        {
+                            return environmentResult.Outcome;
+                        }
 
-                    environmentWasObject = true;
-                    var environmentResult = ReadEnvironmentMappings(ref reader);
-                    if (environmentResult.Outcome is not null)
-                    {
-                        return environmentResult.Outcome;
+                        rawEnvironment = environmentResult.Entries;
                     }
-
-                    mappings = environmentResult.Mappings;
                 }
             }
 
             if (reader.TokenType != JsonTokenType.EndObject)
+            {
+                return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.NotJsonObject));
+            }
+
+            if (reader.Read())
             {
                 return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.NotJsonObject));
             }
@@ -104,7 +103,7 @@ internal static class ManifestJsonParser
                 return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.VaultMissing));
             }
 
-            if (!vaultWasString || vaultName is null)
+            if (vaultTokenType != JsonTokenType.String || vaultName is null)
             {
                 return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.VaultNotText));
             }
@@ -119,14 +118,40 @@ internal static class ManifestJsonParser
                 return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.EnvironmentMissing));
             }
 
-            if (!environmentWasObject)
+            if (environmentTokenType != JsonTokenType.StartObject)
             {
                 return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.EnvironmentNotObject));
             }
 
-            if (mappings is null || mappings.Count == 0)
+            if (rawEnvironment is null || rawEnvironment.Count == 0)
             {
                 return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.EnvironmentEmpty));
+            }
+
+            var mappings = new List<EnvironmentMapping>();
+            foreach (var entry in rawEnvironment)
+            {
+                if (!ManifestNameValidator.IsValidEnvironmentName(entry.Name))
+                {
+                    return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.EnvironmentName));
+                }
+
+                if (entry.ValueTokenType != JsonTokenType.String)
+                {
+                    return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForEnvironmentVariable(
+                        ManifestRule.EnvironmentValueNotText,
+                        entry.Name));
+                }
+
+                var secretName = entry.StringValue!;
+                if (!ManifestNameValidator.IsValidSecretName(secretName))
+                {
+                    return ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForEnvironmentVariable(
+                        ManifestRule.SecretName,
+                        entry.Name));
+                }
+
+                mappings.Add(new EnvironmentMapping(entry.Name, secretName));
             }
 
             var caseConflict = DetectCaseConflicts(mappings);
@@ -147,16 +172,16 @@ internal static class ManifestJsonParser
         }
     }
 
-    private static EnvironmentReadResult ReadEnvironmentMappings(ref Utf8JsonReader reader)
+    private static EnvironmentReadResult ReadEnvironmentRaw(ref Utf8JsonReader reader)
     {
         var envKeys = new HashSet<string>(StringComparer.Ordinal);
-        var mappings = new List<EnvironmentMapping>();
+        var entries = new List<RawEnvironmentEntry>();
 
         while (reader.Read())
         {
             if (reader.TokenType == JsonTokenType.EndObject)
             {
-                return new EnvironmentReadResult(mappings, null);
+                return new EnvironmentReadResult(entries, null);
             }
 
             if (reader.TokenType != JsonTokenType.PropertyName)
@@ -170,36 +195,23 @@ internal static class ManifestJsonParser
                 return new EnvironmentReadResult(null, ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.DuplicateKey)));
             }
 
-            if (!ManifestNameValidator.IsValidEnvironmentName(environmentName))
-            {
-                return new EnvironmentReadResult(null, ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.EnvironmentName)));
-            }
-
             if (!reader.Read())
             {
                 return new EnvironmentReadResult(null, ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.NotJsonObject)));
             }
 
-            if (reader.TokenType != JsonTokenType.String)
+            var valueTokenType = reader.TokenType;
+            string? stringValue = null;
+            if (valueTokenType == JsonTokenType.String)
             {
-                return new EnvironmentReadResult(
-                    null,
-                    ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForEnvironmentVariable(
-                        ManifestRule.EnvironmentValueNotText,
-                        environmentName)));
+                stringValue = reader.GetString();
+            }
+            else if (!reader.TrySkip())
+            {
+                return new EnvironmentReadResult(null, ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.NotJsonObject)));
             }
 
-            var secretName = reader.GetString()!;
-            if (!ManifestNameValidator.IsValidSecretName(secretName))
-            {
-                return new EnvironmentReadResult(
-                    null,
-                    ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForEnvironmentVariable(
-                        ManifestRule.SecretName,
-                        environmentName)));
-            }
-
-            mappings.Add(new EnvironmentMapping(environmentName, secretName));
+            entries.Add(new RawEnvironmentEntry(environmentName, valueTokenType, stringValue));
         }
 
         return new EnvironmentReadResult(null, ManifestOutcome.Rejected(ManifestDiagnosticFactory.ForRule(ManifestRule.NotJsonObject)));
@@ -248,5 +260,7 @@ internal static class ManifestJsonParser
         return null;
     }
 
-    private sealed record EnvironmentReadResult(List<EnvironmentMapping>? Mappings, ManifestOutcome? Outcome);
+    private sealed record RawEnvironmentEntry(string Name, JsonTokenType ValueTokenType, string? StringValue);
+
+    private sealed record EnvironmentReadResult(List<RawEnvironmentEntry>? Entries, ManifestOutcome? Outcome);
 }
