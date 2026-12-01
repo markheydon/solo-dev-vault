@@ -52,7 +52,25 @@ Dependabot PRs: `type/chore`, `priority/medium`, `status/todo` (see [dependabot.
 | Base branch | `main` |
 | Draft | Ready for review when CI gates pass |
 | Assignee | `markheydon` |
+| Milestone | Required when work belongs to an epic (see table below) |
 | Secrets | Never commit API keys or credentials |
+
+### Milestones (epics)
+
+GitHub milestones mirror [ROADMAP.md](../ROADMAP.md) epics **E1** and **E2**. Set the milestone on every pull request that delivers slice or epic work, even when no tracking issue exists yet.
+
+| Milestone | Epic | Scope |
+|-----------|------|--------|
+| `E1: sv run (MVP)` | E1 | [specs/sv-run-mvp/](specs/sv-run-mvp/) and global slices **R1–R5** |
+| `E2: CLI operations` | E2 | [specs/cli-operations/](specs/cli-operations/) and global slices **R6–R14** |
+
+Infer the epic from the feature spec directory, slice ID in the title, or branch work. Infrastructure-only changes with no epic scope may leave milestone unset.
+
+CLI example after opening a PR:
+
+```bash
+gh pr edit --milestone "E1: sv run (MVP)"
+```
 
 ---
 
@@ -62,4 +80,5 @@ Dependabot PRs: `type/chore`, `priority/medium`, `status/todo` (see [dependabot.
 2. Title matches policy.
 3. Template completed.
 4. Labels applied (`type/*`, `priority/*`, `status/in-review`).
-5. `bash scripts/verify-no-em-dash.sh`, `dotnet format` / build / test pass for `SoloVault.slnx` (Release).
+5. Milestone set when the change maps to epic E1 or E2.
+6. `bash scripts/verify-no-em-dash.sh`, `dotnet format` / build / test pass for `SoloVault.slnx` (Release).

@@ -28,6 +28,8 @@ The first delivery is **Epic E1** (`sv run`): clone a repo, sign in to Azure, an
 | E1 | `sv run` (MVP) | Prove clone → `az login` → `sv run <cmd>` with secrets only in the child process | - | planned | [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md) |
 | E2 | CLI operations | Secondary commands (`doctor`, `set`, `list`, `init`, profiles, vault discovery, then lower-priority `get`, `sync`, `env`) after the MVP foundation exists | E1 (at minimum slice R2; several slices also need R1 and/or R4) | planned | [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) |
 
+On GitHub, open pull requests for epic work use milestones [**E1: sv run (MVP)**](https://github.com/markheydon/solo-vault/milestone/1) and [**E2: CLI operations**](https://github.com/markheydon/solo-vault/milestone/2) (see [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md)). Tracking issues are optional until slice specify work needs them.
+
 Epic **E2** is not required for the MVP success criterion. Specify its slices only after the dependencies named in each epic roadmap are **done**.
 
 ## Slice index (global IDs)
