@@ -1,20 +1,75 @@
+---
+title: Home
+layout: default
+nav_order: 1
+permalink: /
+---
+
 # Solo Vault documentation
 
-Repository visitors and contributors land on [README.md](../README.md) first. This folder holds longer-form **product and stack** explanation for evaluators, adopters, and contributors who need more than the README summary.
+Documentation in this folder is for **developers evaluating or adopting Solo Vault** - not for internal agent or planning-only material.
+
+Published site: [markheydon.me.uk/solo-vault](https://markheydon.me.uk/solo-vault/)
+
+Internal engineering policy lives in the repository root ([`GOALS.md`](https://github.com/markheydon/solo-vault/blob/main/GOALS.md), [`SCOPE.md`](https://github.com/markheydon/solo-vault/blob/main/SCOPE.md), [`CONVENTIONS.md`](https://github.com/markheydon/solo-vault/blob/main/CONVENTIONS.md)) and in [`plan/`](https://github.com/markheydon/solo-vault/tree/main/plan). Architectural decisions are in [`adr/`](https://github.com/markheydon/solo-vault/tree/main/adr).
+
+The `sv` CLI is **not implemented yet**. Behaviour described here is **intended** until Epic E1 lands.
+
+## Documentation map
 
 | Document | Type | Audience |
 | --- | --- | --- |
-| [product.md](product.md) | Explanation | Product model, security posture, and roadmap context |
-| [tech-stack.md](tech-stack.md) | Explanation | Contributors and agents planning implementation |
+| [Getting started](tutorial/getting-started.md) | Tutorial | Future CLI users; intended MVP workflow |
+| [Repository manifest](reference/repository-manifest.md) | Reference | Committed non-secret configuration (schema TBD) |
+| [Product model](explanation/product.md) | Explanation | Product model, security posture, and roadmap context |
+| [Technology stack](explanation/tech-stack.md) | Explanation | Stack today vs Epic E1 |
+| [Contributor setup](contributing-setup.md) | How-to | Contributors cloning this repository |
 
-Contributor process and coding rules live in [CONTRIBUTING.md](../CONTRIBUTING.md), [CONVENTIONS.md](../CONVENTIONS.md), and [AGENTS.md](../AGENTS.md), not in this folder.
+## Writing a page
 
-## Roadmap and epics
+Add YAML front matter to every new page:
 
-Delivery planning lives outside `docs/`:
+```yaml
+---
+title: Page title
+parent: Section name   # Tutorial, How-to, Reference, Explanation, or Contributing
+nav_order: 10
+---
+```
 
-- [ROADMAP.md](../ROADMAP.md)
-- [specs/sv-run-mvp/roadmap.md](../specs/sv-run-mvp/roadmap.md) (Epic E1, `sv run`)
-- [specs/cli-operations/roadmap.md](../specs/cli-operations/roadmap.md) (Epic E2, post-MVP CLI)
+Use UK English spelling. Do not use the Unicode em dash (U+2014) in `docs/`; use spaced ASCII hyphen ` - ` for prose breaks (see [CONVENTIONS.md](https://github.com/markheydon/solo-vault/blob/main/CONVENTIONS.md#documentation) and [`scripts/verify-no-em-dash.sh`](https://github.com/markheydon/solo-vault/blob/main/scripts/verify-no-em-dash.sh)). Keep relative `.md` links between pages under `docs/`. Reference pages belong under `docs/reference/`.
 
-The CLI and Azure integration described in product.md are **intended** behaviour. They are not implemented in the repository until Epic E1 slices land.
+## Local preview
+
+No local Ruby or Jekyll install is required. From the repository root, use Docker or Podman:
+
+```bash
+./scripts/invoke-docs-site.sh serve     # live reload at http://127.0.0.1:4000/
+./scripts/invoke-docs-site.sh preview   # static build + nginx at http://127.0.0.1:8080/
+./scripts/invoke-docs-site.sh build     # production-parity output to docs/_site/
+```
+
+On WSL, use `127.0.0.1` rather than `localhost` (Podman binds IPv4 only).
+
+On Windows (PowerShell):
+
+```powershell
+.\scripts\Invoke-DocsSite.ps1 serve
+.\scripts\Invoke-DocsSite.ps1 preview
+.\scripts\Invoke-DocsSite.ps1 build
+```
+
+The first run downloads the `ruby:3.3-bookworm` image and installs gems into `docs/vendor/` (gitignored). If the port is in use or Ctrl+C does not stop the server, run `./scripts/invoke-docs-site.sh stop`.
+
+Production publishes via the [Deploy documentation site](../../.github/workflows/docs-pages.yml) workflow (GitHub Actions). After merge to `main`:
+
+1. Repository **Settings → Pages**: Source = **GitHub Actions** (not the legacy `/docs` branch builder).
+2. Custom domain **markheydon.me.uk** with path prefix **/solo-vault** (same pattern as [freeagent-dotnet](https://github.com/markheydon/freeagent-dotnet)).
+3. GitHub creates the `github-pages` environment on first deploy if needed.
+
+## Related links
+
+- [README](https://github.com/markheydon/solo-vault/blob/main/README.md) - repository overview
+- [ROADMAP.md](https://github.com/markheydon/solo-vault/blob/main/ROADMAP.md) - epics and delivery slices
+- [SECURITY.md](https://github.com/markheydon/solo-vault/blob/main/SECURITY.md) - reporting vulnerabilities
+- [SUPPORT.md](https://github.com/markheydon/solo-vault/blob/main/SUPPORT.md) - issues and discussions

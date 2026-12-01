@@ -1,18 +1,24 @@
+---
+title: Technology stack
+parent: Explanation
+nav_order: 2
+---
+
 # Technology stack
 
-This page describes what the repository uses today and what Epic E1 is expected to add. It does not fix implementation choices that remain open until specify time (see [product.md](product.md)).
+This page describes what the repository uses today and what Epic E1 is expected to add. It does not fix implementation choices that remain open until specify time (see [Product model](product.md)).
 
 ## Today (repository scaffold)
 
 | Area | Choice |
 | --- | --- |
-| Language | C# on **.NET 10** (`net10.0`; SDK pinned in [`global.json`](../global.json)) |
-| Solution | [`SoloVault.slnx`](../SoloVault.slnx) with [`src/SoloVault/`](../src/SoloVault/) and [`tests/SoloVault.Tests/`](../tests/SoloVault.Tests/) until E1 defines the CLI layout |
+| Language | C# on **.NET 10** (`net10.0`; SDK pinned in [`global.json`](https://github.com/markheydon/solo-vault/blob/main/global.json)) |
+| Solution | [`SoloVault.slnx`](https://github.com/markheydon/solo-vault/blob/main/SoloVault.slnx) with [`src/SoloVault/`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault) and [`tests/SoloVault.Tests/`](https://github.com/markheydon/solo-vault/tree/main/tests/SoloVault.Tests) until E1 defines the CLI layout |
 | Tests | **xUnit v3** with Microsoft.Testing.Platform; **NSubstitute** where mocks are needed; built-in `Assert` only |
 | Quality | Warnings as errors; nullable reference types; UK English in docs and comments |
-| Agents | [`AGENTS.md`](../AGENTS.md), project skills under `.agents/skills/`, Cursor **dotnet-agent-skills** and Spec Kit skills per [`.cursor/settings.json`](../.cursor/settings.json) |
+| Agents | [`AGENTS.md`](https://github.com/markheydon/solo-vault/blob/main/AGENTS.md), project skills under `.agents/skills/`, Cursor **dotnet-agent-skills** and Spec Kit skills per [`.cursor/settings.json`](https://github.com/markheydon/solo-vault/blob/main/.cursor/settings.json) |
 | Feature planning | Spec Kit and `specs/` roadmaps; no vendored spec implementation yet |
-| CI | Build, test, format verify, and em dash check on pull requests and `main` |
+| CI | Build, test, format verify, em dash check, and documentation site build on pull requests and `main` |
 
 ## Intended (Epic E1 and beyond)
 
@@ -28,11 +34,11 @@ This page describes what the repository uses today and what Epic E1 is expected 
 
 ## Development environments
 
-The [Dev Container](../.devcontainer/devcontainer.json) targets .NET 10 and agent-oriented tooling. It includes **Azure CLI** so `az login` works inside the container, which matches the intended MVP developer flow.
+The [Dev Container](https://github.com/markheydon/solo-vault/blob/main/.devcontainer/devcontainer.json) targets .NET 10 and agent-oriented tooling. It includes **Azure CLI** so `az login` works inside the container, which matches the intended MVP developer flow.
 
 The container also includes **Aspire CLI**, **Docker-in-Docker**, and **Spec Kit** features. They support optional orchestration experiments and `specs/` specify work; they are not Solo Vault product architecture. Trimming them is a separate decision if the Dev Container should shrink later.
 
-For HTTPS when the Dev Container runs on WSL, [`scripts/export-dev-cert-for-windows-host.sh`](../scripts/export-dev-cert-for-windows-host.sh) can export the ASP.NET dev cert for a Windows browser.
+For HTTPS when the Dev Container runs on WSL, [`scripts/export-dev-cert-for-windows-host.sh`](https://github.com/markheydon/solo-vault/blob/main/scripts/export-dev-cert-for-windows-host.sh) can export the ASP.NET dev cert for a Windows browser.
 
 ## Open design questions (not decided in docs)
 
@@ -43,4 +49,4 @@ For HTTPS when the Dev Container runs on WSL, [`scripts/export-dev-cert-for-wind
 - Resource tag names for vault discovery (Epic E2)
 - Multi-profile manifest layout and `sv init` prompt flow (follow schema from slice R1; slices R13 and R14)
 
-Implementation should follow [ROADMAP.md](../ROADMAP.md) slices and an ADR when architecture is committed.
+Implementation should follow [ROADMAP.md](https://github.com/markheydon/solo-vault/blob/main/ROADMAP.md) slices and an ADR when architecture is committed.

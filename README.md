@@ -2,7 +2,9 @@
 
 Open-source developer secrets workflow around **Azure Key Vault** and **Microsoft Entra ID**. Secret values stay in Key Vault; repositories commit only **non-secret** maps from environment variable names to Key Vault secret names.
 
-The first delivery is **`sv run`**: clone a repo, sign in to Azure, and run your app with credentials injected into a **child process** only. That CLI is **not implemented yet**; see [ROADMAP.md](ROADMAP.md) and [docs/product.md](docs/product.md).
+The first delivery is **`sv run`**: clone a repo, sign in to Azure, and run your app with credentials injected into a **child process** only. That CLI is **not implemented yet**; see [ROADMAP.md](ROADMAP.md) and [docs/explanation/product.md](docs/explanation/product.md).
+
+**Documentation site:** [markheydon.me.uk/solo-vault](https://markheydon.me.uk/solo-vault/) ([source](docs/)).
 
 ## Intended MVP workflow
 
@@ -17,9 +19,9 @@ sv run dotnet run
 
 | Resource | Purpose |
 | --- | --- |
-| [docs/index.md](docs/index.md) | Documentation index |
-| [docs/product.md](docs/product.md) | Product model, security, non-goals |
-| [docs/tech-stack.md](docs/tech-stack.md) | Stack today vs Epic E1 |
+| [docs/index.md](docs/index.md) | Documentation index (Jekyll site source) |
+| [docs/explanation/product.md](docs/explanation/product.md) | Product model, security, non-goals |
+| [docs/explanation/tech-stack.md](docs/explanation/tech-stack.md) | Stack today vs Epic E1 |
 | [ROADMAP.md](ROADMAP.md) | Epics E1 (`sv run`) and E2 (CLI operations) |
 | [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md) | Contributor and agent context |
 

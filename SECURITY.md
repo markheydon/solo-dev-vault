@@ -14,4 +14,4 @@ Do not commit secret values, API keys, or credentials. Repository manifests must
 
 Solo Vault is designed around controlled, ephemeral exposure of secrets (for example child-process environment variables under `sv run`). Values must not appear in git, configuration files, argv, shell history, logs, exceptions, telemetry, or casual diagnostics.
 
-Read [docs/product.md](docs/product.md) for the full intended posture. Implementation must follow that model as Epic E1 lands.
+Read [docs/explanation/product.md](docs/explanation/product.md) (or [the published site](https://markheydon.me.uk/solo-vault/explanation/product/)) for the full intended posture. Implementation must follow that model as Epic E1 lands.

@@ -444,3 +444,10 @@ core.*
 
 # Dev cert export for Windows host (see scripts/export-dev-cert-for-windows-host.sh)
 .local/
+
+# Jekyll documentation site (docs/)
+docs/_site/
+docs/.jekyll-cache/
+docs/.sass-cache/
+docs/vendor/
+docs/.bundle/

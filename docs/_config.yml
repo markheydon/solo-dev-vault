@@ -1,0 +1,36 @@
+title: Solo Vault
+description: Developer secrets workflow around Azure Key Vault and Microsoft Entra ID
+theme: just-the-docs
+
+url: https://markheydon.me.uk
+baseurl: /solo-vault
+
+permalink: pretty
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - README.md
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+
+search_enabled: true
+heading_anchors: true
+
+aux_links:
+  GitHub:
+    - "https://github.com/markheydon/solo-vault"
+
+footer_content: "Copyright &copy; Mark Heydon. Distributed under the <a href=\"https://github.com/markheydon/solo-vault/blob/main/LICENSE\">MIT licence</a>."
+
+plugins:
+  - jekyll-relative-links
+
+relative_links:
+  enabled: true
+  collections: true

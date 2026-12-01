@@ -1,3 +1,9 @@
+---
+title: Product model
+parent: Explanation
+nav_order: 1
+---
+
 # Product model
 
 Solo Vault is an open-source **developer secrets workflow** built around **Azure Key Vault** and **Microsoft Entra ID**. It is not a password manager and does not store secret values in its own database. Values stay in Key Vault; repositories may commit only **non-secret** configuration that maps environment variable names to Key Vault secret names and names the vault to use.
@@ -32,7 +38,7 @@ A repo might need `FREEAGENT_CLIENT_ID` and `FREEAGENT_CLIENT_SECRET` as environ
 }
 ```
 
-The mapping is safe to commit. Filename and schema are decided in slice R1 specify work.
+The mapping is safe to commit. Filename and schema are decided in slice R1 specify work. See [Repository manifest](../reference/repository-manifest.md) for the reference page.
 
 ## Primary workflow: `sv run` (Epic E1)
 
@@ -62,7 +68,7 @@ The CLI should discover configuration, authenticate with the developer's Azure i
 
 ## Secondary workflows (Epic E2, post-MVP)
 
-Designed after E1, not required for the MVP success criterion. Suggested product priority (see [specs/cli-operations/roadmap.md](../specs/cli-operations/roadmap.md)):
+Designed after E1, not required for the MVP success criterion. Suggested product priority (see [cli-operations roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/cli-operations/roadmap.md)):
 
 | Command / feature | Purpose | Caution |
 | --- | --- | --- |
@@ -98,7 +104,7 @@ Secret values must not appear in:
 
 Authentication should not introduce `SOLOVAULT_CLIENT_SECRET` merely so Solo Vault can read other secrets. Authorisation follows Azure RBAC already granted to the signed-in user.
 
-Report vulnerabilities per [SECURITY.md](../SECURITY.md).
+Report vulnerabilities per [SECURITY.md](https://github.com/markheydon/solo-vault/blob/main/SECURITY.md).
 
 ## Explicit non-goals (v1 and roadmap)
 
@@ -124,7 +130,7 @@ If that is substantially easier and safer than keeping credentials in a note, th
 
 ## Where to read next
 
-- [ROADMAP.md](../ROADMAP.md) - epics, principles, and out-of-scope list
-- [specs/sv-run-mvp/roadmap.md](../specs/sv-run-mvp/roadmap.md) - slices R1–R5
-- [specs/cli-operations/roadmap.md](../specs/cli-operations/roadmap.md) - slices R6–R14
-- [GOALS.md](../GOALS.md) and [SCOPE.md](../SCOPE.md) - project context for contributors and agents
+- [ROADMAP.md](https://github.com/markheydon/solo-vault/blob/main/ROADMAP.md) - epics, principles, and out-of-scope list
+- [sv-run-mvp roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/sv-run-mvp/roadmap.md) - slices R1–R5
+- [cli-operations roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/cli-operations/roadmap.md) - slices R6–R14
+- [GOALS.md](https://github.com/markheydon/solo-vault/blob/main/GOALS.md) and [SCOPE.md](https://github.com/markheydon/solo-vault/blob/main/SCOPE.md) - project context for contributors and agents
