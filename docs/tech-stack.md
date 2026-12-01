@@ -10,7 +10,7 @@ This page describes what the repository uses today and what Epic E1 is expected 
 | Solution | [`SoloVault.slnx`](../SoloVault.slnx) with [`src/SoloVault/`](../src/SoloVault/) and [`tests/SoloVault.Tests/`](../tests/SoloVault.Tests/) until E1 defines the CLI layout |
 | Tests | **xUnit v3** with Microsoft.Testing.Platform; **NSubstitute** where mocks are needed; built-in `Assert` only |
 | Quality | Warnings as errors; nullable reference types; UK English in docs and comments |
-| Agents | [`AGENTS.md`](../AGENTS.md), project skills under `.agents/skills/`, Cursor dotnet/Aspire plugin skills as configured |
+| Agents | [`AGENTS.md`](../AGENTS.md), project skills under `.agents/skills/`, Cursor **dotnet-agent-skills** and Spec Kit skills per [`.cursor/settings.json`](../.cursor/settings.json) |
 | Feature planning | Spec Kit and `specs/` roadmaps; no vendored spec implementation yet |
 | CI | Build, test, format verify, and em dash check on pull requests and `main` |
 
@@ -30,7 +30,7 @@ This page describes what the repository uses today and what Epic E1 is expected 
 
 The [Dev Container](../.devcontainer/devcontainer.json) targets .NET 10 and agent-oriented tooling. It includes **Azure CLI** so `az login` works inside the container, which matches the intended MVP developer flow.
 
-The container also carries **Aspire**, **Docker-in-Docker**, and **Spec Kit** from the original C# OSS template. Those features support orchestration experiments and roadmap specify work; they are not Solo Vault product architecture. Trimming them is a separate decision if the Dev Container should shrink later.
+The container also includes **Aspire CLI**, **Docker-in-Docker**, and **Spec Kit** features. They support optional orchestration experiments and `specs/` specify work; they are not Solo Vault product architecture. Trimming them is a separate decision if the Dev Container should shrink later.
 
 For HTTPS when the Dev Container runs on WSL, [`scripts/export-dev-cert-for-windows-host.sh`](../scripts/export-dev-cert-for-windows-host.sh) can export the ASP.NET dev cert for a Windows browser.
 

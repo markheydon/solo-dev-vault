@@ -43,5 +43,5 @@ Do not implement without an explicit scope change (see also [ROADMAP.md](ROADMAP
 
 | Date | Change | Reason |
 | --- | --- | --- |
-| 2026-12-01 | Solo Vault product scope | Replace template placeholders |
+| 2026-12-01 | Solo Vault product scope | Initial product statement |
 | 2026-12-01 | Epic E2 command list aligned with roadmap (R12–R14) | Product review |

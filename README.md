@@ -4,8 +4,6 @@ Open-source developer secrets workflow around **Azure Key Vault** and **Microsof
 
 The first delivery is **`sv run`**: clone a repo, sign in to Azure, and run your app with credentials injected into a **child process** only. That CLI is **not implemented yet**; see [ROADMAP.md](ROADMAP.md) and [docs/product.md](docs/product.md).
 
-This repository began from [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) and is now the Solo Vault product repo.
-
 ## Intended MVP workflow
 
 ```text

@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Aspire AppHost
 
-Follow `CONVENTIONS.md` and `AGENTS.md` (Aspire and dependencies). Do not vendor Aspire plugin skills into `.agents/skills/`; use the **aspire-skills/aspire** Cursor plugin. Do not unit-test AppHost resource modelling or orchestration (see [testing.mdc](testing.mdc)).
+Follow `CONVENTIONS.md` and `AGENTS.md`. Do not vendor Aspire plugin skills into `.agents/skills/`; use the **aspire-skills/aspire** Cursor plugin. Do not unit-test AppHost resource modelling or orchestration (see [testing.mdc](testing.mdc)).
 
 When the distributed app is modelled in a .NET Aspire AppHost, consume integrated resources through the DI registrations and client types from the matching Aspire integration package. Do not construct connections from hard-coded connection strings when AppHost already models that resource.
 

@@ -64,4 +64,4 @@ If `sv run` does not materially improve that workflow after Epic E1 is implement
 
 | Date | Change | Reason |
 | --- | --- | --- |
-| 2026-12-01 | Solo Vault product goals | Replace template placeholders |
+| 2026-12-01 | Solo Vault product goals | Initial product statement |

@@ -21,4 +21,4 @@ See [plan/RELEASE.md](plan/RELEASE.md). This repository creates **GitHub Release
 
 | Date | Change | Reason |
 | --- | --- | --- |
-| 2026-12-01 | Solo Vault versioning notes | Replace template placeholders |
+| 2026-12-01 | Solo Vault versioning notes | Initial product statement |
