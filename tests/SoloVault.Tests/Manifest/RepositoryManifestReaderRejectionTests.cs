@@ -46,6 +46,46 @@ public sealed class RepositoryManifestReaderRejectionTests
     }
 
     [Fact]
+    public void Parse_DuplicateEnvironmentKey_RejectedDuplicateKey()
+    {
+        const string json = "{\"vault\":\"mark-dev-secrets\",\"environment\":{\"VAR_A\":\"secret-a\",\"VAR_A\":\"secret-b\"}}";
+        var outcome = ManifestTestHelpers.Reader.Parse(ManifestTestHelpers.Utf8(json));
+        AssertRejected(outcome, ManifestRule.DuplicateKey, ManifestLocation.File, []);
+    }
+
+    [Fact]
+    public void Parse_MissingVault_RejectedVaultMissing()
+    {
+        const string json = "{\"environment\":{\"VAR_A\":\"secret-a\"}}";
+        var outcome = ManifestTestHelpers.Reader.Parse(ManifestTestHelpers.Utf8(json));
+        AssertRejected(outcome, ManifestRule.VaultMissing, ManifestLocation.Vault, []);
+    }
+
+    [Fact]
+    public void Parse_TrailingComma_RejectedNotJsonObject()
+    {
+        const string json = "{\"vault\":\"mark-dev-secrets\",\"environment\":{\"VAR_A\":\"secret-a\",}}";
+        var outcome = ManifestTestHelpers.Reader.Parse(ManifestTestHelpers.Utf8(json));
+        AssertRejected(outcome, ManifestRule.NotJsonObject, ManifestLocation.File, []);
+    }
+
+    [Fact]
+    public void Parse_JsonComment_RejectedNotJsonObject()
+    {
+        const string json = """
+            {
+              "vault": "mark-dev-secrets",
+              // comment
+              "environment": {
+                "VAR_A": "secret-a"
+              }
+            }
+            """;
+        var outcome = ManifestTestHelpers.Reader.Parse(ManifestTestHelpers.Utf8(json));
+        AssertRejected(outcome, ManifestRule.NotJsonObject, ManifestLocation.File, []);
+    }
+
+    [Fact]
     public void Parse_VaultUrl_RejectedVaultNameWithoutSentinel()
     {
         var json = "{\"vault\":\"" + VaultSentinel + "\",\"environment\":{\"VAR_A\":\"secret-a\"}}";

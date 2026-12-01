@@ -29,6 +29,7 @@ public sealed class RepositoryManifestReaderTests
         Assert.Equal("freeagent-sandbox-client-id", outcome.Manifest.Mappings[0].SecretName);
         Assert.Equal("FREEAGENT_CLIENT_SECRET", outcome.Manifest.Mappings[1].EnvironmentVariableName);
         Assert.Equal("freeagent-sandbox-client-secret", outcome.Manifest.Mappings[1].SecretName);
+        Assert.IsType<EnvironmentMapping[]>(outcome.Manifest.Mappings);
     }
 
     [Fact]

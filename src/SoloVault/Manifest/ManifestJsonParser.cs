@@ -160,7 +160,7 @@ internal static class ManifestJsonParser
                 return caseConflict;
             }
 
-            return ManifestOutcome.Accepted(new RepositoryManifest(vaultName, mappings));
+            return ManifestOutcome.Accepted(new RepositoryManifest(vaultName, mappings.ToArray()));
         }
         catch (JsonException)
         {
