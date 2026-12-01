@@ -11,4 +11,4 @@ Technical reference for repository configuration and the `sv` CLI. Content will 
 
 ## Pages
 
-- [Repository manifest](repository-manifest.md) - intended committed configuration shape (schema TBD)
+- [Repository manifest](repository-manifest.md) - normative `solo-vault.json` contract for slice R1

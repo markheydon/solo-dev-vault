@@ -35,4 +35,4 @@ Approved binding decisions use **Accepted**. Amend with an inline status note (s
 
 | ADR | Title | Status | Agent note |
 | --- | --- | --- | --- |
-| *(none yet)* | | | |
+| [adr-0001-repository-manifest.md](adr-0001-repository-manifest.md) | In-process repository manifest parser | Accepted | Binding - public `SoloVault.Manifest` API, no Azure in R1 |
