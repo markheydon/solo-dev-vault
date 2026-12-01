@@ -19,7 +19,7 @@ The first delivery is **Epic E1** (`sv run`): clone a repo, sign in to Azure, an
 
 ## Technology direction (headline)
 
-[`SoloVault.slnx`](SoloVault.slnx) already ships a minimal `SoloVault` library and `SoloVault.Tests` scaffold. Epic E1 specify work may replace that with projects such as `SoloVault.Cli`, `SoloVault.Core`, and `SoloVault.Azure` (or a simpler split). Exact layout is decided at specify time, not in this roadmap. Testing defaults: xUnit v3, NSubstitute where needed, built-in asserts; unit tests must not require real Azure credentials.
+[`SoloVault.slnx`](SoloVault.slnx) ships a `SoloVault` library with the R1 manifest reader (`SoloVault.Manifest`) and `SoloVault.Tests`. Epic E1 may add projects such as `SoloVault.Cli`, `SoloVault.Core`, and `SoloVault.Azure` (or a simpler split). Exact CLI layout is decided at specify time, not in this roadmap. Testing defaults: xUnit v3, NSubstitute where needed, built-in asserts; unit tests must not require real Azure credentials.
 
 ## Epics
 
@@ -59,3 +59,4 @@ Do not open new slices for the following without an explicit scope change:
 |------|--------|
 | 2026-12-01 | Initial product roadmap decomposition (root + epics E1, E2) |
 | 2026-12-01 | Epic E2 slices R12–R14 (`sv doctor`, `sv init`, profiles); `sv get` lower product priority |
+| 2026-12-01 | Slice R1 repository manifest (library reader and normative `solo-vault.json` contract) |

@@ -24,9 +24,9 @@ Developers need client IDs, client secrets, API keys, and tokens while working a
 - Limit exposure to the shortest practical lifetime.
 - Keep v1 small; a future Blazor UI may share core services but is not v1.
 
-## Illustrative configuration (schema TBD)
+## Repository manifest
 
-A repo might need `FREEAGENT_CLIENT_ID` and `FREEAGENT_CLIENT_SECRET` as environment variables. A committed manifest maps those names to Key Vault **secret names**, not values:
+A repo might need `FREEAGENT_CLIENT_ID` and `FREEAGENT_CLIENT_SECRET` as environment variables. The committed file `solo-vault.json` at the repository root maps those environment variable names to Key Vault **secret names**, not values:
 
 ```json
 {
@@ -38,7 +38,7 @@ A repo might need `FREEAGENT_CLIENT_ID` and `FREEAGENT_CLIENT_SECRET` as environ
 }
 ```
 
-The mapping is safe to commit. Filename and schema are decided in slice R1 specify work. See [Repository manifest](../reference/repository-manifest.md) for the reference page.
+The mapping is safe to commit. Slice **R1** defines the normative shape; see [Repository manifest](../reference/repository-manifest.md). The `SoloVault.Manifest` library can validate a manifest without Azure credentials. The `sv` CLI does not use it yet.
 
 ## Primary workflow: `sv run` (Epic E1)
 

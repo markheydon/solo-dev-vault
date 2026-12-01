@@ -8,16 +8,17 @@ nav_order: 2
 
 This page describes what the repository uses today and what Epic E1 is expected to add. It does not fix implementation choices that remain open until specify time (see [Product model](product.md)).
 
-## Today (repository scaffold)
+## Today (library; CLI pending)
 
 | Area | Choice |
 | --- | --- |
 | Language | C# on **.NET 10** (`net10.0`; SDK pinned in [`global.json`](https://github.com/markheydon/solo-vault/blob/main/global.json)) |
-| Solution | [`SoloVault.slnx`](https://github.com/markheydon/solo-vault/blob/main/SoloVault.slnx) with [`src/SoloVault/`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault) and [`tests/SoloVault.Tests/`](https://github.com/markheydon/solo-vault/tree/main/tests/SoloVault.Tests) until E1 defines the CLI layout |
+| Solution | [`SoloVault.slnx`](https://github.com/markheydon/solo-vault/blob/main/SoloVault.slnx) with [`src/SoloVault/`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault) and [`tests/SoloVault.Tests/`](https://github.com/markheydon/solo-vault/tree/main/tests/SoloVault.Tests) until E1 adds the CLI host |
+| Product code | [`SoloVault.Manifest`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault/Manifest) (slice R1): read and validate root `solo-vault.json` without Azure |
 | Tests | **xUnit v3** with Microsoft.Testing.Platform; **NSubstitute** where mocks are needed; built-in `Assert` only |
 | Quality | Warnings as errors; nullable reference types; UK English in docs and comments |
 | Agents | [`AGENTS.md`](https://github.com/markheydon/solo-vault/blob/main/AGENTS.md), project skills under `.agents/skills/`, Cursor **dotnet-agent-skills** and Spec Kit skills per [`.cursor/settings.json`](https://github.com/markheydon/solo-vault/blob/main/.cursor/settings.json) |
-| Feature planning | Spec Kit and `specs/` roadmaps; no vendored spec implementation yet |
+| Feature planning | Spec Kit and `specs/` roadmaps; R1 manifest reader shipped in the library; `sv` CLI not yet |
 | CI | Build, test, format verify, em dash check, and documentation site build on pull requests and `main` |
 
 ## Intended (Epic E1 and beyond)
@@ -42,7 +43,6 @@ For HTTPS when the Dev Container runs on WSL, [`scripts/export-dev-cert-for-wind
 
 ## Open design questions (not decided in docs)
 
-- Repository manifest filename and JSON schema
 - CLI parsing approach (framework versus minimal hand-rolled parser)
 - Project split (`SoloVault.Cli`, `SoloVault.Core`, `SoloVault.Azure`, or simpler)
 - `DefaultAzureCredential` versus more explicit Azure Identity credentials (without introducing `SOLOVAULT_CLIENT_SECRET`)

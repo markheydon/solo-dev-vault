@@ -23,7 +23,7 @@ Prerequisites will include:
 
 - A Microsoft Entra identity with Azure RBAC access to the Key Vault named in the manifest
 - Azure CLI (`az login`) or equivalent credential for local development
-- A committed non-secret manifest mapping environment variables to Key Vault secret names (see [Repository manifest](../reference/repository-manifest.md))
+- A committed `solo-vault.json` at the repository root mapping environment variables to Key Vault secret names (see [Repository manifest](../reference/repository-manifest.md); slice R1 is implemented in the library, not yet in the CLI)
 
 ## Read while you wait
 

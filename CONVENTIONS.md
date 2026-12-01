@@ -9,14 +9,16 @@ When in doubt, follow this file. Significant architecture changes need an ADR.
 
 ## Project structure
 
-Current scaffold (Epic E1 specify work may replace this with Cli/Core/Azure or a simpler split):
+Current layout (Epic E1 may add Cli/Core/Azure or a simpler split):
 
 ```text
 src/
 └── SoloVault/
+    └── Manifest/    # R1: RepositoryManifestReader and related public types
 
 tests/
 └── SoloVault.Tests/
+    └── Manifest/
 ```
 
 Add folders as slices land. Update this section when layout changes.

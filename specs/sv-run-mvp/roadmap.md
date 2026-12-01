@@ -38,7 +38,7 @@ The application receives normal environment variables and does not depend on Key
 
 A repository may need `FREEAGENT_CLIENT_ID` and `FREEAGENT_CLIENT_SECRET` as environment variables. The committed manifest maps those names to Key Vault **secret names** (not values), for example `freeagent-sandbox-client-id` and `freeagent-sandbox-client-secret`.
 
-**Illustrative only** (filename and schema are TBD at specify time):
+Committed at the repository root as `solo-vault.json` (normative shape in [docs/reference/repository-manifest.md](../../docs/reference/repository-manifest.md) and [specs/001-repository-manifest/spec.md](../001-repository-manifest/spec.md)):
 
 ```json
 {
@@ -64,7 +64,7 @@ Authentication for local development should use the developer's Microsoft Entra 
 
 | ID | Sub-feature | Intent | Scope boundary | Depends on | Status | Sub-spec |
 |----|-------------|--------|----------------|------------|--------|----------|
-| R1 | Repository manifest | Committed non-secret map from env var names to Key Vault secret names, plus which vault to use | In: parse and reject value-like content. Filename `solo-vault.json` and schema in the sub-spec. MVP: single vault per file. Deferred: multi-profile manifest layout ([R14](../cli-operations/roadmap.md)), resource tags | - | planned | [spec](../001-repository-manifest/spec.md) |
+| R1 | Repository manifest | Committed non-secret map from env var names to Key Vault secret names, plus which vault to use | In: parse and reject value-like content. Filename `solo-vault.json` and schema in the sub-spec. MVP: single vault per file. Deferred: multi-profile manifest layout ([R14](../cli-operations/roadmap.md)), resource tags | - | done | [spec](../001-repository-manifest/spec.md) |
 | R2 | Read required secrets | Current Microsoft Entra identity reads only the named secrets under existing Azure RBAC | In: data plane read only. No Solo Vault client secret; investigate DefaultAzureCredential / AzureCliCredential rather than assuming `az` shell-out. Deferred: list/set, access policies, vault create, managed identity for hosted apps | - | planned | - |
 | R3 | Child process host | Run a command with injected env vars, leave parent shell unchanged, return child exit code | In: Windows and Linux (WSL, Dev Containers, Codespaces as Linux). Caller supplies secret values. Deferred: `sv env`, user-secrets | - | planned | - |
 | R4 | `sv run` | Discover manifest, fetch required secrets, inject into child, exit with child code | In: happy path for the primary workflow. Diagnostics name vaults and secret names, never values. Document ephemeral env exposure. Deferred: every Epic E2 command | R1, R2, R3 | planned | - |
