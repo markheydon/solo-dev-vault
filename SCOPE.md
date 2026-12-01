@@ -21,7 +21,7 @@ Success criterion: [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md#mvp
 
 ## Planned but not v1.0 (Epic E2)
 
-Epic **E2**: secondary CLI (`get`, `list`, `set`, `sync`, `env`, vault discovery). Specify only after the dependencies in [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) are satisfied.
+Epic **E2**: secondary CLI (`doctor`, `set`, `list`, `init`, profiles, vault discovery, then lower-priority `get`, `sync`, `env`). Specify only after the dependencies in [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) are satisfied.
 
 ---
 
@@ -44,3 +44,4 @@ Do not implement without an explicit scope change (see also [ROADMAP.md](ROADMAP
 | Date | Change | Reason |
 | --- | --- | --- |
 | 2026-12-01 | Solo Vault product scope | Replace template placeholders |
+| 2026-12-01 | Epic E2 command list aligned with roadmap (R12–R14) | Product review |

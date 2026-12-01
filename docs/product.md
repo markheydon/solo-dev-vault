@@ -62,22 +62,25 @@ The CLI should discover configuration, authenticate with the developer's Azure i
 
 ## Secondary workflows (Epic E2, post-MVP)
 
-Designed after E1, not required for the MVP success criterion:
+Designed after E1, not required for the MVP success criterion. Suggested product priority (see [specs/cli-operations/roadmap.md](../specs/cli-operations/roadmap.md)):
 
-| Command | Purpose | Caution |
+| Command / feature | Purpose | Caution |
 | --- | --- | --- |
-| `sv get` | Show one secret when a human genuinely needs the value | Must not become normal workflow |
-| `sv list` | Names and metadata only | No values by default |
+| `sv doctor` | Readiness check (auth, manifest, vault, secret existence); no values displayed | Especially useful on a new laptop, Dev Container, or Codespace |
 | `sv set` | Create or update a secret | Value must not go in argv or shell history |
+| `sv list` | Names and metadata only | No values by default |
+| `sv init` | Interactive creation of a safe committed manifest | Must not prompt for or write secret values |
+| Profiles (`--profile`) | Select context (e.g. `sv run --profile sandbox dotnet run`) | Profile names do not grant access; Azure RBAC is the boundary |
+| Vault discovery | List Key Vaults visible to the identity (e.g. via tags, names TBD) | Control plane only; no secret values |
+| `sv get` | Show one secret when a human genuinely needs the value | Lower priority; must not become normal workflow |
 | `sv sync` | Populate .NET user-secrets | Persistent copy; secondary to `sv run` |
 | `sv env` | Export into the current shell | Credentials remain in the shell |
-| Vault discovery | List Key Vaults visible to the identity (e.g. via tags, names TBD) | Control plane only; no secret values |
 
 ## Azure architecture
 
 - Start with Key Vault as the only backend.
-- Separate vaults per environment (for example development versus production) are normal; one giant vault is not assumed.
-- Developers should **not** automatically receive production access because they can run Solo Vault.
+- Separate vaults per environment (for example development versus production) are normal; one giant vault is not assumed. Post-MVP **profiles** (slice R14) are the intended way to select which vault/context to use; profile names such as `sandbox` or `development` are ordinary labels, not a privileged `production` keyword.
+- Developers should **not** automatically receive production access because they can run Solo Vault or choose a profile name.
 - Control plane operations (discovery, management) and data plane reads (secret values) must be treated separately in permissions and threat modelling.
 
 Production applications in Azure should use platform mechanisms and managed identities, not `sv run`. Solo Vault targets **local and development** secret friction.
@@ -123,5 +126,5 @@ If that is substantially easier and safer than keeping credentials in a note, th
 
 - [ROADMAP.md](../ROADMAP.md) - epics, principles, and out-of-scope list
 - [specs/sv-run-mvp/roadmap.md](../specs/sv-run-mvp/roadmap.md) - slices R1–R5
-- [specs/cli-operations/roadmap.md](../specs/cli-operations/roadmap.md) - slices R6–R11
+- [specs/cli-operations/roadmap.md](../specs/cli-operations/roadmap.md) - slices R6–R14
 - [GOALS.md](../GOALS.md) and [SCOPE.md](../SCOPE.md) - project context for contributors and agents

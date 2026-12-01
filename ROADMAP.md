@@ -26,18 +26,18 @@ The first delivery is **Epic E1** (`sv run`): clone a repo, sign in to Azure, an
 | Epic | Name | Intent | Depends on | Status | Sub-roadmap |
 |------|------|--------|------------|--------|-------------|
 | E1 | `sv run` (MVP) | Prove clone → `az login` → `sv run <cmd>` with secrets only in the child process | - | planned | [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md) |
-| E2 | CLI operations | Secondary commands (`get`, `list`, `set`, `sync`, `env`, vault discovery) after the MVP foundation exists | E1 (at minimum slice R2; R9/R10 also need R1) | planned | [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) |
+| E2 | CLI operations | Secondary commands (`doctor`, `set`, `list`, `init`, profiles, vault discovery, then lower-priority `get`, `sync`, `env`) after the MVP foundation exists | E1 (at minimum slice R2; several slices also need R1 and/or R4) | planned | [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) |
 
 Epic **E2** is not required for the MVP success criterion. Specify its slices only after the dependencies named in each epic roadmap are **done**.
 
 ## Slice index (global IDs)
 
-Stable IDs **R1**–**R11** are defined in the epic sub-roadmaps. Do not renumber once a sub-spec references an ID.
+Stable IDs **R1**–**R14** are defined in the epic sub-roadmaps. Do not renumber once a sub-spec references an ID.
 
 | IDs | Epic | Sub-roadmap |
 |-----|------|-------------|
 | R1–R5 | E1 `sv run` (MVP) | [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md) |
-| R6–R11 | E2 CLI operations | [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) |
+| R6–R14 | E2 CLI operations | [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) |
 
 When a slice runs through Spec Kit, set its `Sub-spec` column in the epic roadmap to that feature directory and update `Status` as work progresses.
 
@@ -58,3 +58,4 @@ Do not open new slices for the following without an explicit scope change:
 | Date | Change |
 |------|--------|
 | 2026-12-01 | Initial product roadmap decomposition (root + epics E1, E2) |
+| 2026-12-01 | Epic E2 slices R12–R14 (`sv doctor`, `sv init`, profiles); `sv get` lower product priority |

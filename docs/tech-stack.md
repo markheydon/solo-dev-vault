@@ -41,5 +41,6 @@ For HTTPS when the Dev Container runs on WSL, [`scripts/export-dev-cert-for-wind
 - Project split (`SoloVault.Cli`, `SoloVault.Core`, `SoloVault.Azure`, or simpler)
 - `DefaultAzureCredential` versus more explicit Azure Identity credentials (without introducing `SOLOVAULT_CLIENT_SECRET`)
 - Resource tag names for vault discovery (Epic E2)
+- Multi-profile manifest layout and `sv init` prompt flow (follow schema from slice R1; slices R13 and R14)
 
 Implementation should follow [ROADMAP.md](../ROADMAP.md) slices and an ADR when architecture is committed.
