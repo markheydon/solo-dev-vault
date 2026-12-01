@@ -16,8 +16,8 @@ Rejections for [repository-manifest.md](repository-manifest.md). A diagnostic ha
 | --- | --- |
 | `File` | The file as a whole: I/O, size, encoding, JSON syntax, duplicate keys, unexpected properties. |
 | `Vault` | The `vault` property is missing, not text, or not a vault name. |
-| `Environment` | The `environment` object is missing, not an object, empty, or its key is not an environment variable name. Also used for case conflicts reported against the map. |
-| `EnvironmentVariable` | A legal environment variable name whose value failed, or a case conflict that names those variables. |
+| `Environment` | The `environment` object is missing, not an object, empty, or its key is not an environment variable name. |
+| `EnvironmentVariable` | A legal environment variable name whose value failed, or a case conflict that names those variables (`EnvironmentCaseConflict`, `SecretCaseConflict`). |
 
 ## Rules
 

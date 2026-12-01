@@ -117,7 +117,7 @@ These rules are the value-like check for this slice. Text that matches is a name
 | Item | Allowed | Length | Shape |
 | --- | --- | --- | --- |
 | Vault name | ASCII letters `A-Z` and `a-z`, digits `0-9`, hyphens | 3 to 24 | Starts with a letter. Ends with a letter or a digit. No consecutive hyphens. |
-| Secret name | ASCII letters `A-Z` and `a-z`, digits `0-9`, hyphens | 1 to 127 | No other characters. Consecutive hyphens are allowed. |
+| Secret name | ASCII letters `A-Z` and `a-z`, digits `0-9`, hyphens | 1 to 127 | No other characters. Consecutive hyphens and leading or trailing hyphens are allowed. |
 | Environment variable name | ASCII letters `A-Z` and `a-z`, digits `0-9`, underscores | 1 to 128 | Starts with a letter or an underscore. |
 
 Letters and digits in this table mean English ASCII only. Any other character, including a letter or digit from another writing system, is rejected. Case comparison for FR-010 and FR-013 uses English ASCII letter case only.

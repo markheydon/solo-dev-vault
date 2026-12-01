@@ -66,7 +66,7 @@ specs/001-repository-manifest/
 │   └── library.md
 ├── checklists/
 │   └── requirements.md
-└── tasks.md             # Phase 2 (/speckit-tasks) - not created here
+└── tasks.md             # Phase 2 (/speckit-tasks)
 ```
 
 ### Source Code (repository root)
@@ -74,22 +74,31 @@ specs/001-repository-manifest/
 ```text
 src/SoloVault/
 ├── Manifest/
-│   ├── RepositoryManifest.cs
 │   ├── EnvironmentMapping.cs
-│   ├── ManifestOutcome.cs
+│   ├── RepositoryManifest.cs
+│   ├── ManifestEnums.cs
 │   ├── ManifestDiagnostic.cs
-│   └── RepositoryManifestReader.cs
+│   ├── ManifestOutcome.cs
+│   ├── ManifestDiagnosticMessages.cs
+│   ├── ManifestNameValidator.cs
+│   ├── ManifestAscii.cs
+│   ├── RepositoryManifestReader.cs
+│   ├── ManifestJsonParser.cs (internal)
+│   └── ManifestDiagnosticFactory.cs (internal)
 └── SoloVault.csproj
 
 tests/SoloVault.Tests/
 └── Manifest/
-    └── RepositoryManifestReaderTests.cs
+    ├── RepositoryManifestReaderTests.cs
+    ├── RepositoryManifestReaderRejectionTests.cs
+    ├── RepositoryManifestReaderReadTests.cs
+    └── RepositoryManifestReaderShapeTests.cs
 
 adr/adr-0001-repository-manifest.md
 docs/reference/repository-manifest.md
 ```
 
-**Structure Decision**: Keep the scaffold project `src/SoloVault` and the existing test project. Add a `Manifest` folder for the reader, the accepted model, and the diagnostic. Do not add a CLI project, a Core/Azure split, or an interface with one implementation. Remove `Placeholder` and its test once a real public type exists. With the implementing change, add `adr/adr-0001-repository-manifest.md` (Accepted) describing this in-process parser and the absence of an Azure dependency, and update the ADR index. Update `docs/reference/repository-manifest.md` so the published reference matches the spec instead of the earlier "schema TBD" illustration. `docs/index.md` and `docs/reference/index.md` should drop the "schema TBD" wording in the same change.
+**Structure Decision**: Keep the scaffold project `src/SoloVault` and the existing test project. Add a `Manifest` folder for the reader, the accepted model, and the diagnostic. Split tests by concern (accept, file rejection, `ReadAsync`, shape/case) so MTP filters stay clear; see `tasks.md`. Do not add a CLI project, a Core/Azure split, or an interface with one implementation. Remove `Placeholder` and its test once a real public type exists. With the implementing change, add `adr/adr-0001-repository-manifest.md` (Accepted) describing this in-process parser and the absence of an Azure dependency, and update the ADR index. Update `docs/reference/repository-manifest.md` so the published reference matches the spec instead of the earlier "schema TBD" illustration. `docs/index.md` and `docs/reference/index.md` should drop the "schema TBD" wording in the same change.
 
 ## Complexity Tracking
 

@@ -40,7 +40,7 @@ Whitespace is not trimmed. Characters outside the set below are rejected, includ
 | Item | Allowed | Length | Shape |
 | --- | --- | --- | --- |
 | Vault name | ASCII letters, digits, hyphens | 3 to 24 | Starts with a letter. Ends with a letter or a digit. No consecutive hyphens. |
-| Secret name | ASCII letters, digits, hyphens | 1 to 127 | Consecutive hyphens are allowed. |
+| Secret name | ASCII letters, digits, hyphens | 1 to 127 | Consecutive hyphens and leading or trailing hyphens are allowed. |
 | Environment variable name | ASCII letters, digits, underscores | 1 to 128 | Starts with a letter or an underscore. |
 
 Two environment variable names that differ only by ASCII letter case are rejected. Two secret names that differ only by ASCII letter case are rejected. Two mappings may share a secret name when every character matches.
