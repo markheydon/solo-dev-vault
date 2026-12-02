@@ -18,13 +18,13 @@ public sealed class AzureCliSecretGatewayTests
     }
 
     [Fact]
-    public void ToPrepareSignInFailure_HttpRequestException_ReturnsVaultUnreachableBeforeNamedRead()
+    public void ToPrepareSignInFailure_HttpRequestException_ReturnsUnreadableBeforeNamedRead()
     {
         var ex = new HttpRequestException("ignored");
 
         var failure = AzureCliSecretGateway.ToPrepareSignInFailure(ex);
 
-        Assert.Equal(SecretReadFailureKind.VaultUnreachable, failure.Kind);
+        Assert.Equal(SecretReadFailureKind.Unreadable, failure.Kind);
         Assert.False(failure.DuringNamedRead);
     }
 

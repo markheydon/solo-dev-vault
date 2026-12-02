@@ -183,6 +183,24 @@ public sealed class RequiredSecretReaderTests
     }
 
     [Fact]
+    public async Task ReadAsync_UnreadableBeforeRead_ReturnsNoValues()
+    {
+        var gateway = Substitute.For<IRequiredSecretGateway>();
+        gateway.PrepareSignInAsync(Vault, CancellationToken).Returns(
+            new SecretGatewayFailure(SecretReadFailureKind.Unreadable, DuringNamedRead: false));
+
+        var reader = new RequiredSecretReader(gateway);
+        var outcome = await reader.ReadAsync(Vault, ["alpha"], CancellationToken);
+
+        Assert.Equal(SecretReadOutcomeKind.Failed, outcome.Kind);
+        Assert.Null(outcome.Values);
+        Assert.Equal(SecretReadFailureKind.Unreadable, outcome.Failure!.Kind);
+        Assert.Equal(SecretReadMessages.UnreadableBeforeRead(Vault), outcome.Failure.Message);
+        Assert.Equal(Vault, outcome.Failure.VaultName);
+        Assert.Null(outcome.Failure.SecretName);
+    }
+
+    [Fact]
     public async Task ReadAsync_SecondSecretFails_ReturnsNoValues()
     {
         var gateway = Substitute.For<IRequiredSecretGateway>();

@@ -135,6 +135,11 @@ internal sealed class AzureCliSecretGateway : IRequiredSecretGateway
         }
 
         var kind = SecretFailureClassifier.Classify(exception);
+        if (kind == SecretReadFailureKind.VaultUnreachable)
+        {
+            kind = SecretReadFailureKind.Unreadable;
+        }
+
         return new SecretGatewayFailure(kind, DuringNamedRead: false);
     }
 
