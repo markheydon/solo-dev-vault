@@ -241,19 +241,7 @@ internal sealed class AzureCliSecretGateway : IRequiredSecretGateway
                 return null;
             }
 
-            using var document = JsonDocument.Parse(output);
-            if (document.RootElement.TryGetProperty("suffixes", out var suffixes)
-                && suffixes.TryGetProperty("keyVaultDns", out var dns)
-                && dns.ValueKind == JsonValueKind.String)
-            {
-                var suffix = dns.GetString();
-                if (string.IsNullOrEmpty(suffix))
-                {
-                    return null;
-                }
-
-                return suffix.StartsWith('.') ? suffix : "." + suffix;
-            }
+            return TryGetKeyVaultSuffixFromCloudJson(output);
         }
         catch (OperationCanceledException)
         {
@@ -263,7 +251,41 @@ internal sealed class AzureCliSecretGateway : IRequiredSecretGateway
         {
             return null;
         }
+    }
 
-        return null;
+    internal static string? TryGetKeyVaultSuffixFromCloudJson(string cloudShowJson)
+    {
+        try
+        {
+            using var document = JsonDocument.Parse(cloudShowJson);
+            if (!document.RootElement.TryGetProperty("suffixes", out var suffixes)
+                || !TryGetKeyVaultDnsSuffix(suffixes, out var dns)
+                || dns.ValueKind != JsonValueKind.String)
+            {
+                return null;
+            }
+
+            var suffix = dns.GetString();
+            if (string.IsNullOrEmpty(suffix))
+            {
+                return null;
+            }
+
+            return suffix.StartsWith('.') ? suffix : "." + suffix;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    private static bool TryGetKeyVaultDnsSuffix(JsonElement suffixes, out JsonElement dns)
+    {
+        if (suffixes.TryGetProperty("keyVaultDns", out dns))
+        {
+            return true;
+        }
+
+        return suffixes.TryGetProperty("keyvaultDns", out dns);
     }
 }
