@@ -1,0 +1,41 @@
+using System.Net;
+using Azure;
+using SoloVault.Secrets;
+
+namespace SoloVault.Tests.Secrets;
+
+public sealed class AzureCliSecretGatewayTests
+{
+    [Fact]
+    public void ToPrepareSignInFailure_UnauthorizedRequest_ReturnsNotSignedInBeforeNamedRead()
+    {
+        var ex = new RequestFailedException(401, "ignored", "Unauthorized", null);
+
+        var failure = AzureCliSecretGateway.ToPrepareSignInFailure(ex);
+
+        Assert.Equal(SecretReadFailureKind.NotSignedIn, failure.Kind);
+        Assert.False(failure.DuringNamedRead);
+    }
+
+    [Fact]
+    public void ToPrepareSignInFailure_HttpRequestException_ReturnsUnreadableBeforeNamedRead()
+    {
+        var ex = new HttpRequestException("ignored");
+
+        var failure = AzureCliSecretGateway.ToPrepareSignInFailure(ex);
+
+        Assert.Equal(SecretReadFailureKind.Unreadable, failure.Kind);
+        Assert.False(failure.DuringNamedRead);
+    }
+
+    [Fact]
+    public void ToPrepareSignInFailure_UnclassifiedSdkFailure_ReturnsUnreadableBeforeNamedRead()
+    {
+        var ex = new RequestFailedException(503, "ignored", "ServiceUnavailable", null);
+
+        var failure = AzureCliSecretGateway.ToPrepareSignInFailure(ex);
+
+        Assert.Equal(SecretReadFailureKind.Unreadable, failure.Kind);
+        Assert.False(failure.DuringNamedRead);
+    }
+}

@@ -60,6 +60,7 @@ The `SoloVault.Manifest` namespace provides `RepositoryManifestReader` to parse 
 
 ## Related reading
 
+- [Required secret reader](required-secrets.md) - slice R2 reads named secrets after manifest naming
 - [Product model](../explanation/product.md) - principles and `sv run` workflow
 - [ADR-0001: In-process repository manifest parser](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0001-repository-manifest.md) - library design for R1
 - [sv-run-mvp roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/sv-run-mvp/roadmap.md) - slice R1 status in Epic E1

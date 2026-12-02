@@ -19,7 +19,7 @@ The first delivery is **Epic E1** (`sv run`): clone a repo, sign in to Azure, an
 
 ## Technology direction (headline)
 
-[`SoloVault.slnx`](SoloVault.slnx) ships a `SoloVault` library with the R1 manifest reader (`SoloVault.Manifest`) and `SoloVault.Tests`. Epic E1 may add projects such as `SoloVault.Cli`, `SoloVault.Core`, and `SoloVault.Azure` (or a simpler split). Exact CLI layout is decided at specify time, not in this roadmap. Testing defaults: xUnit v3, NSubstitute where needed, built-in asserts; unit tests must not require real Azure credentials.
+[`SoloVault.slnx`](SoloVault.slnx) ships a `SoloVault` library with the R1 manifest reader (`SoloVault.Manifest`), the R2 required-secret reader (`SoloVault.Secrets`), and `SoloVault.Tests`. Epic E1 may add projects such as `SoloVault.Cli`, `SoloVault.Core`, and `SoloVault.Azure` (or a simpler split). Exact CLI layout is decided at specify time, not in this roadmap. Testing defaults: xUnit v3, NSubstitute where needed, built-in asserts; unit tests must not require real Azure credentials.
 
 ## Epics
 
