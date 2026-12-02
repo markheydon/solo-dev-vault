@@ -49,5 +49,6 @@ Maintainers and contributors may run the CLI from a Solo Vault clone without a P
 
 ## Read next
 
+- [Evaluate in a Dev Container](evaluate-in-dev-container.md) - try Solo Vault in an isolated Dev Container before using your own repository
 - [Product model](../explanation/product.md) - behaviour and security model
 - [sv run](../reference/sv-run.md) - diagnostics and platform rules

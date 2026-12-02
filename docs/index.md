@@ -16,13 +16,17 @@ Engineering policy, release planning, and agent context live in the repository r
 ## Start here
 
 1. [Install `sv`](how-to/install-sv.md) on Windows, WSL, a Dev Container, or a Codespace
-2. [Getting started](tutorial/getting-started.md) - clone a repo, `az login`, `sv run`
-3. [Product model](explanation/product.md) - security posture and non-goals
+2. [Evaluate in a Dev Container](tutorial/evaluate-in-dev-container.md) - isolated try-out with a sample console app (optional before your own repo)
+3. [Getting started](tutorial/getting-started.md) - clone a repo, `az login`, `sv run`
+4. [Product model](explanation/product.md) - security posture and non-goals
+
+The published documentation site is built from release tags (`v*.*.*`), aligned with the same tags that ship `sv` binaries. Pushes to `main` still build the site in CI without publishing. The first finished release is **`v0.1.0`** (Epic E1: `sv run` and install); see [VERSIONING.md](https://github.com/markheydon/solo-vault/blob/main/VERSIONING.md).
 
 ## Documentation map
 
 | Document | Type | Audience |
 | --- | --- | --- |
+| [Evaluate in a Dev Container](tutorial/evaluate-in-dev-container.md) | Tutorial | End-to-end try-out in a Dev Container |
 | [Getting started](tutorial/getting-started.md) | Tutorial | First successful `sv run` |
 | [Install `sv`](how-to/install-sv.md) | How-to | Put `sv` on your PATH |
 | [Run `sv` from source](how-to/run-sv-from-source.md) | How-to | Contributors validating the CLI from a clone |

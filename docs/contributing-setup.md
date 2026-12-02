@@ -36,9 +36,11 @@ The container also includes Aspire CLI, Docker-in-Docker, and Spec Kit for `spec
 
 Install the **.NET 10 SDK** pinned in [`global.json`](https://github.com/markheydon/solo-vault/blob/main/global.json).
 
-## Install `sv` from this clone (pre-release)
+## Install `sv` (contributors)
 
-Before the first finished GitHub Release, you can put `sv` on your `PATH` from a local build without downloading assets. See [Pre-release: install from a clone](how-to/install-sv.md#pre-release-install-from-a-clone) in the install how-to (`--source` / `-Source`). That is for contributors validating install behaviour, not the adopter install flow.
+Adopters install from [GitHub Releases](https://github.com/markheydon/solo-vault/releases) using [Install `sv`](how-to/install-sv.md). Smoke-test that flow in isolation with [Evaluate in a Dev Container](tutorial/evaluate-in-dev-container.md) (`samples/evaluation/`) without using the repository Dev Container above.
+
+To validate install scripts against a local build (no download), use [Install from a clone](how-to/install-sv.md#install-from-a-clone-contributors) (`--source` / `-Source`). That path reports identity `0.0.1` and is for contributors only, not the adopter install flow.
 
 ## Build, format, and test
 
@@ -81,7 +83,7 @@ On Windows (PowerShell):
 
 The first run downloads the `ruby:3.3-bookworm` image and installs gems into `docs/vendor/` (gitignored). If the port is in use or Ctrl+C does not stop the server, run `./scripts/invoke-docs-site.sh stop`.
 
-Production publishes via the [Deploy documentation site](https://github.com/markheydon/solo-vault/blob/main/.github/workflows/docs-pages.yml) workflow (GitHub Actions). In repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**, not the legacy `/docs` Jekyll builder.
+Production publishes via the [Deploy documentation site](https://github.com/markheydon/solo-vault/blob/main/.github/workflows/docs-pages.yml) workflow (GitHub Actions) when a release tag `v*.*.*` is pushed, alongside the Release workflow. Pushes to `main` still build the site in CI but do not deploy to Pages. In repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**, not the legacy `/docs` Jekyll builder. Maintainer checklist: [RELEASE.md](https://github.com/markheydon/solo-vault/blob/main/plan/RELEASE.md).
 
 See [docs/README.md](https://github.com/markheydon/solo-vault/blob/main/docs/README.md) for the published URL.
 

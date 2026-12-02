@@ -18,6 +18,7 @@ rg_args=(
   --glob '!**/node_modules/**'
   --glob '!**/bin/**'
   --glob '!**/obj/**'
+  --glob '!**/vendor/**'
   "$pattern"
   src
   tests

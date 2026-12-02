@@ -9,4 +9,4 @@ permalink: /tutorial
 
 Learning-oriented guides for developers adopting Solo Vault.
 
-Start with [Getting started](getting-started.md) after [Install `sv`](../how-to/install-sv.md).
+After [Install `sv`](../how-to/install-sv.md), try [Evaluate in a Dev Container](evaluate-in-dev-container.md) for an isolated walk-through, or [Getting started](getting-started.md) when you already have an application repository with a manifest.

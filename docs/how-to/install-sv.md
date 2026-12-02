@@ -89,11 +89,11 @@ Removal uses the uninstall script copied into your profile at install time. It d
 
 Open a new terminal to confirm `sv` no longer starts from this install. Another program named `sv` elsewhere may still start; removal deletes only this published install.
 
-## Pre-release: install from a clone
+## Install from a clone (contributors)
 
-**Contributors and pre-merge smoke tests only.** Adopters should use the published steps above once a finished GitHub Release exists. This path is not part of the adopter workflow in [Getting started](../tutorial/getting-started.md).
+**Contributors and pre-merge smoke tests only.** Adopters should use the [published steps](#linux-install-bash) above (`releases/latest`). This path is not part of the adopter workflow in [Getting started](../tutorial/getting-started.md).
 
-Use it when you have a Solo Vault clone on disk, the .NET SDK from [`global.json`](https://github.com/markheydon/solo-vault/blob/main/global.json), and you want `sv` on your `PATH` before the first release (or to exercise install, `sv --version`, uninstall, and `sv run` like an adopter would).
+Use it when you have a Solo Vault clone on disk, the .NET SDK from [`global.json`](https://github.com/markheydon/solo-vault/blob/main/global.json), and you want `sv` on your `PATH` from a local build (for example to exercise install, `sv --version`, uninstall, and `sv run` before merge).
 
 The script builds a self-contained `sv` from the clone, reports identity **`0.0.1`**, and does not download from GitHub. A later published install replaces it when a newer finished release is available.
 

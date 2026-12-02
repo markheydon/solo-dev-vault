@@ -1,7 +1,7 @@
 # Scope
 
 **Project:** Solo Vault  
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-02
 
 ---
 
@@ -45,3 +45,4 @@ Do not implement without an explicit scope change (see also [ROADMAP.md](ROADMAP
 | --- | --- | --- |
 | 2026-12-01 | Solo Vault product scope | Initial product statement |
 | 2026-12-01 | Epic E2 command list aligned with roadmap (R12–R14) | Product review |
+| 2026-12-02 | E1 delivery unchanged; first finished release is semver `v0.1.0` | Pre-first-release documentation review |
