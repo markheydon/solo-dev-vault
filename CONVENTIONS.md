@@ -56,4 +56,4 @@ Add folders as slices land. Update this section when layout changes.
 
 - UK English in docs and comments.
 - Do not use the em dash (Unicode U+2014) in product-scope markdown (`src/`, `tests/`, `docs/`, `adr/`, `specs/`, `plan/`, and related root markdown). Use spaced ASCII hyphen ` - ` in prose; use a single `-` for empty UI placeholders. Run [`scripts/verify-no-em-dash.sh`](scripts/verify-no-em-dash.sh) before large doc edits. CI runs the same check.
-- User-facing depth in [`docs/`](docs/index.md) (product and stack); contributor context stays in this file, `GOALS.md`, `SCOPE.md`, and `AGENTS.md`.
+- User-facing depth in [`docs/index.md`](docs/index.md) and other published pages (product and stack). Maintainer-only docs authoring lives in [`docs/README.md`](docs/README.md) (excluded from the public site). Contributor context stays in this file, `GOALS.md`, `SCOPE.md`, and `AGENTS.md`.

@@ -98,14 +98,14 @@ tests/SoloVault.Tests/
 .github/workflows/release.yml   # publish four RIDs, SHA256SUMS, upload to the tag release
 docs/tutorial/getting-started.md
 docs/how-to/install-sv.md
-docs/how-to/run-sv-from-source.md
+CONTRIBUTING.md                 # contributor source run and install smoke tests (not on public site)
 docs/reference/sv-run.md        # executable rows for non-run words move to this slice
 adr/adr-0005-install-sv.md
 plan/RELEASE.md
 VERSIONING.md
 ```
 
-**Structure Decision**: Keep the class library and the `sv` console project from R4. Put dispatch in `SvEntry` so tests can supply a release identity and a run delegate without launching Azure. Keep `RunCommand` as the `sv run` composer and do not retarget its existing unknown-command tests; the executable no longer uses that sentence for a bare or unknown invocation. Put install and removal in `scripts/`, matching the existing shell and PowerShell split. Extend `.github/workflows/release.yml` so a finished tag carries the four binaries and `SHA256SUMS`. With the implementing change, add `adr/adr-0005-install-sv.md` (Accepted) and an amendment line on ADR-0004 stating that executable dispatch for `--version`, a bare invocation, and unknown commands is ADR-0005. Update the ADR index. Update adopter docs so getting started contains the install steps and does not tell an adopter to clone Solo Vault in order to obtain `sv`. Keep [docs/how-to/run-sv-from-source.md](../../docs/how-to/run-sv-from-source.md) and state that it is for contributors.
+**Structure Decision**: Keep the class library and the `sv` console project from R4. Put dispatch in `SvEntry` so tests can supply a release identity and a run delegate without launching Azure. Keep `RunCommand` as the `sv run` composer and do not retarget its existing unknown-command tests; the executable no longer uses that sentence for a bare or unknown invocation. Put install and removal in `scripts/`, matching the existing shell and PowerShell split. Extend `.github/workflows/release.yml` so a finished tag carries the four binaries and `SHA256SUMS`. With the implementing change, add `adr/adr-0005-install-sv.md` (Accepted) and an amendment line on ADR-0004 stating that executable dispatch for `--version`, a bare invocation, and unknown commands is ADR-0005. Update the ADR index. Update adopter docs so getting started contains the install steps and does not tell an adopter to clone Solo Vault in order to obtain `sv`. Keep contributor source-run steps in [CONTRIBUTING.md](../../CONTRIBUTING.md) and state that they are for contributors.
 
 ## Complexity Tracking
 

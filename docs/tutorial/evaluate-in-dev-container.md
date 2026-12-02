@@ -128,7 +128,7 @@ Work in the evaluation workspace root (the directory that contains `.devcontaine
 
 | Symptom | Likely cause | What to do |
 | --- | --- | --- |
-| `The release cannot be obtained.` during post-create | No finished GitHub Release yet | Wait for a `v*.*.*` release, or see [Install from a clone](../how-to/install-sv.md#install-from-a-clone-contributors) (contributors only) |
+| `The release cannot be obtained.` during post-create | No finished GitHub Release yet | Wait for a `v*.*.*` release on [GitHub Releases](https://github.com/markheydon/solo-vault/releases) |
 | `There is no manifest in the current directory.` | `solo-vault.json` is not in the cwd | `cd` to the project folder that contains the manifest |
 | `Not signed in for vault '…'.` | Azure CLI not signed in | Run `az login` in this container |
 | `Not allowed to read '…' in vault '…'.` | RBAC | Grant your identity read access to that secret |

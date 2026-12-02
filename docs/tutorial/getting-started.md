@@ -43,10 +43,6 @@ Prerequisites for `sv run`:
 
 The `sv run` command reads the manifest, fetches secrets via the [required secret reader](../reference/required-secrets.md), and starts your program through the [child process host](../reference/child-process-host.md). See [sv run](../reference/sv-run.md) for invocation rules and exposure.
 
-## Contributors
-
-Maintainers and contributors may run the CLI from a Solo Vault clone without a PATH install. That path is documented in [Run `sv` from source](../how-to/run-sv-from-source.md) and is **for contributors only**, not the adopter install flow above.
-
 ## Read next
 
 - [Evaluate in a Dev Container](evaluate-in-dev-container.md) - try Solo Vault in an isolated Dev Container before using your own repository

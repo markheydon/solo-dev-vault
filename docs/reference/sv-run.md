@@ -59,10 +59,6 @@ See [Repository manifest](repository-manifest.md), [Required secret reader](requ
 
 Secret values are placed **only in the program environment** for the life of that program. Anyone who can inspect that environment while it runs can read them. This is **deliberate short-lived exposure** rather than secure or invisible storage. The shell environment is unchanged. Solo Vault **does not keep** the values after the program exits.
 
-## Development and install
+## Install
 
-Adopters install with [Install `sv`](../how-to/install-sv.md). Contributors run from source with [Run `sv` from source](../how-to/run-sv-from-source.md).
-
-```bash
-dotnet run --project src/SoloVault.Cli -- run <program> [arguments...]
-```
+Adopters install with [Install `sv`](../how-to/install-sv.md). Contributors validate from a clone using [CONTRIBUTING.md](https://github.com/markheydon/solo-vault/blob/main/CONTRIBUTING.md).

@@ -55,7 +55,8 @@ If `sv run` does not materially improve that workflow after Epic E1 is implement
 
 ## Documentation audience
 
-- **README** and **[docs/](docs/index.md)** explain the product for visitors, evaluators, and adopters (published at [markheydon.me.uk/solo-vault](https://markheydon.me.uk/solo-vault/)).
+- **README** and **[docs/index.md](docs/index.md)** explain the product for visitors, evaluators, and adopters (published at [markheydon.me.uk/solo-vault](https://markheydon.me.uk/solo-vault/)).
+- **[docs/README.md](docs/README.md)** is maintainer-only site authoring and is excluded from the published site.
 - **GOALS**, **SCOPE**, **CONVENTIONS**, and **AGENTS** orient contributors and coding agents.
 
 ---

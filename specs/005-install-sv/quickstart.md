@@ -44,7 +44,7 @@ The new tests must pass with no network to Key Vault and no network to GitHub. T
 
 Existing `RunCommand` tests stay. A bare `RunCommand` invocation can still print `The command is sv run.` That sentence is not the executable’s bare-invocation line.
 
-`docs/tutorial/getting-started.md` includes the Windows steps and the Linux steps, then clone, `az login`, and `sv run`. It does not tell an adopter to clone Solo Vault in order to obtain `sv`. `docs/how-to/run-sv-from-source.md` says it is for contributors.
+`docs/tutorial/getting-started.md` links to install steps, then clone, `az login`, and `sv run`. It does not tell an adopter to clone Solo Vault in order to obtain `sv`. Contributor source runs live in [CONTRIBUTING.md](../../CONTRIBUTING.md) (Validate `sv` as a contributor).
 
 ## Optional source install (contributors)
 

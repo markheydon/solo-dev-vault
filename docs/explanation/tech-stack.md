@@ -6,7 +6,7 @@ nav_order: 2
 
 # Technology stack
 
-What Solo Vault is built on and how it talks to Azure. Product behaviour and security rules are in [Product model](product.md). Repository build and test commands are in [Contributor setup](../contributing-setup.md).
+What Solo Vault is built on and how it talks to Azure. Product behaviour and security rules are in [Product model](product.md).
 
 ## Product shape
 
