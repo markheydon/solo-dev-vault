@@ -6,6 +6,7 @@
     <RootNamespace>SoloVault.Cli</RootNamespace>
     <AssemblyName>sv</AssemblyName>
     <IsPackable>false</IsPackable>
+    <InformationalVersion>1.0.0+source</InformationalVersion>
   </PropertyGroup>
 
   <ItemGroup>

@@ -23,6 +23,7 @@ ADR-0001 deferred a console host boundary until this slice. The class library al
 - `Program.cs` constructs `RepositoryManifestReader`, `RequiredSecretReader`, and `ChildProcessHost` with public constructors only, calls `RunCommand.ExecuteAsync` with `Console.Error`, and returns the integer without catching exceptions or registering cancel-key handlers.
 - Invocation, manifest, secret, and child ordering follow [specs/004-sv-run/contracts/command.md](../specs/004-sv-run/contracts/command.md). Fixed failure sentences introduced by this command live in `RunMessages`; reused sentences come from existing outcome types only.
 - Record the honest short-lived child-environment exposure in `docs/reference/sv-run.md`.
+- Executable dispatch for `--version`, a bare invocation, and unknown commands is [ADR-0005](adr-0005-install-sv.md); `Program.cs` uses `SvEntry` before constructing Azure collaborators.
 
 ## Consequences
 

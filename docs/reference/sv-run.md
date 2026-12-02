@@ -8,7 +8,9 @@ nav_order: 4
 
 Slice **R4** is the `sv run` command. In a directory that contains an accepted `solo-vault.json`, a developer runs `sv run` plus a program name and optional arguments. The program receives the current secret values under the environment variable names in that file. The parent shell is unchanged.
 
-**Status:** Normative for slice R4. The executable is `src/SoloVault.Cli` (assembly name `sv`). Behaviour matches [specs/004-sv-run/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/004-sv-run/spec.md).
+Slice **R5** adds executable-level dispatch before `sv run`. Behaviour matches [specs/004-sv-run/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/004-sv-run/spec.md) for the `run` branch and [specs/005-install-sv/contracts/command.md](https://github.com/markheydon/solo-vault/blob/main/specs/005-install-sv/contracts/command.md) for other words.
+
+**Status:** Normative for slices R4 and R5. The executable is `src/SoloVault.Cli` (assembly name `sv`).
 
 ## Platforms
 
@@ -20,11 +22,20 @@ Slice **R4** is the `sv run` command. In a directory that contains an accepted `
 | Environment names | Matched with the same rules as the manifest and child host; case sensitivity follows the platform for the child environment block |
 | Windows batch | Names that resolve only to `.cmd` or `.bat` fail to start with a fixed start sentence and exit code 1, per the child host rules |
 
-## Invocation
+## Executable dispatch (R5)
 
 | Words after `sv` | Result |
 | --- | --- |
-| First word not exactly `run` | Exit 1; `The command is sv run.` |
+| No words | Exit 1; `Solo Vault. Use sv run or sv --version.` |
+| Exactly `--version` | Exit 0; one line `sv <release identity>` on standard output |
+| First word not `run` and not exactly `--version` | Exit 1; `That command is not part of this install.` |
+
+These rows do not read a manifest, start a program, or contact Azure.
+
+## `sv run` invocation (R4)
+
+| Words after `sv` | Result |
+| --- | --- |
 | `run` with no program, or whitespace-only program | Exit 1; `The program is missing.` |
 | Program word begins with `-` | Exit 1; `This command does not accept options.` |
 | No `solo-vault.json` in the current directory | Exit 1; `There is no manifest in the current directory.` |
@@ -48,10 +59,10 @@ See [Repository manifest](repository-manifest.md), [Required secret reader](requ
 
 Secret values are placed **only in the program environment** for the life of that program. Anyone who can inspect that environment while it runs can read them. This is **deliberate short-lived exposure** rather than secure or invisible storage. The shell environment is unchanged. Solo Vault **does not keep** the values after the program exits.
 
-## Development invocation
+## Development and install
+
+Adopters install with [Install `sv`](../how-to/install-sv.md). Contributors run from source with [Run `sv` from source](../how-to/run-sv-from-source.md).
 
 ```bash
 dotnet run --project src/SoloVault.Cli -- run <program> [arguments...]
 ```
-
-Fresh-machine install of `sv` on the PATH is slice R5.

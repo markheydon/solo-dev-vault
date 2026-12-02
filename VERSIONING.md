@@ -13,7 +13,7 @@
 
 ## Publishing
 
-See [plan/RELEASE.md](plan/RELEASE.md). This repository creates **GitHub Releases** on `v*.*.*` tags. NuGet publishing for `sv` is not configured in v1; add packaging and Trusted Publishing when distribution (slice R5) is implemented.
+See [plan/RELEASE.md](plan/RELEASE.md). This repository creates **GitHub Releases** on `v*.*.*` tags and publishes four self-contained `sv` binaries plus `SHA256SUMS` per [ADR-0005](adr/adr-0005-install-sv.md) (roadmap slice R5). NuGet publishing for `sv` is not configured; adopters install with the published scripts instead.
 
 ---
 

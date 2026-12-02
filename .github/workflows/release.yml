@@ -73,3 +73,33 @@ jobs:
               prerelease: isPrerelease,
               generate_release_notes: true,
             });
+
+      - name: Publish self-contained sv assets
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          VERSION="${TAG_NAME#v}"
+          SEMVER="${VERSION%%-*}"
+          mkdir -p release-assets
+          for RID in linux-x64 linux-arm64 win-x64 win-arm64; do
+            dotnet publish src/SoloVault.Cli/SoloVault.Cli.csproj -c Release -r "$RID" --self-contained true \
+              -p:PublishSingleFile=true \
+              -p:IncludeNativeLibrariesForSelfExtract=true \
+              -p:DebugType=none \
+              -p:Version="$SEMVER" \
+              -p:InformationalVersion="$VERSION" \
+              -o "publish-$RID"
+            case "$RID" in
+              linux-x64) cp "publish-$RID/sv" "release-assets/sv-linux-x64" ;;
+              linux-arm64) cp "publish-$RID/sv" "release-assets/sv-linux-arm64" ;;
+              win-x64) cp "publish-$RID/sv.exe" "release-assets/sv-win-x64.exe" ;;
+              win-arm64) cp "publish-$RID/sv.exe" "release-assets/sv-win-arm64.exe" ;;
+            esac
+          done
+          (cd release-assets && sha256sum sv-linux-x64 sv-linux-arm64 sv-win-x64.exe sv-win-arm64.exe > SHA256SUMS)
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${GITHUB_REF_NAME}" release-assets/* --clobber
