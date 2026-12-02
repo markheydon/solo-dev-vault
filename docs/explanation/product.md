@@ -8,7 +8,7 @@ nav_order: 1
 
 Solo Vault is an open-source **developer secrets workflow** built around **Azure Key Vault** and **Microsoft Entra ID**. It is not a password manager and does not store secret values in its own database. Values stay in Key Vault; repositories may commit only **non-secret** configuration that maps environment variable names to Key Vault secret names and names the vault to use.
 
-Slice **R4** ships `sv run` via `src/SoloVault.Cli`; Epic E1 completes when slice **R5** adds install. Behaviour below is normative for the MVP; slice status is in the roadmaps linked at the end.
+Behaviour below is what v1 aims to deliver. Command-line reference pages describe the normative contracts.
 
 ## Problem
 
@@ -38,11 +38,11 @@ A repo might need `FREEAGENT_CLIENT_ID` and `FREEAGENT_CLIENT_SECRET` as environ
 }
 ```
 
-The mapping is safe to commit. Slice **R1** defines the normative shape; see [Repository manifest](../reference/repository-manifest.md). The `SoloVault.Manifest` library can validate a manifest without Azure credentials. Slice **R2** adds `SoloVault.Secrets` to read named secrets from Key Vault with `az login`; see [Required secret reader](../reference/required-secrets.md). Slice **R3** adds `SoloVault.ChildProcess` to run one program with environment assignments visible to the child only; see [Child process host](../reference/child-process-host.md). Slice **R4** adds `sv run`, which composes those types; see [sv run](../reference/sv-run.md).
+The mapping is safe to commit. See [Repository manifest](../reference/repository-manifest.md). The `SoloVault.Manifest` library validates a manifest without Azure credentials. `SoloVault.Secrets` reads named secrets from Key Vault with `az login` ([Required secret reader](../reference/required-secrets.md)). `SoloVault.ChildProcess` runs one program with environment assignments visible to the child only ([Child process host](../reference/child-process-host.md)). `sv run` composes those pieces ([sv run](../reference/sv-run.md)).
 
-## Primary workflow: `sv run` (Epic E1)
+## Primary workflow: `sv run`
 
-The MVP centres on running a child command with secrets injected into **that process only**, for example:
+The v1 workflow runs a child command with secrets injected into **that process only**, for example:
 
 ```text
 git clone <repository>
@@ -66,9 +66,9 @@ Repository configuration
 
 The CLI discovers configuration in the current directory, authenticates with the developer's Azure CLI sign-in, fetches only required secrets, attaches them to the child environment for that program's lifetime, does **not** persistently modify the parent shell, and exits with the child's exit code. That child environment is deliberate short-lived exposure, not secure or invisible storage; see [sv run](../reference/sv-run.md#exposure-fr-013).
 
-## Secondary workflows (Epic E2, post-MVP)
+## Secondary workflows (after v1)
 
-Designed after E1, not required for the MVP success criterion. Suggested product priority (see [cli-operations roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/cli-operations/roadmap.md)):
+These are product directions, not shipped commands:
 
 | Command / feature | Purpose | Caution |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Designed after E1, not required for the MVP success criterion. Suggested product
 ## Azure architecture
 
 - Start with Key Vault as the only backend.
-- Separate vaults per environment (for example development versus production) are normal; one giant vault is not assumed. Post-MVP **profiles** (slice R14) are the intended way to select which vault/context to use; profile names such as `sandbox` or `development` are ordinary labels, not a privileged `production` keyword.
+- Separate vaults per environment (for example development versus production) are normal; one giant vault is not assumed. Future **profiles** are the intended way to select which vault or context to use; profile names such as `sandbox` or `development` are ordinary labels, not a privileged `production` keyword.
 - Developers should **not** automatically receive production access because they can run Solo Vault or choose a profile name.
 - Control plane operations (discovery, management) and data plane reads (secret values) must be treated separately in permissions and threat modelling.
 
@@ -106,7 +106,7 @@ Authentication should not introduce `SOLOVAULT_CLIENT_SECRET` merely so Solo Vau
 
 Report vulnerabilities per [SECURITY.md](https://github.com/markheydon/solo-vault/blob/main/SECURITY.md).
 
-## Explicit non-goals (v1 and roadmap)
+## Explicit non-goals (v1)
 
 - General password manager, browser extensions, encrypted local database, master-password infrastructure, custom cryptography
 - Cloud-hosted Solo Vault API or multi-user SaaS
@@ -115,7 +115,7 @@ Report vulnerabilities per [SECURITY.md](https://github.com/markheydon/solo-vaul
 - HashiCorp Vault, AWS Secrets Manager, or GCP Secret Manager backends
 - Elaborate Azure provisioning
 
-## MVP success criterion
+## Success criterion
 
 On a new dev machine, after install and Azure access:
 
@@ -126,11 +126,10 @@ az login
 sv run dotnet run
 ```
 
-If that is substantially easier and safer than keeping credentials in a note, the MVP succeeds.
+If that is substantially easier and safer than keeping credentials in a note, v1 succeeds.
 
 ## Where to read next
 
-- [ROADMAP.md](https://github.com/markheydon/solo-vault/blob/main/ROADMAP.md) - epics, principles, and out-of-scope list
-- [sv-run-mvp roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/sv-run-mvp/roadmap.md) - slices R1–R5
-- [cli-operations roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/cli-operations/roadmap.md) - slices R6–R14
-- [GOALS.md](https://github.com/markheydon/solo-vault/blob/main/GOALS.md) and [SCOPE.md](https://github.com/markheydon/solo-vault/blob/main/SCOPE.md) - project context for contributors and agents
+- [Getting started](../tutorial/getting-started.md) - install and first run
+- [Repository manifest](../reference/repository-manifest.md) and [sv run](../reference/sv-run.md) - contracts
+- [Technology stack](tech-stack.md) - Azure and .NET dependencies

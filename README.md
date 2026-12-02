@@ -2,7 +2,7 @@
 
 Open-source developer secrets workflow around **Azure Key Vault** and **Microsoft Entra ID**. Secret values stay in Key Vault; repositories commit only **non-secret** maps from environment variable names to Key Vault secret names.
 
-The first delivery is **`sv run`**: clone a repo, sign in to Azure, and run your app with credentials injected into a **child process** only. Slice **R4** ships the command in `src/SoloVault.Cli`; PATH install is slice **R5**. Until then, see [docs/how-to/run-sv-from-source.md](docs/how-to/run-sv-from-source.md).
+The first delivery is **`sv run`**: install `sv` from [GitHub Releases](https://github.com/markheydon/solo-vault/releases), clone a repo, sign in to Azure, and run your app with credentials injected into a **child process** only. Install steps are in [docs/how-to/install-sv.md](docs/how-to/install-sv.md); to try everything in isolation, see [Evaluate in a Dev Container](docs/tutorial/evaluate-in-dev-container.md) (`samples/evaluation/`). Contributors may run from source via [docs/how-to/run-sv-from-source.md](docs/how-to/run-sv-from-source.md).
 
 **Documentation site:** [markheydon.me.uk/solo-vault](https://markheydon.me.uk/solo-vault/) ([source](docs/)).
 
@@ -21,7 +21,8 @@ sv run dotnet run
 | --- | --- |
 | [docs/index.md](docs/index.md) | Documentation index (Jekyll site source) |
 | [docs/explanation/product.md](docs/explanation/product.md) | Product model, security, non-goals |
-| [docs/explanation/tech-stack.md](docs/explanation/tech-stack.md) | Stack today vs Epic E1 |
+| [docs/explanation/tech-stack.md](docs/explanation/tech-stack.md) | Azure and .NET stack |
+| [docs/how-to/install-sv.md](docs/how-to/install-sv.md) | Install published `sv` on PATH |
 | [ROADMAP.md](ROADMAP.md) | Epics E1 (`sv run`) and E2 (CLI operations) |
 | [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md) | Contributor and agent context |
 
@@ -42,9 +43,10 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for pull request checks and context file
 
 | Path | Purpose |
 | --- | --- |
-| `src/SoloVault/`, `src/SoloVault.Cli/`, `tests/SoloVault.Tests/` | Library (`SoloVault.Manifest` R1; `SoloVault.Secrets` R2; `SoloVault.ChildProcess` R3; `SoloVault.Run` R4) and `sv` CLI host |
+| `src/SoloVault/`, `src/SoloVault.Cli/`, `tests/SoloVault.Tests/` | Libraries (manifest, secrets, child process, run) and `sv` CLI host |
 | `specs/` | Epic roadmaps; Spec Kit feature work when initialised |
 | `docs/` | Product and stack documentation |
+| `samples/evaluation/` | Dev Container workspace for evaluating `sv run` |
 | `adr/` | Architectural decision records |
 | `plan/` | Release and PR policy |
 | `.agents/skills/` | Project agent skills |

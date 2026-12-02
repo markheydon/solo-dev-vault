@@ -1,0 +1,6 @@
+{
+  "vault": "your-vault-name",
+  "environment": {
+    "MY_SECRET": "your-key-vault-secret-name"
+  }
+}

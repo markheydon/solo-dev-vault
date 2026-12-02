@@ -6,7 +6,7 @@ nav_order: 1
 
 # Contributor setup
 
-This guide is for developers **working on the Solo Vault repository**. Adopters who want the product workflow before slice R5 should start with [Getting started](tutorial/getting-started.md) and [Run `sv` from source](how-to/run-sv-from-source.md).
+This guide is for developers **working on the Solo Vault repository**. Adopters should start with [Install `sv`](how-to/install-sv.md) and [Getting started](tutorial/getting-started.md).
 
 ## Context files
 
@@ -35,6 +35,12 @@ The container also includes Aspire CLI, Docker-in-Docker, and Spec Kit for `spec
 ## Prerequisites (bare-metal)
 
 Install the **.NET 10 SDK** pinned in [`global.json`](https://github.com/markheydon/solo-vault/blob/main/global.json).
+
+## Install `sv` (contributors)
+
+Adopters install from [GitHub Releases](https://github.com/markheydon/solo-vault/releases) using [Install `sv`](how-to/install-sv.md). Smoke-test that flow in isolation with [Evaluate in a Dev Container](tutorial/evaluate-in-dev-container.md) (`samples/evaluation/`) without using the repository Dev Container above.
+
+To validate install scripts against a local build (no download), use [Install from a clone](how-to/install-sv.md#install-from-a-clone-contributors) (`--source` / `-Source`). That path reports identity `0.0.1` and is for contributors only, not the adopter install flow.
 
 ## Build, format, and test
 
@@ -77,6 +83,22 @@ On Windows (PowerShell):
 
 The first run downloads the `ruby:3.3-bookworm` image and installs gems into `docs/vendor/` (gitignored). If the port is in use or Ctrl+C does not stop the server, run `./scripts/invoke-docs-site.sh stop`.
 
-Production publishes via the [Deploy documentation site](https://github.com/markheydon/solo-vault/blob/main/.github/workflows/docs-pages.yml) workflow (GitHub Actions). In repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**, not the legacy `/docs` Jekyll builder.
+Production publishes via the [Deploy documentation site](https://github.com/markheydon/solo-vault/blob/main/.github/workflows/docs-pages.yml) workflow (GitHub Actions) when a release tag `v*.*.*` is pushed, alongside the Release workflow. Pushes to `main` still build the site in CI but do not deploy to Pages. In repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**, not the legacy `/docs` Jekyll builder. Maintainer checklist: [RELEASE.md](https://github.com/markheydon/solo-vault/blob/main/plan/RELEASE.md).
 
-See [docs/README.md](https://github.com/markheydon/solo-vault/blob/main/docs/README.md) for the published URL. When adding public docs, follow the existing pages under `docs/` and the front matter guidance on the [site home](index.md).
+See [docs/README.md](https://github.com/markheydon/solo-vault/blob/main/docs/README.md) for the published URL.
+
+## Adding a public docs page
+
+Add YAML front matter to every new page:
+
+```yaml
+---
+title: Page title
+parent: Section name   # Tutorial, How-to, Reference, Explanation, or Contributing
+nav_order: 10
+---
+```
+
+Use UK English spelling. Do not use the Unicode em dash (U+2014) in `docs/`; use spaced ASCII hyphen ` - ` for prose breaks (see [CONVENTIONS.md](https://github.com/markheydon/solo-vault/blob/main/CONVENTIONS.md#documentation) and [`scripts/verify-no-em-dash.sh`](https://github.com/markheydon/solo-vault/blob/main/scripts/verify-no-em-dash.sh)). Keep relative `.md` links between pages under `docs/`. Reference pages belong under `docs/reference/`.
+
+Adopter-facing pages should not duplicate delivery planning from `ROADMAP.md` or `specs/*/roadmap.md`; link contributors to those files from this guide instead.

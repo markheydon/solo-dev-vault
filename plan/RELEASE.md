@@ -1,12 +1,28 @@
 # Release runbook
 
-Maintainer guide for tag-based GitHub Releases. Policy: [VERSIONING.md](../VERSIONING.md).
+Maintainer guide for tag-based GitHub Releases. Policy: [VERSIONING.md](../VERSIONING.md). Distribution layout: [ADR-0005](../adr/adr-0005-install-sv.md).
 
 ## Steps
 
 1. Ensure `main` is green on CI.
 2. Merge release changes.
 3. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`
-4. Confirm the Release workflow and GitHub Releases page.
+4. Confirm the Release workflow publishes assets and the GitHub Releases page lists them.
+5. Confirm **Deploy documentation site** (`.github/workflows/docs-pages.yml`) succeeded for the **same tag**. The public site is published from release tags only, not from every push to `main`.
+6. Smoke check: open the published docs site (footer shows the tag when the deploy ran on a tag), run `sv --version` after a published install, and optionally walk through [Evaluate in a Dev Container](../docs/tutorial/evaluate-in-dev-container.md).
 
-CLI distribution and NuGet publishing are not configured until Epic E1 slice R5 defines install mechanics.
+## Published assets
+
+Each finished tag (`vMAJOR.MINOR.PATCH` without a hyphenated prerelease suffix) attaches:
+
+| Asset | Runtime identifier |
+| --- | --- |
+| `sv-linux-x64` | `linux-x64` |
+| `sv-linux-arm64` | `linux-arm64` |
+| `sv-win-x64.exe` | `win-x64` |
+| `sv-win-arm64.exe` | `win-arm64` |
+| `SHA256SUMS` | Digest file for all four binaries |
+
+`SHA256SUMS` is UTF-8 text with one line per asset: lowercase SHA-256 hex, two spaces, then the asset file name (GNU `sha256sum` format).
+
+Adopters install with the scripts and steps in [docs/how-to/install-sv.md](../docs/how-to/install-sv.md). The install script is fetched from the `main` branch URL in that guide; it downloads binaries from `releases/latest`. If a release changes the install contract, ship the script and documentation together in the tagged tree that receives the Pages deploy for that tag.

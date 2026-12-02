@@ -2,7 +2,7 @@
 
 **Project:** Solo Vault  
 **Owner:** Mark Heydon  
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-02
 
 ---
 
@@ -65,3 +65,4 @@ If `sv run` does not materially improve that workflow after Epic E1 is implement
 | Date | Change | Reason |
 | --- | --- | --- |
 | 2026-12-01 | Solo Vault product goals | Initial product statement |
+| 2026-12-02 | Documentation audience unchanged; first public release `v0.1.0` | Pre-first-release review |

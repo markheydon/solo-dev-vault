@@ -1,0 +1,8 @@
+{
+  "name": "Solo Vault evaluation",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:10.0",
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh"
+}

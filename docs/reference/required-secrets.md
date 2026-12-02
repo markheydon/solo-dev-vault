@@ -6,9 +6,9 @@ nav_order: 2
 
 # Required secret reader
 
-Slice **R2** reads the **current** value of named secrets from one Azure Key Vault using the developer's existing Microsoft Entra identity. The library returns values in memory only; it does not read `solo-vault.json`, start a child process, or write secrets to disk, logs, or telemetry.
+The required secret reader fetches the **current** value of named secrets from one Azure Key Vault using the developer's existing Microsoft Entra identity. The library returns values in memory only; it does not read `solo-vault.json`, start a child process, or write secrets to disk, logs, or telemetry.
 
-**Status:** Normative for slice R2. The public API matches [specs/002-read-required-secrets/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/002-read-required-secrets/spec.md). The `sv` CLI does not call this reader yet.
+**Status:** Normative. The public API matches [specs/002-read-required-secrets/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/002-read-required-secrets/spec.md). `sv run` calls this reader through `RunCommand`.
 
 ## Identity and vault
 
@@ -67,7 +67,7 @@ Rejected name text never appears in the message. Secret values never appear in f
 
 The parameterless `RequiredSecretReader` constructor uses `AzureCliCredential` and `Azure.Security.KeyVault.Secrets.SecretClient` internally. Unit tests substitute an internal gateway so `dotnet test` does not require `az login` or a vault.
 
-Contributors can validate R2 with:
+Contributors can validate the library with:
 
 ```bash
 dotnet test SoloVault.slnx -c Release
@@ -78,7 +78,6 @@ An optional live check with `az login` and a real vault is described in [specs/0
 ## Related reading
 
 - [Repository manifest](repository-manifest.md) - vault and secret naming in `solo-vault.json`
-- [Child process host](child-process-host.md) - where a future `sv run` would apply fetched values
-- [Product model](../explanation/product.md) - how R2 fits Epic E1 and `sv run`
+- [Child process host](child-process-host.md) - where `sv run` applies fetched values
+- [Product model](../explanation/product.md) - how secret reads fit `sv run`
 - [ADR-0002: Read required secrets](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0002-read-required-secrets.md) - credential and package choices
-- [sv-run-mvp roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/sv-run-mvp/roadmap.md) - slice R2 status in Epic E1

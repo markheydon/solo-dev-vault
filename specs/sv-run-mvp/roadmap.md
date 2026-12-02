@@ -68,7 +68,7 @@ Authentication for local development should use the developer's Microsoft Entra 
 | R2 | Read required secrets | Current Microsoft Entra identity reads only the named secrets under existing Azure RBAC | In: data plane read only. No Solo Vault client secret; `AzureCliCredential` for reads (see ADR-0002). Deferred: list/set, access policies, vault create, managed identity for hosted apps | - | done | [spec](../002-read-required-secrets/spec.md) |
 | R3 | Child process host | Run a command with injected env vars, leave parent shell unchanged, return child exit code | In: Windows and Linux (WSL, Dev Containers, Codespaces as Linux). Caller supplies secret values. Deferred: `sv env`, user-secrets | - | done | [spec](../003-child-process-host/spec.md) |
 | R4 | `sv run` | Discover manifest, fetch required secrets, inject into child, exit with child code | In: happy path for the primary workflow. Diagnostics name vaults and secret names, never values. Document ephemeral env exposure. Deferred: every Epic E2 command | R1, R2, R3 | done | [spec](../004-sv-run/spec.md) |
-| R5 | Install `sv` | `sv` available on a fresh Windows, WSL, Dev Container, or Codespace machine after install | In: distribution. Deferred: per-repo auto-install, Codespaces prebuilds | R4 | planned | - |
+| R5 | Install `sv` | `sv` available on a fresh Windows, WSL, Dev Container, or Codespace machine after install | In: distribution. Deferred: per-repo auto-install, Codespaces prebuilds | R4 | done | [spec](../005-install-sv/spec.md) |
 
 R1, R2, and R3 have no roadmap dependency on each other. R2 follows R1 in the table for narrative order; sub-specs may proceed in parallel where practical.
 

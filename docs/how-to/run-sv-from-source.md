@@ -6,12 +6,14 @@ nav_order: 1
 
 # Run `sv run` from source
 
-Use this guide when you want the Epic E1 workflow before slice **R5** ships a PATH install. You run the `sv` assembly via `dotnet run` from a clone of this repository or of Solo Vault itself.
+**Contributors only.** Adopters should install `sv` with [Install `sv`](install-sv.md) and follow [Getting started](../tutorial/getting-started.md). This guide is for maintaining Solo Vault or exercising the CLI from a source checkout.
+
+Use this guide when you run the `sv` assembly via `dotnet run` from a clone of this repository or of Solo Vault itself.
 
 ## When to use this guide
 
-- You are adopting Solo Vault on a machine where `sv` is not on the PATH yet.
-- You have already signed in with Azure CLI and can read the Key Vault named in your manifest.
+- You are a contributor or maintainer working on Solo Vault, or you are validating the CLI from a clone.
+- You have already signed in with Azure CLI and can read the Key Vault named in your manifest when you exercise `sv run`.
 
 For normative command behaviour and diagnostics, see [sv run](../reference/sv-run.md). For the committed manifest shape, see [Repository manifest](../reference/repository-manifest.md).
 
@@ -65,4 +67,4 @@ For normative command behaviour and diagnostics, see [sv run](../reference/sv-ru
 | Secret reader error naming a vault or secret | Sign-in, RBAC, secret name, or vault reachability; fix Azure access rather than Solo Vault install. |
 | Program start error after a successful read | Program name or PATH; on Windows, a name that resolves only to `.cmd` or `.bat` fails per the child host rules. |
 
-Fresh-machine install on the PATH is slice **R5**; this guide will remain valid for contributors and early adopters who run from a clone.
+Adopters should prefer [Install `sv`](install-sv.md). This guide stays valid for contributors who run from a clone.

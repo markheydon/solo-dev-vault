@@ -1,0 +1,10 @@
+var value = Environment.GetEnvironmentVariable("MY_SECRET");
+
+if (value is null)
+{
+    Console.Error.WriteLine("MY_SECRET is not set.");
+    return 1;
+}
+
+Console.WriteLine(value);
+return 0;
