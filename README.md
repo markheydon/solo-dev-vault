@@ -42,7 +42,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for pull request checks and context file
 
 | Path | Purpose |
 | --- | --- |
-| `src/SoloVault/`, `tests/SoloVault.Tests/` | Product library (`SoloVault.Manifest`, R1; `SoloVault.Secrets`, R2); CLI host not yet |
+| `src/SoloVault/`, `tests/SoloVault.Tests/` | Product library (`SoloVault.Manifest`, R1; `SoloVault.Secrets`, R2; `SoloVault.ChildProcess`, R3); CLI host not yet |
 | `specs/` | Epic roadmaps; Spec Kit feature work when initialised |
 | `docs/` | Product and stack documentation |
 | `adr/` | Architectural decision records |

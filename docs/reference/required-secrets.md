@@ -78,6 +78,7 @@ An optional live check with `az login` and a real vault is described in [specs/0
 ## Related reading
 
 - [Repository manifest](repository-manifest.md) - vault and secret naming in `solo-vault.json`
+- [Child process host](child-process-host.md) - where a future `sv run` would apply fetched values
 - [Product model](../explanation/product.md) - how R2 fits Epic E1 and `sv run`
 - [ADR-0002: Read required secrets](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0002-read-required-secrets.md) - credential and package choices
 - [sv-run-mvp roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/sv-run-mvp/roadmap.md) - slice R2 status in Epic E1
