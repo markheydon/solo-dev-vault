@@ -5,6 +5,7 @@
     <Platform Name="x86" />
   </Configurations>
   <Folder Name="/src/">
+    <Project Path="src/SoloVault.Cli/SoloVault.Cli.csproj" />
     <Project Path="src/SoloVault/SoloVault.csproj" />
   </Folder>
   <Folder Name="/tests/">

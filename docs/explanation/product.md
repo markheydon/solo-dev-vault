@@ -38,7 +38,7 @@ A repo might need `FREEAGENT_CLIENT_ID` and `FREEAGENT_CLIENT_SECRET` as environ
 }
 ```
 
-The mapping is safe to commit. Slice **R1** defines the normative shape; see [Repository manifest](../reference/repository-manifest.md). The `SoloVault.Manifest` library can validate a manifest without Azure credentials. Slice **R2** adds `SoloVault.Secrets` to read named secrets from Key Vault with `az login`; see [Required secret reader](../reference/required-secrets.md). Slice **R3** adds `SoloVault.ChildProcess` to run one program with environment assignments visible to the child only; see [Child process host](../reference/child-process-host.md). The `sv` CLI does not wire manifest, reader, and host together yet.
+The mapping is safe to commit. Slice **R1** defines the normative shape; see [Repository manifest](../reference/repository-manifest.md). The `SoloVault.Manifest` library can validate a manifest without Azure credentials. Slice **R2** adds `SoloVault.Secrets` to read named secrets from Key Vault with `az login`; see [Required secret reader](../reference/required-secrets.md). Slice **R3** adds `SoloVault.ChildProcess` to run one program with environment assignments visible to the child only; see [Child process host](../reference/child-process-host.md). Slice **R4** adds `sv run`, which composes those types; see [sv run](../reference/sv-run.md).
 
 ## Primary workflow: `sv run` (Epic E1)
 
@@ -64,7 +64,7 @@ Repository configuration
  Child process environment  -->  your command
 ```
 
-The CLI should discover configuration, authenticate with the developer's Azure identity, fetch only required secrets, attach them to the child environment, **not** persistently modify the parent shell, and exit with the child's exit code.
+The CLI discovers configuration in the current directory, authenticates with the developer's Azure CLI sign-in, fetches only required secrets, attaches them to the child environment for that program's lifetime, does **not** persistently modify the parent shell, and exits with the child's exit code. That child environment is deliberate short-lived exposure, not secure or invisible storage; see [sv run](../reference/sv-run.md#exposure-fr-013).
 
 ## Secondary workflows (Epic E2, post-MVP)
 

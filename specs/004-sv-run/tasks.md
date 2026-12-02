@@ -27,10 +27,10 @@ Single solution at repository root: `src/SoloVault`, `src/SoloVault.Cli`, `tests
 
 **Purpose**: Console host project and `Run` namespace scaffolding.
 
-- [ ] T001 [P] Add `SoloVault.Run` namespace documentation in `src/SoloVault/Run/NamespaceDoc.cs` (UK English, XML)
-- [ ] T002 Add `src/SoloVault.Cli/SoloVault.Cli.csproj` targeting `net10.0` with `OutputType` Exe, `AssemblyName` `sv`, project reference to `src/SoloVault/SoloVault.csproj`, and warnings as errors consistent with `src/SoloVault/SoloVault.csproj`
-- [ ] T003 Register `src/SoloVault.Cli/SoloVault.Cli.csproj` in `SoloVault.slnx` under `/src/`
-- [ ] T004 Add `src/SoloVault/Run/RunCommand.cs` with sealed `RunCommand` type, constructor storing `RepositoryManifestReader`, `RequiredSecretReader`, and `ChildProcessHost`, and `ExecuteAsync` signature per [contracts/library.md](contracts/library.md)
+- [X] T001 [P] Add `SoloVault.Run` namespace documentation in `src/SoloVault/Run/NamespaceDoc.cs` (UK English, XML)
+- [X] T002 Add `src/SoloVault.Cli/SoloVault.Cli.csproj` targeting `net10.0` with `OutputType` Exe, `AssemblyName` `sv`, project reference to `src/SoloVault/SoloVault.csproj`, and warnings as errors consistent with `src/SoloVault/SoloVault.csproj`
+- [X] T003 Register `src/SoloVault.Cli/SoloVault.Cli.csproj` in `SoloVault.slnx` under `/src/`
+- [X] T004 Add `src/SoloVault/Run/RunCommand.cs` with sealed `RunCommand` type, constructor storing `RepositoryManifestReader`, `RequiredSecretReader`, and `ChildProcessHost`, and `ExecuteAsync` signature per [contracts/library.md](contracts/library.md)
 
 ---
 
@@ -40,12 +40,12 @@ Single solution at repository root: `src/SoloVault`, `src/SoloVault.Cli`, `tests
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T005 Implement invocation checks in `src/SoloVault/Run/RunCommand.cs` per [data-model.md](data-model.md) `Invocation.Verb`, `Invocation.Program`, and `Invocation.Arguments`, writing the four pre-vault sentences from [contracts/diagnostics.md](contracts/diagnostics.md) and returning command failure exit code 1 per [data-model.md](data-model.md) `Command failure.Process exit code`
-- [ ] T006 Implement current-directory manifest read in `src/SoloVault/Run/RunCommand.cs` via `RepositoryManifestReader` with `Directory.GetCurrentDirectory()` only, per [data-model.md](data-model.md) `Accepted manifest.Path`, `Accepted manifest.Absent`, and `Accepted manifest.Rejected`; write `There is no manifest in the current directory.` or `ManifestDiagnostic.Message` only
-- [ ] T007 Implement secret read in `src/SoloVault/Run/RunCommand.cs` calling `RequiredSecretReader` with vault name and secret names in mapping order; on failure write `SecretReadFailure.Message` as the sole [data-model.md](data-model.md) `Command failure.Message`, and return [data-model.md](data-model.md) `Command failure.Process exit code` without starting a child; do not retain values in the parent environment per [data-model.md](data-model.md) `Mapped value.Value`
-- [ ] T008 Implement child start in `src/SoloVault/Run/RunCommand.cs` by zipping each mapping's environment variable name with the success value at the same index into `EnvironmentAssignment` per [data-model.md](data-model.md) `Mapped value.Environment name` and `contracts/library.md`; call `ChildProcessHost.RunAsync` without setting parent working directory or calling `Environment.SetEnvironmentVariable`
-- [ ] T009 Implement outcome mapping in `src/SoloVault/Run/RunCommand.cs`: on `Exited` return [data-model.md](data-model.md) `Child result.Exit status` and write nothing; on start failure write `ChildRunFailure.Message` as [data-model.md](data-model.md) `Command failure.Message` and return [data-model.md](data-model.md) `Command failure.Process exit code`; do not catch `OperationCanceledException` or generic `Exception`
-- [ ] T010 Add XML documentation on public members of `RunCommand` in `src/SoloVault/Run/RunCommand.cs`
+- [X] T005 Implement invocation checks in `src/SoloVault/Run/RunCommand.cs` per [data-model.md](data-model.md) `Invocation.Verb`, `Invocation.Program`, and `Invocation.Arguments`, writing the four pre-vault sentences from [contracts/diagnostics.md](contracts/diagnostics.md) and returning command failure exit code 1 per [data-model.md](data-model.md) `Command failure.Process exit code`
+- [X] T006 Implement current-directory manifest read in `src/SoloVault/Run/RunCommand.cs` via `RepositoryManifestReader` with `Directory.GetCurrentDirectory()` only, per [data-model.md](data-model.md) `Accepted manifest.Path`, `Accepted manifest.Absent`, and `Accepted manifest.Rejected`; write `There is no manifest in the current directory.` or `ManifestDiagnostic.Message` only
+- [X] T007 Implement secret read in `src/SoloVault/Run/RunCommand.cs` calling `RequiredSecretReader` with vault name and secret names in mapping order; on failure write `SecretReadFailure.Message` as the sole [data-model.md](data-model.md) `Command failure.Message`, and return [data-model.md](data-model.md) `Command failure.Process exit code` without starting a child; do not retain values in the parent environment per [data-model.md](data-model.md) `Mapped value.Value`
+- [X] T008 Implement child start in `src/SoloVault/Run/RunCommand.cs` by zipping each mapping's environment variable name with the success value at the same index into `EnvironmentAssignment` per [data-model.md](data-model.md) `Mapped value.Environment name` and `contracts/library.md`; call `ChildProcessHost.RunAsync` without setting parent working directory or calling `Environment.SetEnvironmentVariable`
+- [X] T009 Implement outcome mapping in `src/SoloVault/Run/RunCommand.cs`: on `Exited` return [data-model.md](data-model.md) `Child result.Exit status` and write nothing; on start failure write `ChildRunFailure.Message` as [data-model.md](data-model.md) `Command failure.Message` and return [data-model.md](data-model.md) `Command failure.Process exit code`; do not catch `OperationCanceledException` or generic `Exception`
+- [X] T010 Add XML documentation on public members of `RunCommand` in `src/SoloVault/Run/RunCommand.cs`
 
 **Checkpoint**: `RunCommand.ExecuteAsync` matches [contracts/command.md](contracts/command.md) order of work; build `SoloVault.csproj` succeeds.
 
@@ -59,11 +59,11 @@ Single solution at repository root: `src/SoloVault`, `src/SoloVault.Cli`, `tests
 
 ### Tests for User Story 1
 
-- [ ] T011 [P] [US1] Add `tests/SoloVault.Tests/Run/RunCommandCollection.cs` with `[CollectionDefinition(..., DisableParallelization = true)]` for tests that change current directory or process environment, mirroring `tests/SoloVault.Tests/ChildProcess/ChildProcessHostCollection.cs`
-- [ ] T012 [US1] Add success-path tests in `tests/SoloVault.Tests/Run/RunCommandTests.cs` using `RequiredSecretReader` with gateway substitute, temporary `solo-vault.json`, and `/bin/sh -c` asserting exit 0 when env values match, exit 3 when the script requests 3, no Solo Vault stderr on success, and unchanged parent environment and directory (per [quickstart.md](quickstart.md) item 9 and spec US1)
-- [ ] T013 [P] [US1] Add tests in `tests/SoloVault.Tests/Run/RunCommandTests.cs` for empty [data-model.md](data-model.md) `Mapped value.Value` and for two environment names mapping to one secret name both receiving the same value (spec US1 scenarios 4-5)
-- [ ] T014 [P] [US1] Add test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` that the shell keeps a pre-existing value for a mapped name while the child sees the secret value (spec US1 scenario 3)
-- [ ] T015 [P] [US1] Add test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` that program arguments after the program name are passed through in order without shell interpretation (spec FR-006)
+- [X] T011 [P] [US1] Add `tests/SoloVault.Tests/Run/RunCommandCollection.cs` with `[CollectionDefinition(..., DisableParallelization = true)]` for tests that change current directory or process environment, mirroring `tests/SoloVault.Tests/ChildProcess/ChildProcessHostCollection.cs`
+- [X] T012 [US1] Add success-path tests in `tests/SoloVault.Tests/Run/RunCommandTests.cs` using `RequiredSecretReader` with gateway substitute, temporary `solo-vault.json`, and `/bin/sh -c` asserting exit 0 when env values match, exit 3 when the script requests 3, no Solo Vault stderr on success, and unchanged parent environment and directory (per [quickstart.md](quickstart.md) item 9 and spec US1)
+- [X] T013 [P] [US1] Add tests in `tests/SoloVault.Tests/Run/RunCommandTests.cs` for empty [data-model.md](data-model.md) `Mapped value.Value` and for two environment names mapping to one secret name both receiving the same value (spec US1 scenarios 4-5)
+- [X] T014 [P] [US1] Add test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` that the shell keeps a pre-existing value for a mapped name while the child sees the secret value (spec US1 scenario 3)
+- [X] T015 [P] [US1] Add test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` that program arguments after the program name are passed through in order without shell interpretation (spec FR-006)
 
 **Checkpoint**: User Story 1 independent test passes via `dotnet test` on Linux with no Azure.
 
@@ -77,12 +77,12 @@ Single solution at repository root: `src/SoloVault`, `src/SoloVault.Cli`, `tests
 
 ### Tests for User Story 2
 
-- [ ] T016 [P] [US2] Add invocation failure tests in `tests/SoloVault.Tests/Run/RunCommandTests.cs` for no words, first word not `run`, missing program, whitespace program, and program beginning with `-`, passing the same word list shape as `Program` → `RunCommand.ExecuteAsync` (including `run` when the host strips the executable name); assert exact [data-model.md](data-model.md) `Command failure.Message` sentences and [data-model.md](data-model.md) `Command failure.Process exit code` 1 with no manifest read ([quickstart.md](quickstart.md) items 1-3)
-- [ ] T017 [P] [US2] Add manifest absence test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` for current directory without `solo-vault.json`, including a parent directory that contains a file, asserting gateway not called ([quickstart.md](quickstart.md) item 4, [data-model.md](data-model.md) `Accepted manifest.Path`)
-- [ ] T018 [US2] Add rejected-manifest test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` asserting `ManifestDiagnostic.Message` only, exit 1, gateway not called, and a sentinel from the file absent from stderr ([quickstart.md](quickstart.md) item 5)
-- [ ] T019 [P] [US2] Add secret-read failure test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` with substitute gateway failing the first mapped secret, asserting no child start, [data-model.md](data-model.md) `Command failure.Process exit code` 1, [data-model.md](data-model.md) `Command failure.Message` equal to `SecretReadFailure.Message` only, and no value in stderr or parent environment ([quickstart.md](quickstart.md) item 6)
-- [ ] T033 [P] [US2] Add secret-read diagnostic matrix in `tests/SoloVault.Tests/Run/RunCommandTests.cs` using the internal gateway substitute with `SecretGatewayFailure` for each `SecretReadFailureKind` exercised in `RequiredSecretReaderTests` (not signed in, not allowed, no current value, vault unreachable, and unreadable for ambiguous cases); assert exact reader messages per [contracts/diagnostics.md](contracts/diagnostics.md) and spec US2 scenarios 5-9, exit 1, and no child start ([quickstart.md](quickstart.md) item 7)
-- [ ] T034 [US2] Add multi-secret failure test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` where the substitute returns the first mapped value then fails the second name in manifest order; assert no child start, exit 1, and no text from the successful read in parent environment or stderr (spec edge case, US2 scenario 6, [quickstart.md](quickstart.md) item 8)
+- [X] T016 [P] [US2] Add invocation failure tests in `tests/SoloVault.Tests/Run/RunCommandTests.cs` for no words, first word not `run`, missing program, whitespace program, and program beginning with `-`, passing the same word list shape as `Program` → `RunCommand.ExecuteAsync` (including `run` when the host strips the executable name); assert exact [data-model.md](data-model.md) `Command failure.Message` sentences and [data-model.md](data-model.md) `Command failure.Process exit code` 1 with no manifest read ([quickstart.md](quickstart.md) items 1-3)
+- [X] T017 [P] [US2] Add manifest absence test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` for current directory without `solo-vault.json`, including a parent directory that contains a file, asserting gateway not called ([quickstart.md](quickstart.md) item 4, [data-model.md](data-model.md) `Accepted manifest.Path`)
+- [X] T018 [US2] Add rejected-manifest test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` asserting `ManifestDiagnostic.Message` only, exit 1, gateway not called, and a sentinel from the file absent from stderr ([quickstart.md](quickstart.md) item 5)
+- [X] T019 [P] [US2] Add secret-read failure test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` with substitute gateway failing the first mapped secret, asserting no child start, [data-model.md](data-model.md) `Command failure.Process exit code` 1, [data-model.md](data-model.md) `Command failure.Message` equal to `SecretReadFailure.Message` only, and no value in stderr or parent environment ([quickstart.md](quickstart.md) item 6)
+- [X] T033 [P] [US2] Add secret-read diagnostic matrix in `tests/SoloVault.Tests/Run/RunCommandTests.cs` using the internal gateway substitute with `SecretGatewayFailure` for each `SecretReadFailureKind` exercised in `RequiredSecretReaderTests` (not signed in, not allowed, no current value, vault unreachable, and unreadable for ambiguous cases); assert exact reader messages per [contracts/diagnostics.md](contracts/diagnostics.md) and spec US2 scenarios 5-9, exit 1, and no child start ([quickstart.md](quickstart.md) item 7)
+- [X] T034 [US2] Add multi-secret failure test in `tests/SoloVault.Tests/Run/RunCommandTests.cs` where the substitute returns the first mapped value then fails the second name in manifest order; assert no child start, exit 1, and no text from the successful read in parent environment or stderr (spec edge case, US2 scenario 6, [quickstart.md](quickstart.md) item 8)
 
 **Checkpoint**: User Story 2 failure matrix passes offline.
 
@@ -96,18 +96,18 @@ Single solution at repository root: `src/SoloVault`, `src/SoloVault.Cli`, `tests
 
 ### Implementation for User Story 3
 
-- [ ] T020 [US3] Implement `src/SoloVault.Cli/Program.cs` constructing public `RepositoryManifestReader`, `RequiredSecretReader`, and `ChildProcessHost`, calling `RunCommand.ExecuteAsync` with `args`, `Console.Error`, and `CancellationToken.None`, returning the integer without catching exceptions or registering `Console.CancelKeyPress` per [contracts/command.md](contracts/command.md)
+- [X] T020 [US3] Implement `src/SoloVault.Cli/Program.cs` constructing public `RepositoryManifestReader`, `RequiredSecretReader`, and `ChildProcessHost`, calling `RunCommand.ExecuteAsync` with `args`, `Console.Error`, and `CancellationToken.None`, returning the integer without catching exceptions or registering `Console.CancelKeyPress` per [contracts/command.md](contracts/command.md)
 
 ### Tests for User Story 3
 
-- [ ] T021 [P] [US3] Extend `tests/SoloVault.Tests/Run/RunCommandTests.cs` to assert start failure after successful substitute read prints the child host start sentence, exit 1, and excludes a sentinel secret from the message ([quickstart.md](quickstart.md) item 10)
-- [ ] T022 [P] [US3] Add documentation content test or static check in `tests/SoloVault.Tests/Run/RunCommandTests.cs` (or a small companion test file under `tests/SoloVault.Tests/Run/`) that `docs/reference/sv-run.md` contains the FR-013 exposure statement required by [quickstart.md](quickstart.md) item 12
+- [X] T021 [P] [US3] Extend `tests/SoloVault.Tests/Run/RunCommandTests.cs` to assert start failure after successful substitute read prints the child host start sentence, exit 1, and excludes a sentinel secret from the message ([quickstart.md](quickstart.md) item 10)
+- [X] T022 [P] [US3] Add documentation content test or static check in `tests/SoloVault.Tests/Run/RunCommandTests.cs` (or a small companion test file under `tests/SoloVault.Tests/Run/`) that `docs/reference/sv-run.md` contains the FR-013 exposure statement required by [quickstart.md](quickstart.md) item 12
 
 ### Documentation for User Story 3
 
-- [ ] T023 [P] [US3] Create `docs/reference/sv-run.md` with command behaviour and the FR-013 statement: values only in the program environment for its lifetime, inspection can read them, deliberate short-lived exposure not secure or invisible storage, shell unchanged, Solo Vault does not keep values after exit
-- [ ] T024 [P] [US3] Align `docs/explanation/product.md` with `docs/reference/sv-run.md` without claiming environment values are secure or invisible storage
-- [ ] T025 [P] [US3] Update `docs/reference/child-process-host.md` to describe how `sv run` composes the host without contradicting FR-013
+- [X] T023 [P] [US3] Create `docs/reference/sv-run.md` with command behaviour and the FR-013 statement: values only in the program environment for its lifetime, inspection can read them, deliberate short-lived exposure not secure or invisible storage, shell unchanged, Solo Vault does not keep values after exit
+- [X] T024 [P] [US3] Align `docs/explanation/product.md` with `docs/reference/sv-run.md` without claiming environment values are secure or invisible storage
+- [X] T025 [P] [US3] Update `docs/reference/child-process-host.md` to describe how `sv run` composes the host without contradicting FR-013
 
 **Checkpoint**: `dotnet run --project src/SoloVault.Cli -- run …` returns child exit codes; reference page satisfies SC-005.
 
@@ -119,9 +119,9 @@ Single solution at repository root: `src/SoloVault`, `src/SoloVault.Cli`, `tests
 
 **Independent Test**: Repeat US1-US3 offline checks on Windows and Linux; same exit codes and diagnostics where the platform allows `/bin/sh` or equivalent child tests.
 
-- [ ] T026 [P] [US4] Add cross-platform notes to `docs/reference/sv-run.md` for Windows versus Linux environment name matching and direct program start (no `.cmd`/`.bat` only names) per spec FR-006 and edge cases
-- [ ] T027 [US4] Ensure `tests/SoloVault.Tests/Run/RunCommandTests.cs` uses child programs portable on Linux CI (`/bin/sh`) and document Windows manual check in [quickstart.md](quickstart.md) optional live section where needed
-- [ ] T028 [P] [US4] Link `docs/reference/sv-run.md` from `docs/reference/index.md` and `docs/index.md` if other reference pages follow that pattern
+- [X] T026 [P] [US4] Add cross-platform notes to `docs/reference/sv-run.md` for Windows versus Linux environment name matching and direct program start (no `.cmd`/`.bat` only names) per spec FR-006 and edge cases
+- [X] T027 [US4] Ensure `tests/SoloVault.Tests/Run/RunCommandTests.cs` uses child programs portable on Linux CI (`/bin/sh`) and document Windows manual check in [quickstart.md](quickstart.md) optional live section where needed
+- [X] T028 [P] [US4] Link `docs/reference/sv-run.md` from `docs/reference/index.md` and `docs/index.md` if other reference pages follow that pattern
 
 **Checkpoint**: SC-006 satisfied by offline suite on Linux CI plus documented Windows validation path.
 
@@ -131,10 +131,10 @@ Single solution at repository root: `src/SoloVault`, `src/SoloVault.Cli`, `tests
 
 **Purpose**: ADR, static guardrails, and repository quality gates.
 
-- [ ] T029 [P] Add `adr/adr-0004-sv-run.md` (Status Accepted) recording the `SoloVault.Cli` host boundary and `RunCommand` composer per [research.md](research.md) and [plan.md](plan.md)
-- [ ] T030 Update `adr/README.md` index table with ADR 0004
-- [ ] T031 Add `tests/SoloVault.Tests/Run/RunCommandSourceConstraintsTests.cs` asserting `RunCommand` sources do not call `Environment.SetEnvironmentVariable`, `Process.Kill`, `Console.CancelKeyPress`, or `DefaultAzureCredential`, and do not catch `Exception` to emit `Exception.Message`; assert `src/SoloVault.Cli/Program.cs` constructs `RequiredSecretReader` only via the public constructor (Azure CLI credential), matching spec edge case for hosted application identity without developer sign-in ([quickstart.md](quickstart.md) item 11)
-- [ ] T032 Run `bash scripts/verify-no-em-dash.sh`, `dotnet format SoloVault.slnx --verify-no-changes`, `dotnet build SoloVault.slnx -c Release -warnaserror`, and `dotnet test SoloVault.slnx -c Release --no-build` from repository root
+- [X] T029 [P] Add `adr/adr-0004-sv-run.md` (Status Accepted) recording the `SoloVault.Cli` host boundary and `RunCommand` composer per [research.md](research.md) and [plan.md](plan.md)
+- [X] T030 Update `adr/README.md` index table with ADR 0004
+- [X] T031 Add `tests/SoloVault.Tests/Run/RunCommandSourceConstraintsTests.cs` asserting `RunCommand` sources do not call `Environment.SetEnvironmentVariable`, `Process.Kill`, `Console.CancelKeyPress`, or `DefaultAzureCredential`, and do not catch `Exception` to emit `Exception.Message`; assert `src/SoloVault.Cli/Program.cs` constructs `RequiredSecretReader` only via the public constructor (Azure CLI credential), matching spec edge case for hosted application identity without developer sign-in ([quickstart.md](quickstart.md) item 11)
+- [X] T032 Run `bash scripts/verify-no-em-dash.sh`, `dotnet format SoloVault.slnx --verify-no-changes`, `dotnet build SoloVault.slnx -c Release -warnaserror`, and `dotnet test SoloVault.slnx -c Release --no-build` from repository root
 
 ---
 

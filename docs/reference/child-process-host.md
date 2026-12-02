@@ -8,7 +8,7 @@ nav_order: 3
 
 Slice **R3** starts one program with caller arguments and environment assignments, waits until that program exits, and returns its exit status. Assignments apply only on the child environment block; the parent shell keeps its environment and working directory. The host does not read `solo-vault.json`, call Azure, or write secrets to disk, logs, or telemetry.
 
-**Status:** Normative for slice R3. The public API matches [specs/003-child-process-host/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/003-child-process-host/spec.md). The `sv` CLI does not call this host yet.
+**Status:** Normative for slice R3. The public API matches [specs/003-child-process-host/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/003-child-process-host/spec.md). The `sv run` command (slice R4) calls this host through `RunCommand`; see [sv run](sv-run.md) for exposure and composition.
 
 ## Platforms
 

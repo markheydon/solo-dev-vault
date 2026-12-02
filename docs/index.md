@@ -13,7 +13,7 @@ Published site: [markheydon.me.uk/solo-vault](https://markheydon.me.uk/solo-vaul
 
 Internal engineering policy lives in the repository root ([`GOALS.md`](https://github.com/markheydon/solo-vault/blob/main/GOALS.md), [`SCOPE.md`](https://github.com/markheydon/solo-vault/blob/main/SCOPE.md), [`CONVENTIONS.md`](https://github.com/markheydon/solo-vault/blob/main/CONVENTIONS.md)) and in [`plan/`](https://github.com/markheydon/solo-vault/tree/main/plan). Architectural decisions are in [`adr/`](https://github.com/markheydon/solo-vault/tree/main/adr).
 
-The `sv` CLI is **not implemented yet**. Behaviour described here is **intended** until Epic E1 lands.
+Slice **R4** ships `sv run` via `src/SoloVault.Cli`. Other `sv` commands remain deferred.
 
 ## Documentation map
 
@@ -23,6 +23,7 @@ The `sv` CLI is **not implemented yet**. Behaviour described here is **intended*
 | [Repository manifest](reference/repository-manifest.md) | Reference | Committed non-secret configuration (`solo-vault.json`) |
 | [Required secret reader](reference/required-secrets.md) | Reference | In-process Key Vault read API (slice R2) |
 | [Child process host](reference/child-process-host.md) | Reference | Run a command with child-only environment assignments (slice R3) |
+| [sv run](reference/sv-run.md) | Reference | Run a program with mapped secrets in the child only (slice R4) |
 | [Product model](explanation/product.md) | Explanation | Product model, security posture, and roadmap context |
 | [Technology stack](explanation/tech-stack.md) | Explanation | Stack today vs Epic E1 |
 | [Contributor setup](contributing-setup.md) | How-to | Contributors cloning this repository |
