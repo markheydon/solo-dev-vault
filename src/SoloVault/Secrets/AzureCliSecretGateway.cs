@@ -60,6 +60,10 @@ internal sealed class AzureCliSecretGateway : IRequiredSecretGateway
         {
             return new SecretGatewayFailure(SecretReadFailureKind.NotSignedIn, DuringNamedRead: false);
         }
+        catch (Exception ex)
+        {
+            return ToPrepareSignInFailure(ex);
+        }
 
         _client = new SecretClient(vaultUri, credential);
         _vaultName = vaultName;
@@ -122,6 +126,18 @@ internal sealed class AzureCliSecretGateway : IRequiredSecretGateway
         await Task.CompletedTask.ConfigureAwait(false);
     }
 
+    internal static SecretGatewayFailure ToPrepareSignInFailure(Exception exception)
+    {
+        if (exception is RequestFailedException requestFailed
+            && requestFailed.Status == (int)HttpStatusCode.Unauthorized)
+        {
+            return new SecretGatewayFailure(SecretReadFailureKind.NotSignedIn, DuringNamedRead: false);
+        }
+
+        var kind = SecretFailureClassifier.Classify(exception);
+        return new SecretGatewayFailure(kind, DuringNamedRead: false);
+    }
+
     private async Task<(string? Suffix, SecretGatewayFailure? Failure)> TryResolveKeyVaultSuffixAsync(
         CancellationToken cancellationToken)
     {
@@ -139,7 +155,7 @@ internal sealed class AzureCliSecretGateway : IRequiredSecretGateway
         var suffix = await ReadKeyVaultSuffixFromCliAsync(cancellationToken).ConfigureAwait(false);
         if (suffix is null)
         {
-            return (null, new SecretGatewayFailure(SecretReadFailureKind.NotSignedIn, DuringNamedRead: false));
+            return (null, new SecretGatewayFailure(SecretReadFailureKind.Unreadable, DuringNamedRead: false));
         }
 
         if (!AllowedKeyVaultSuffixes.Contains(suffix, StringComparer.Ordinal))
