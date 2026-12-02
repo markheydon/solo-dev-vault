@@ -19,7 +19,8 @@ Slice **R4** ships `sv run` via `src/SoloVault.Cli`. Other `sv` commands remain 
 
 | Document | Type | Audience |
 | --- | --- | --- |
-| [Getting started](tutorial/getting-started.md) | Tutorial | Future CLI users; intended MVP workflow |
+| [Getting started](tutorial/getting-started.md) | Tutorial | MVP workflow; R4 shipped, R5 install pending |
+| [Run `sv` from source](how-to/run-sv-from-source.md) | How-to | Invoke `sv run` via `dotnet run` until R5 |
 | [Repository manifest](reference/repository-manifest.md) | Reference | Committed non-secret configuration (`solo-vault.json`) |
 | [Required secret reader](reference/required-secrets.md) | Reference | In-process Key Vault read API (slice R2) |
 | [Child process host](reference/child-process-host.md) | Reference | Run a command with child-only environment assignments (slice R3) |

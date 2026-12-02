@@ -19,13 +19,13 @@ The first delivery is **Epic E1** (`sv run`): clone a repo, sign in to Azure, an
 
 ## Technology direction (headline)
 
-[`SoloVault.slnx`](SoloVault.slnx) ships a `SoloVault` library with the R1 manifest reader (`SoloVault.Manifest`), the R2 required-secret reader (`SoloVault.Secrets`), the R3 child process host (`SoloVault.ChildProcess`), and `SoloVault.Tests`. Epic E1 may add projects such as `SoloVault.Cli`, `SoloVault.Core`, and `SoloVault.Azure` (or a simpler split). Exact CLI layout is decided at specify time, not in this roadmap. Testing defaults: xUnit v3, NSubstitute where needed, built-in asserts; unit tests must not require real Azure credentials.
+[`SoloVault.slnx`](SoloVault.slnx) ships the `SoloVault` library (R1–R4: `SoloVault.Manifest`, `SoloVault.Secrets`, `SoloVault.ChildProcess`, `SoloVault.Run`), the `SoloVault.Cli` host (assembly name `sv`, slice R4), and `SoloVault.Tests`. Fresh-machine PATH install is slice R5. Testing defaults: xUnit v3, NSubstitute where needed, built-in asserts; unit tests must not require real Azure credentials.
 
 ## Epics
 
 | Epic | Name | Intent | Depends on | Status | Sub-roadmap |
 |------|------|--------|------------|--------|-------------|
-| E1 | `sv run` (MVP) | Prove clone → `az login` → `sv run <cmd>` with secrets only in the child process | - | planned | [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md) |
+| E1 | `sv run` (MVP) | Prove clone → `az login` → `sv run <cmd>` with secrets only in the child process | - | in-progress | [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md) |
 | E2 | CLI operations | Secondary commands (`doctor`, `set`, `list`, `init`, profiles, vault discovery, then lower-priority `get`, `sync`, `env`) after the MVP foundation exists | E1 (at minimum slice R2; several slices also need R1 and/or R4) | planned | [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) |
 
 On GitHub, open pull requests for epic work use milestones [**E1: sv run (MVP)**](https://github.com/markheydon/solo-vault/milestone/1) and [**E2: CLI operations**](https://github.com/markheydon/solo-vault/milestone/2) (see [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md)). Tracking issues are optional until slice specify work needs them.
@@ -63,3 +63,4 @@ Do not open new slices for the following without an explicit scope change:
 | 2026-12-01 | Epic E2 slices R12–R14 (`sv doctor`, `sv init`, profiles); `sv get` lower product priority |
 | 2026-12-01 | Slice R1 repository manifest (library reader and normative `solo-vault.json` contract) |
 | 2026-12-02 | Slice R3 child process host (`SoloVault.ChildProcess`) |
+| 2026-12-02 | Slice R4 `sv run` (`SoloVault.Cli`, `SoloVault.Run`; install remains R5) |

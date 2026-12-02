@@ -8,7 +8,7 @@ nav_order: 1
 
 Solo Vault is an open-source **developer secrets workflow** built around **Azure Key Vault** and **Microsoft Entra ID**. It is not a password manager and does not store secret values in its own database. Values stay in Key Vault; repositories may commit only **non-secret** configuration that maps environment variable names to Key Vault secret names and names the vault to use.
 
-Until Epic E1 is implemented, treat the behaviour below as the **intended** product. Slice detail and status are in the roadmaps linked at the end.
+Slice **R4** ships `sv run` via `src/SoloVault.Cli`; Epic E1 completes when slice **R5** adds install. Behaviour below is normative for the MVP; slice status is in the roadmaps linked at the end.
 
 ## Problem
 

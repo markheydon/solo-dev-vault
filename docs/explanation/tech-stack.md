@@ -8,17 +8,17 @@ nav_order: 2
 
 This page describes what the repository uses today and what Epic E1 is expected to add. It does not fix implementation choices that remain open until specify time (see [Product model](product.md)).
 
-## Today (library; CLI pending)
+## Today (library and CLI host)
 
 | Area | Choice |
 | --- | --- |
 | Language | C# on **.NET 10** (`net10.0`; SDK pinned in [`global.json`](https://github.com/markheydon/solo-vault/blob/main/global.json)) |
-| Solution | [`SoloVault.slnx`](https://github.com/markheydon/solo-vault/blob/main/SoloVault.slnx) with [`src/SoloVault/`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault) and [`tests/SoloVault.Tests/`](https://github.com/markheydon/solo-vault/tree/main/tests/SoloVault.Tests) until E1 adds the CLI host |
-| Product code | [`SoloVault.Manifest`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault/Manifest) (slice R1): read and validate root `solo-vault.json` without Azure; [`SoloVault.Secrets`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault/Secrets) (slice R2): read named Key Vault secrets via `AzureCliCredential`; [`SoloVault.ChildProcess`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault/ChildProcess) (slice R3): start one program with child-only environment assignments |
+| Solution | [`SoloVault.slnx`](https://github.com/markheydon/solo-vault/blob/main/SoloVault.slnx) with [`src/SoloVault/`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault), [`src/SoloVault.Cli/`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault.Cli) (assembly name `sv`), and [`tests/SoloVault.Tests/`](https://github.com/markheydon/solo-vault/tree/main/tests/SoloVault.Tests) |
+| Product code | [`SoloVault.Manifest`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault/Manifest) (R1); [`SoloVault.Secrets`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault/Secrets) (R2); [`SoloVault.ChildProcess`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault/ChildProcess) (R3); [`SoloVault.Run`](https://github.com/markheydon/solo-vault/tree/main/src/SoloVault/Run) (R4 composer) wired from `Program.cs` in the CLI |
 | Tests | **xUnit v3** with Microsoft.Testing.Platform; **NSubstitute** where mocks are needed; built-in `Assert` only |
 | Quality | Warnings as errors; nullable reference types; UK English in docs and comments |
 | Agents | [`AGENTS.md`](https://github.com/markheydon/solo-vault/blob/main/AGENTS.md), project skills under `.agents/skills/`, Cursor **dotnet-agent-skills** and Spec Kit skills per [`.cursor/settings.json`](https://github.com/markheydon/solo-vault/blob/main/.cursor/settings.json) |
-| Feature planning | Spec Kit and `specs/` roadmaps; R1 manifest reader shipped in the library; `sv` CLI not yet |
+| Feature planning | Spec Kit and `specs/` roadmaps; slices R1–R4 shipped; R5 install pending |
 | CI | Build, test, format verify, em dash check, and documentation site build on pull requests and `main` |
 
 ## Intended (Epic E1 and beyond)
@@ -43,8 +43,6 @@ For HTTPS when the Dev Container runs on WSL, [`scripts/export-dev-cert-for-wind
 
 ## Open design questions (not decided in docs)
 
-- CLI parsing approach (framework versus minimal hand-rolled parser)
-- Project split (`SoloVault.Cli`, `SoloVault.Core`, `SoloVault.Azure`, or simpler)
 - Further Azure Identity sources beyond `AzureCliCredential` for local dev (Visual Studio, Azure PowerShell, and so on) without introducing `SOLOVAULT_CLIENT_SECRET` (R2 chose CLI-only sign-in; see ADR-0002)
 - Resource tag names for vault discovery (Epic E2)
 - Multi-profile manifest layout and `sv init` prompt flow (follow schema from slice R1; slices R13 and R14)

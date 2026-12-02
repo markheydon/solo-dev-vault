@@ -82,7 +82,8 @@ Tests start real child processes (for example `/bin/sh` on Linux). Manual stop-s
 ## Related reading
 
 - [Repository manifest](repository-manifest.md) - environment variable naming rules reused for assignments
-- [Required secret reader](required-secrets.md) - in-memory values a future `sv run` would pass into R3
+- [Required secret reader](required-secrets.md) - in-memory values `sv run` passes into R3
+- [sv run](sv-run.md) - slice R4 command that composes this host
 - [Product model](../explanation/product.md) - child-only secret exposure in Epic E1
 - [ADR-0003: Child process host](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0003-child-process-host.md) - no-shell decision and outcome model
 - [sv-run-mvp roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/sv-run-mvp/roadmap.md) - slice R3 status in Epic E1

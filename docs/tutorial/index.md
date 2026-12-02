@@ -7,4 +7,4 @@ permalink: /tutorial
 
 # Tutorial
 
-Learning-oriented guides for developers adopting Solo Vault. Epic E1 (`sv run`) is not implemented yet; pages here describe the intended path until install and tutorial content ship.
+Learning-oriented guides for developers adopting Solo Vault. Slice **R4** implements `sv run`; slice **R5** will add install. Pages here describe the MVP path and link to how-to guides for running from source until then.
