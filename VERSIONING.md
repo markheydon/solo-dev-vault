@@ -9,7 +9,7 @@
 
 [Semantic Versioning 2.0.0](https://semver.org/) for public releases of the Solo Vault CLI and any shipped packages.
 
-Product planning documents (for example [GOALS.md](GOALS.md) and [SCOPE.md](SCOPE.md)) refer to **v1.0** as the Epic **E1** delivery (`sv run` plus install). That is scope language, not a promise that the first public tag is `v1.0.0`. The first finished GitHub Release is **`v0.1.0`**, shipping the E1 MVP described in [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md).
+Product planning documents (for example [GOALS.md](GOALS.md) and [SCOPE.md](SCOPE.md)) refer to **v1.0** as the Epic **E1** delivery (`sv run` plus install). The first finished GitHub Release is **`v1.0.0`**, shipping that E1 MVP described in [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md). Draft documentation before the first publish referred to `v0.1.0`; no `v0.1.0` tag was published.
 
 ---
 
@@ -25,3 +25,4 @@ See [plan/RELEASE.md](plan/RELEASE.md). This repository creates **GitHub Release
 | --- | --- | --- |
 | 2026-12-01 | Solo Vault versioning notes | Initial product statement |
 | 2026-12-02 | First release `v0.1.0` vs product v1.0 wording | Pre-first-release documentation review |
+| 2026-12-02 | First published tag is `v1.0.0` (Epic E1) | Align semver with product v1.0 at first release |

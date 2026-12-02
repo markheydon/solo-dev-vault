@@ -6,10 +6,10 @@ Maintainer guide for tag-based GitHub Releases. Policy: [VERSIONING.md](../VERSI
 
 1. Ensure `main` is green on CI.
 2. Merge release changes.
-3. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`
+3. Tag and push: `git tag -s v1.0.0 -m "v1.0.0: Epic E1" && git push origin v1.0.0`
 4. Confirm the Release workflow publishes assets and the GitHub Releases page lists them.
 5. Confirm **Deploy documentation site** (`.github/workflows/docs-pages.yml`) succeeded for the **same tag**. The public site is published from release tags only, not from every push to `main`.
-6. Smoke check: open the published docs site (footer shows the tag when the deploy ran on a tag), run `sv --version` after a published install, and optionally walk through [Evaluate in a Dev Container](../docs/tutorial/evaluate-in-dev-container.md).
+6. Smoke check: open the published docs site (footer shows the tag when the deploy ran on a tag), run `sv --version` after a published install (expect `sv 1.0.0` for the E1 release), and optionally walk through [Evaluate in a Dev Container](../docs/tutorial/evaluate-in-dev-container.md).
 
 ## Published assets
 

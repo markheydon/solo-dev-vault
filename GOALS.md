@@ -66,3 +66,4 @@ If `sv run` does not materially improve that workflow after Epic E1 is implement
 | --- | --- | --- |
 | 2026-12-01 | Solo Vault product goals | Initial product statement |
 | 2026-12-02 | Documentation audience unchanged; first public release `v0.1.0` | Pre-first-release review |
+| 2026-12-02 | First published release is `v1.0.0` (Epic E1) | Align semver with product v1.0 |
