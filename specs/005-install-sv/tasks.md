@@ -127,7 +127,7 @@ Single repository: `src/`, `tests/`, `scripts/`, `docs/`, `adr/`, `.github/workf
 
 **Purpose**: Contributor path, release docs, and repository quality gates.
 
-- [X] T029 [P] Confirm `docs/how-to/run-sv-from-source.md` remains contributor-only and is labelled accordingly (FR-012)
+- [X] T029 [P] Confirm contributor source-run steps in `CONTRIBUTING.md` remain contributor-only and are labelled accordingly (FR-012)
 - [X] T030 Run `bash scripts/verify-no-em-dash.sh`, `dotnet format SoloVault.slnx --verify-no-changes`, `dotnet build SoloVault.slnx -c Release -warnaserror`, and `dotnet test SoloVault.slnx -c Release --no-build` per `quickstart.md` default checks
 - [X] T031 [P] Walk through `specs/005-install-sv/quickstart.md` optional live install checklist manually when a finished release exists, including SC-003 (clone, `az login`, `sv run` after install) and SC-004 Windows paths where available; record gaps in `specs/005-install-sv/quickstart.md` only if steps diverge from scripts
 

@@ -6,7 +6,9 @@ The first delivery is **`sv run`**: install `sv` from [GitHub Releases](https://
 
 **Documentation site:** [markheydon.me.uk/solo-vault](https://markheydon.me.uk/solo-vault/) ([source](docs/)).
 
-## Intended MVP workflow
+## v1 workflow
+
+Install `sv` first ([how-to guide](docs/how-to/install-sv.md)), then:
 
 ```text
 git clone <repository>

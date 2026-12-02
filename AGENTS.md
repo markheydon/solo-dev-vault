@@ -9,7 +9,7 @@ Read before non-trivial changes:
 - `GOALS.md`
 - `SCOPE.md`
 - `CONVENTIONS.md`
-- `ROADMAP.md` and `docs/` (product and stack)
+- `ROADMAP.md` and adopter-facing pages under `docs/` (see `docs/index.md`; maintainer site authoring in `docs/README.md`)
 - `adr/` - accepted decisions
 - `.specify/memory/constitution.md` - when doing Spec Kit feature work (principles and quality gates)
 
@@ -100,7 +100,7 @@ Typical flow:
 
 - **Code** (`src/`, `tests/`): `CONVENTIONS.md` and path-scoped rules in `.cursor/rules/`.
 - **New product work:** Spec Kit under `specs/`; product code still follows `CONVENTIONS.md` and `implementation-guardrails`.
-- **Documentation** (`**/*.md` except `adr/`): `project-documentation` skill.
+- **Documentation** (`**/*.md` except `adr/`): `project-documentation` skill. Published adopters' copy lives under `docs/`; contributor-only material stays in `CONTRIBUTING.md`, `docs/README.md`, `plan/`, and root context files (see `GOALS.md` Documentation audience).
 - **ADRs** (`adr/*.md`): ADR skill only.
 - **Feature specs** (`specs/**`): Spec Kit skills and constitution.
 
