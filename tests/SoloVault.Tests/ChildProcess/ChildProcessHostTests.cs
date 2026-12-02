@@ -26,6 +26,18 @@ public sealed class ChildProcessHostTests
     }
 
     [Fact]
+    public async Task RunAsync_NullEnvironmentEntry_ReturnsEnvironmentNameCheckWithoutSentinels()
+    {
+        var outcome = await _host.RunAsync(
+            "/bin/sh",
+            environment: [null!]);
+
+        AssertFailed(outcome, ChildRunFailureKind.EnvironmentName, ChildRunMessages.EnvironmentNameCheck);
+        Assert.DoesNotContain(ValueSentinel, outcome.Failure!.Message);
+        Assert.Null(outcome.Failure.ProgramName);
+    }
+
+    [Fact]
     public async Task RunAsync_IllegalEnvironmentName_ReturnsEnvironmentNameCheckWithoutSentinels()
     {
         var outcome = await _host.RunAsync(

@@ -36,7 +36,8 @@ public sealed class ChildProcessHost
         var assignments = environment ?? [];
         foreach (var assignment in assignments)
         {
-            if (assignment.Name is null
+            if (assignment is null
+                || assignment.Name is null
                 || !ManifestNameValidator.IsValidEnvironmentName(assignment.Name.AsSpan()))
             {
                 return ChildRunOutcome.Failed(new ChildRunFailure(
