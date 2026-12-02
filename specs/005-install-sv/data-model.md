@@ -24,7 +24,8 @@ The human-readable text `sv --version` prints, without a secret, a vault name, o
 | --- | --- |
 | `sv MAJOR.MINOR.PATCH` | A finished release. `MAJOR`, `MINOR`, and `PATCH` are decimal integers with no extra suffix. |
 | `sv MAJOR.MINOR.PATCH-preview…` or any identity containing `-draft` | A preview or a draft. The published install does not select these. If this install is what a new terminal starts, repeating the install replaces them with the newest finished release. |
-| `sv 1.0.0+source` | A contributor build from source. It is not a finished release. Removal of the published install does not delete this build. |
+| `sv 1.0.0+source` | A contributor `dotnet run` build from source. It is not a finished release. Removal of the published install does not delete this build. |
+| `sv 0.0.1` from source install | A finished identity produced only by install source mode (`--source` or `-Source`). It is not a GitHub Release asset. A newer finished release from GitHub replaces it when the published steps succeed. |
 
 The executable prints the informational version it was built with, prefixed by `sv `.
 

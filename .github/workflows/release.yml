@@ -88,6 +88,7 @@ jobs:
               -p:DebugType=none \
               -p:Version="$SEMVER" \
               -p:InformationalVersion="$VERSION" \
+              -p:IncludeSourceRevisionInInformationalVersion=false \
               -o "publish-$RID"
             case "$RID" in
               linux-x64) cp "publish-$RID/sv" "release-assets/sv-linux-x64" ;;

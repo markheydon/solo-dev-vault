@@ -6,6 +6,7 @@ Validation for [contracts/command.md](contracts/command.md), [contracts/install.
 
 - .NET 10 SDK, as pinned in `global.json`, for the default suite and for contributor `dotnet run`.
 - `bash` and `sha256sum` for the install fixture tests. Linux CI and the Dev Container provide them. The facts skip when `bash` is absent.
+- `dotnet` on `PATH` for the optional install `--source` fact in the default suite. That fact skips when `dotnet` is absent. Fixture-only install facts do not need `dotnet`.
 - Repository root as the working directory.
 - No `az login`, no Key Vault, and no finished GitHub Release for the default checks.
 
@@ -36,10 +37,22 @@ The new tests must pass with no network to Key Vault and no network to GitHub. T
 13. The copied uninstall script, run with the network tools removed from `PATH`, prints `sv was removed.` and a new lookup no longer finds that binary. A second run prints `sv was not installed.` A different `sv` outside the install path is still present.
 14. Stopping the uninstall script before the rename leaves the previous `sv` runnable. The fixture test invokes the script in a mode that returns before the rename, and then runs the installed file.
 15. Install and removal transcripts for the cases above do not contain a sentinel vault name or secret name, and they do not create files in a sample application directory.
+16. Unknown bash install arguments, including `--help`, print `This install script does not accept that option.` and return 1.
+17. Bash install with an invalid `--source` path prints `The source path is not valid.` and returns 1.
+18. Bash install with `--source` and `SV_INSTALL_FIXTURE` set prints `The source and fixture options cannot be used together.` and returns 1.
+19. When `dotnet` is on `PATH`, bash install with `--source` pointing at this repository root builds and places `sv` with identity `0.0.1`, writes a receipt whose product is `solo-vault`, copies the uninstall script, and prints the installed sentence. It does not contact GitHub. Skip when `dotnet` is absent.
 
 Existing `RunCommand` tests stay. A bare `RunCommand` invocation can still print `The command is sv run.` That sentence is not the executable’s bare-invocation line.
 
 `docs/tutorial/getting-started.md` includes the Windows steps and the Linux steps, then clone, `az login`, and `sv run`. It does not tell an adopter to clone Solo Vault in order to obtain `sv`. `docs/how-to/run-sv-from-source.md` says it is for contributors.
+
+## Optional source install (contributors)
+
+Item 19 in the default suite already exercises bash `--source` install from this clone when `dotnet` is present. Use this section for manual checks that the suite does not cover: a new terminal, Windows `Install-Sv.ps1 -Source`, and full removal.
+
+1. From the clone, run `./scripts/install-sv.sh --source` with the repository root path (or `Install-Sv.ps1 -Source` on Windows). The script prints `Installed sv 0.0.1` and does not contact GitHub.
+2. Open a new terminal. `sv --version` prints `sv 0.0.1`.
+3. Follow the published removal steps. A new terminal no longer starts that install.
 
 ## Optional live install
 

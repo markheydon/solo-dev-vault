@@ -36,6 +36,10 @@ The container also includes Aspire CLI, Docker-in-Docker, and Spec Kit for `spec
 
 Install the **.NET 10 SDK** pinned in [`global.json`](https://github.com/markheydon/solo-vault/blob/main/global.json).
 
+## Install `sv` from this clone (pre-release)
+
+Before the first finished GitHub Release, you can put `sv` on your `PATH` from a local build without downloading assets. See [Pre-release: install from a clone](how-to/install-sv.md#pre-release-install-from-a-clone) in the install how-to (`--source` / `-Source`). That is for contributors validating install behaviour, not the adopter install flow.
+
 ## Build, format, and test
 
 From the repository root:

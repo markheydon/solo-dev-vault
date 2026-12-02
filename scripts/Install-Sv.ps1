@@ -1,8 +1,36 @@
 #Requires -Version 5.1
+param()
+
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
+$Source = $null
+switch ($args.Count) {
+    0 { }
+    2 {
+        if ($args[0] -eq '-Source') {
+            $Source = $args[1]
+        } else {
+            Write-Error 'This install script does not accept that option.'
+            exit 1
+        }
+    }
+    default {
+        Write-Error 'This install script does not accept that option.'
+        exit 1
+    }
+}
+
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$script:SourceFixtureDir = $null
+
+function Remove-SourceFixtureDirectory {
+    param([string]$Directory)
+
+    if ($Directory -and (Test-Path -LiteralPath $Directory)) {
+        Remove-Item -LiteralPath $Directory -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
 
 function Get-HomeDirectory {
     if ($env:SV_INSTALL_HOME) {
@@ -130,6 +158,91 @@ function Test-Checksum {
     return $actual -eq $expected
 }
 
+function Resolve-SourceRepository {
+    param([string]$Candidate)
+    try {
+        $resolved = (Resolve-Path -LiteralPath $Candidate -ErrorAction Stop).Path
+    } catch {
+        Write-Error 'The source path is not valid.'
+        exit 1
+    }
+
+    $csproj = Join-Path $resolved 'src\SoloVault.Cli\SoloVault.Cli.csproj'
+    if (-not (Test-Path -LiteralPath $csproj)) {
+        Write-Error 'The source path is not valid.'
+        exit 1
+    }
+
+    return $resolved
+}
+
+function Build-SourceFixture {
+    param(
+        [string]$RepoRoot,
+        [string]$Rid,
+        [string]$AssetName
+    )
+
+    $publishDir = Join-Path ([System.IO.Path]::GetTempPath()) ('sv-source-publish-' + [guid]::NewGuid().ToString('N'))
+    $fixtureDir = Join-Path ([System.IO.Path]::GetTempPath()) ('sv-source-fixture-' + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $publishDir, $fixtureDir -Force | Out-Null
+
+    try {
+        if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
+            Remove-SourceFixtureDirectory $fixtureDir
+            Write-Error 'The source build failed.'
+            exit 1
+        }
+
+        $csproj = Join-Path $RepoRoot 'src\SoloVault.Cli\SoloVault.Cli.csproj'
+        $publishArgs = @(
+            'publish', $csproj,
+            '-c', 'Release',
+            '-r', $Rid,
+            '--self-contained', 'true',
+            '-p:PublishSingleFile=true',
+            '-p:IncludeNativeLibrariesForSelfExtract=true',
+            '-p:DebugType=none',
+            '-p:Version=0.0.1',
+            '-p:InformationalVersion=0.0.1',
+            '-p:IncludeSourceRevisionInInformationalVersion=false',
+            '-o', $publishDir
+        )
+
+        & dotnet @publishArgs 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            Remove-SourceFixtureDirectory $fixtureDir
+            Write-Error 'The source build failed.'
+            exit 1
+        }
+
+        $published = Join-Path $publishDir 'sv.exe'
+        if (-not (Test-Path -LiteralPath $published)) {
+            Remove-SourceFixtureDirectory $fixtureDir
+            Write-Error 'The source build failed.'
+            exit 1
+        }
+
+        $assetPath = Join-Path $fixtureDir $AssetName
+        Copy-Item -LiteralPath $published -Destination $assetPath -Force
+        $hash = (Get-FileHash -Algorithm SHA256 -Path $assetPath).Hash.ToLowerInvariant()
+        "$hash  $AssetName" | Set-Content -Path (Join-Path $fixtureDir 'SHA256SUMS') -Encoding UTF8 -NoNewline
+
+        return [PSCustomObject]@{
+            FixtureDir = $fixtureDir
+            PublishDir = $publishDir
+        }
+    } catch {
+        Remove-SourceFixtureDirectory $fixtureDir
+        Write-Error 'The source build failed.'
+        exit 1
+    } finally {
+        if (Test-Path -LiteralPath $publishDir) {
+            Remove-Item -LiteralPath $publishDir -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
+}
+
 function Test-SvWouldStartFirst {
     param([string]$Dest, [string]$SearchPath)
     foreach ($part in ($SearchPath -split ';')) {
@@ -147,12 +260,20 @@ function Test-SvWouldStartFirst {
 }
 
 function Main {
+    param([string]$SourceRoot)
+
+    if ($SourceRoot -and $env:SV_INSTALL_FIXTURE) {
+        Write-Error 'The source and fixture options cannot be used together.'
+        exit 1
+    }
+
     $home = Get-HomeDirectory
     $rid = Resolve-RuntimeIdentifier
     $assetName = Get-AssetName $rid
     $dest = Get-BinaryPath
     $support = Get-SupportDirectory
     $receipt = Get-ReceiptPath
+    $fixtureDir = $env:SV_INSTALL_FIXTURE
 
     $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
     $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
@@ -169,14 +290,21 @@ function Main {
         exit 1
     }
 
+    if ($SourceRoot) {
+        $resolved = Resolve-SourceRepository $SourceRoot
+        $built = Build-SourceFixture -RepoRoot $resolved -Rid $rid -AssetName $assetName
+        $fixtureDir = $built.FixtureDir
+        $script:SourceFixtureDir = $fixtureDir
+    }
+
     if (-not (Test-Path $support)) { New-Item -ItemType Directory -Path $support -Force | Out-Null }
     $tmp = [System.IO.Path]::GetTempFileName()
     $sumsTmp = [System.IO.Path]::GetTempFileName()
 
     try {
-        if ($env:SV_INSTALL_FIXTURE) {
-            Copy-Item (Join-Path $env:SV_INSTALL_FIXTURE 'SHA256SUMS') $sumsTmp -Force
-            Copy-Item (Join-Path $env:SV_INSTALL_FIXTURE $assetName) $tmp -Force
+        if ($fixtureDir) {
+            Copy-Item (Join-Path $fixtureDir 'SHA256SUMS') $sumsTmp -Force
+            Copy-Item (Join-Path $fixtureDir $assetName) $tmp -Force
         } else {
             $base = 'https://github.com/markheydon/solo-vault/releases/latest/download'
             Invoke-WebRequest -Uri "$base/SHA256SUMS" -OutFile $sumsTmp
@@ -233,4 +361,11 @@ function Main {
     exit 0
 }
 
-Main
+try {
+    Main -SourceRoot $Source
+} finally {
+    if ($script:SourceFixtureDir) {
+        Remove-Item -LiteralPath $script:SourceFixtureDir -Recurse -Force -ErrorAction SilentlyContinue
+        $script:SourceFixtureDir = $null
+    }
+}

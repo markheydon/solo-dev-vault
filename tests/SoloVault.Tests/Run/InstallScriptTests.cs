@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace SoloVault.Tests.Run;
@@ -31,6 +32,71 @@ public sealed class InstallScriptTests
 
         Assert.Equal(1, exit);
         Assert.Equal("sv cannot be started by name.", stderr.Trim());
+    }
+
+    [Fact]
+    public async Task Install_UnknownArgument_FailsWithFixedMessage()
+    {
+        Assert.SkipUnless(BashPath is not null, "bash is required for install script fixtures.");
+
+        var home = CreateTempHome();
+        var (exit, _, stderr) = await RunInstallScriptAsync(home, ["--help"]);
+
+        Assert.Equal(1, exit);
+        Assert.Equal("This install script does not accept that option.", stderr.Trim());
+    }
+
+    [Fact]
+    public async Task Install_Source_InvalidPath_FailsWithFixedMessage()
+    {
+        Assert.SkipUnless(BashPath is not null, "bash is required for install script fixtures.");
+
+        var home = CreateTempHome();
+        var badPath = Path.Combine(Path.GetTempPath(), "sv-not-a-repo-" + Guid.NewGuid().ToString("N"));
+        var (exit, _, stderr) = await RunInstallScriptAsync(home, ["--source", badPath]);
+
+        Assert.Equal(1, exit);
+        Assert.Equal("The source path is not valid.", stderr.Trim());
+    }
+
+    [Fact]
+    public async Task Install_Source_WithFixture_FailsMutualExclusion()
+    {
+        Assert.SkipUnless(BashPath is not null, "bash is required for install script fixtures.");
+
+        var home = CreateTempHome();
+        var fixture = CreateFixture("1.0.0", "linux-x64");
+        var (exit, _, stderr) = await RunInstallScriptAsync(
+            home,
+            ["--source", RepoRoot],
+            extraEnvironment: new Dictionary<string, string>
+            {
+                ["SV_INSTALL_FIXTURE"] = fixture,
+            });
+
+        Assert.Equal(1, exit);
+        Assert.Equal("The source and fixture options cannot be used together.", stderr.Trim());
+    }
+
+    [Fact]
+    public async Task Install_Source_FromClone_PlacesSvAndReceipt()
+    {
+        Assert.SkipUnless(BashPath is not null, "bash is required for install script fixtures.");
+        Assert.SkipUnless(DotnetAvailable(), "dotnet is required for install --source tests.");
+
+        var home = CreateTempHome();
+        var (exit, stdout, _) = await RunInstallScriptAsync(home, ["--source", RepoRoot], rid: HostLinuxRid);
+
+        Assert.Equal(0, exit);
+        Assert.Equal("Installed sv 0.0.1. Open a new terminal to start sv.", stdout.Trim());
+        var svPath = Path.Combine(home, ".local", "bin", "sv");
+        var receipt = Path.Combine(home, ".local", "share", "solo-vault", "install-receipt.txt");
+        Assert.True(File.Exists(svPath));
+        Assert.True(File.Exists(receipt));
+        Assert.Contains("product=solo-vault", await File.ReadAllTextAsync(receipt, CancellationToken));
+        Assert.True(File.Exists(Path.Combine(home, ".local", "share", "solo-vault", "uninstall-sv.sh")));
+        var version = await RunSvVersionAsync(svPath);
+        Assert.Equal("sv 0.0.1", version);
     }
 
     [Fact]
@@ -369,12 +435,44 @@ public sealed class InstallScriptTests
             });
     }
 
+    private static async Task<(int Exit, string Stdout, string Stderr)> RunInstallScriptAsync(
+        string home,
+        IReadOnlyList<string> scriptArguments,
+        string? path = null,
+        string rid = "linux-x64",
+        Dictionary<string, string>? extraEnvironment = null,
+        string? workingDirectory = null)
+    {
+        path ??= $"{Path.Combine(home, ".local", "bin")}:/usr/bin:/bin";
+        var environment = new Dictionary<string, string>
+        {
+            ["SV_INSTALL_HOME"] = home,
+            ["SV_INSTALL_RID"] = rid,
+        };
+        if (extraEnvironment is not null)
+        {
+            foreach (var pair in extraEnvironment)
+            {
+                environment[pair.Key] = pair.Value;
+            }
+        }
+
+        return await RunBashAsync(
+            InstallScript,
+            home,
+            path,
+            workingDirectory ?? RepoRoot,
+            environment,
+            scriptArguments);
+    }
+
     private static async Task<(int Exit, string Stdout, string Stderr)> RunBashAsync(
         string script,
         string home,
         string? path,
         string? workingDirectory = null,
-        Dictionary<string, string>? extraEnvironment = null)
+        Dictionary<string, string>? extraEnvironment = null,
+        IReadOnlyList<string>? scriptArguments = null)
     {
         var psi = new ProcessStartInfo
         {
@@ -385,6 +483,13 @@ public sealed class InstallScriptTests
             UseShellExecute = false,
         };
         psi.ArgumentList.Add(script);
+        if (scriptArguments is not null)
+        {
+            foreach (var argument in scriptArguments)
+            {
+                psi.ArgumentList.Add(argument);
+            }
+        }
 
         psi.Environment["HOME"] = home;
         psi.Environment["SV_INSTALL_HOME"] = home;
@@ -459,6 +564,38 @@ public sealed class InstallScriptTests
         }
 
         return null;
+    }
+
+    private static string HostLinuxRid =>
+        RuntimeInformation.ProcessArchitecture == Architecture.Arm64
+            ? "linux-arm64"
+            : "linux-x64";
+
+    private static bool DotnetAvailable()
+    {
+        try
+        {
+            var psi = new ProcessStartInfo
+            {
+                FileName = "dotnet",
+                Arguments = "--version",
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+            };
+            using var process = Process.Start(psi);
+            if (process is null)
+            {
+                return false;
+            }
+
+            process.WaitForExit();
+            return process.ExitCode == 0;
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     private static string FindRepoRoot()

@@ -22,7 +22,7 @@ ADR-0004 placed orchestration in `RunCommand` and used one unknown sentence for 
 - Add `SoloVault.Run.SvEntry` for bare invocation, `--version`, unknown commands, and delegation to `RunCommand` when the first word is `run`.
 - `Program.cs` reads the assembly informational version, calls `SvEntry`, and constructs manifest, secret, and child types only when the run delegate runs.
 - Provide bash and Windows PowerShell install and removal scripts under `scripts/`, user-local paths per `specs/005-install-sv/data-model.md`, checksum verification before rename onto `sv`, and offline removal via a script copied at install.
-- Record release asset names and adopter install steps in repository documentation; local builds use informational version `1.0.0+source`.
+- Record release asset names and adopter install steps in repository documentation; contributor `dotnet run` builds use informational version `1.0.0+source`. Install source mode (`--source` or `-Source`) publishes `0.0.1` without GitHub, per `specs/005-install-sv/data-model.md`.
 
 ## Consequences
 
@@ -53,3 +53,4 @@ ADR-0004 placed orchestration in `RunCommand` and used one unknown sentence for 
 
 - **IMP-001**: Executable dispatch for `--version`, bare invocation, and unknown commands is this ADR; `sv run` dispatch remains ADR-0004.
 - **IMP-002**: Receipt files contain only `product=solo-vault` and `binary=<absolute path>`; identity comparisons run the installed binary with `--version`.
+- **IMP-003**: `1.0.0+source` is for unreleased `dotnet run` binaries. `0.0.1` from install source mode is a finished identity for contributor PATH installs only; GitHub release assets use the tag version.

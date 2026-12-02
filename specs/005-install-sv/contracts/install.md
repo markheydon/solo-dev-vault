@@ -15,12 +15,18 @@ The published install steps save the script and then run that file. They do not 
 
 Fixture variables are not part of the published steps. When `SV_INSTALL_FIXTURE` is set, the shell script reads assets from that directory, uses `SV_INSTALL_HOME` as the home directory, uses `SV_INSTALL_RID` when it is set, and does not open a network connection. The PowerShell script honours the same variable names. Unset, both scripts use the GitHub latest-download URLs and the real home directory.
 
+Source mode is not part of the published steps. When the bash script is invoked with exactly two words, `--source` and a repository root path, or when the PowerShell script receives `-Source` with a repository root path, the script builds a self-contained `sv` from that clone with finished identity `0.0.1`, writes a temporary fixture directory and checksum file, and follows the same install order from step 6 without contacting GitHub. The publish command sets `Version` and `InformationalVersion` to `0.0.1` and `IncludeSourceRevisionInInformationalVersion` to `false` so the identity is not suffixed with source control metadata. Source mode requires `dotnet` on `PATH`. The repository root must contain `src/SoloVault.Cli/SoloVault.Cli.csproj`. Source mode and `SV_INSTALL_FIXTURE` cannot be used together.
+
 ## Messages
 
 Each message is one line. None of them include a secret value, a token, a vault name, or a secret name.
 
 | Situation | Exit | Text |
 | --- | --- | --- |
+| Arguments are not exactly zero words, or not exactly `--source` plus one path (bash), or PowerShell received other parameters besides optional `-Source` | 1 | `This install script does not accept that option.` |
+| Source path does not resolve or lacks `src/SoloVault.Cli/SoloVault.Cli.csproj` | 1 | `The source path is not valid.` |
+| Source mode and `SV_INSTALL_FIXTURE` are both set | 1 | `The source and fixture options cannot be used together.` |
+| Source mode and `dotnet` is missing or publish fails | 1 | `The source build failed.` |
 | Release URL fails, asset is missing, processor is not one of the four identifiers, or the verified file’s identity is not a finished `MAJOR.MINOR.PATCH` | 1 | `The release cannot be obtained.` |
 | Checksum file missing, no line for this asset, or digest mismatch | 1 | `The release cannot be obtained. The checksum check failed.` |
 | Destination exists without a Solo Vault receipt, or another `sv` would still be found first after the PATH rule | 1 | `The name sv is already taken.` |
@@ -41,7 +47,7 @@ A failure leaves the previous destination bytes in place when they existed. It d
 3. On Windows, read the user and system `Path` as a new process would see them after prepending `%LOCALAPPDATA%\SoloVault`.
 4. If the fixed destination exists and `install-receipt.txt` is missing or its `product` is not `solo-vault`, print `The name sv is already taken.` and stop.
 5. If some other `sv` would still be the one a new terminal starts, print `The name sv is already taken.` and stop.
-6. Download `SHA256SUMS` and the asset to a temporary file in the destination directory. The temporary name is not `sv` or `sv.exe`.
+6. Obtain `SHA256SUMS` and the asset: download from GitHub when neither fixture nor source mode applies; read from `SV_INSTALL_FIXTURE` in fixture mode; build from the source repository in source mode, then read from the temporary fixture directory. Copy the asset to a temporary file in the destination directory. The temporary name is not `sv` or `sv.exe`.
 7. Verify the digest. On failure, delete the temporary file and print the checksum sentence.
 8. Run the temporary file with `--version`. If the line is not `sv` plus a finished `MAJOR.MINOR.PATCH`, delete the temporary file and print `The release cannot be obtained.`
 9. If the receipt already records that finished identity, or records a greater finished identity, delete the temporary file and print the matching success sentence. Do not rename.

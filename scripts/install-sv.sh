@@ -207,8 +207,104 @@ fetch_asset() {
   curl -fsSL "$url" -o "$dest"
 }
 
+SOURCE_REPO_ROOT=""
+SOURCE_PUBLISH_DIR=""
+SOURCE_FIXTURE_DIR=""
+
+cleanup_source_dirs() {
+  if [[ -n "$SOURCE_PUBLISH_DIR" ]]; then
+    rm -rf "$SOURCE_PUBLISH_DIR"
+    SOURCE_PUBLISH_DIR=""
+  fi
+  if [[ -n "$SOURCE_FIXTURE_DIR" ]]; then
+    rm -rf "$SOURCE_FIXTURE_DIR"
+    SOURCE_FIXTURE_DIR=""
+  fi
+}
+
+parse_install_args() {
+  SOURCE_REPO_ROOT=""
+  case $# in
+    0) ;;
+    2)
+      if [[ "$1" == "--source" ]]; then
+        SOURCE_REPO_ROOT="$2"
+      else
+        fatal "This install script does not accept that option."
+      fi
+      ;;
+    *)
+      fatal "This install script does not accept that option."
+      ;;
+  esac
+}
+
+resolve_source_repo() {
+  local candidate="$1"
+  local resolved csproj
+  if ! resolved="$(cd "$candidate" 2>/dev/null && pwd)"; then
+    fatal "The source path is not valid."
+  fi
+  csproj="$resolved/src/SoloVault.Cli/SoloVault.Cli.csproj"
+  if [[ ! -f "$csproj" ]]; then
+    fatal "The source path is not valid."
+  fi
+  echo "$resolved"
+}
+
+build_source_fixture() {
+  local repo="$1"
+  local rid="$2"
+  local asset_name="$3"
+  local csproj published
+
+  if [[ -n "${SV_INSTALL_FIXTURE:-}" ]]; then
+    fatal "The source and fixture options cannot be used together."
+  fi
+
+  if ! command -v dotnet >/dev/null 2>&1; then
+    fatal "The source build failed."
+  fi
+
+  SOURCE_PUBLISH_DIR="$(mktemp -d)"
+  SOURCE_FIXTURE_DIR="$(mktemp -d)"
+
+  csproj="$repo/src/SoloVault.Cli/SoloVault.Cli.csproj"
+  if ! dotnet publish "$csproj" -c Release -r "$rid" --self-contained true \
+    -p:PublishSingleFile=true \
+    -p:IncludeNativeLibrariesForSelfExtract=true \
+    -p:DebugType=none \
+    -p:Version=0.0.1 \
+    -p:InformationalVersion=0.0.1 \
+    -p:IncludeSourceRevisionInInformationalVersion=false \
+    -o "$SOURCE_PUBLISH_DIR" >/dev/null 2>&1; then
+    cleanup_source_dirs
+    fatal "The source build failed."
+  fi
+
+  published="$SOURCE_PUBLISH_DIR/sv"
+  if [[ ! -f "$published" ]]; then
+    cleanup_source_dirs
+    fatal "The source build failed."
+  fi
+
+  if ! cp "$published" "$SOURCE_FIXTURE_DIR/$asset_name" 2>/dev/null; then
+    cleanup_source_dirs
+    fatal "The source build failed."
+  fi
+  chmod +x "$SOURCE_FIXTURE_DIR/$asset_name"
+  if ! (cd "$SOURCE_FIXTURE_DIR" && sha256sum "$asset_name" > SHA256SUMS); then
+    cleanup_source_dirs
+    fatal "The source build failed."
+  fi
+}
+
 main() {
+  parse_install_args "$@"
+  trap cleanup_source_dirs EXIT
+
   local home rid asset_name dest support_dir receipt sums_url asset_url tmp sums_file
+  local fixture_dir="${SV_INSTALL_FIXTURE:-}"
   home="$(home_dir)"
   rid="$(resolve_rid)"
   asset_name="$(asset_name_for_rid "$rid")"
@@ -233,13 +329,22 @@ main() {
     fi
   fi
 
+  if [[ -n "$SOURCE_REPO_ROOT" ]]; then
+    if [[ -n "$fixture_dir" ]]; then
+      fatal "The source and fixture options cannot be used together."
+    fi
+    SOURCE_REPO_ROOT="$(resolve_source_repo "$SOURCE_REPO_ROOT")"
+    build_source_fixture "$SOURCE_REPO_ROOT" "$rid" "$asset_name"
+    fixture_dir="$SOURCE_FIXTURE_DIR"
+  fi
+
   mkdir -p "$bin_dir" "$support_dir"
   tmp="$(mktemp "$bin_dir/.sv-download.XXXXXX")"
   sums_file="$(mktemp "$bin_dir/.sv-sums.XXXXXX")"
 
-  if [[ -n "${SV_INSTALL_FIXTURE:-}" ]]; then
-    copy_asset "$SV_INSTALL_FIXTURE/SHA256SUMS" "$sums_file"
-    copy_asset "$SV_INSTALL_FIXTURE/$asset_name" "$tmp"
+  if [[ -n "$fixture_dir" ]]; then
+    copy_asset "$fixture_dir/SHA256SUMS" "$sums_file"
+    copy_asset "$fixture_dir/$asset_name" "$tmp"
   else
     sums_url="https://github.com/markheydon/solo-vault/releases/latest/download/SHA256SUMS"
     asset_url="https://github.com/markheydon/solo-vault/releases/latest/download/$asset_name"
@@ -261,7 +366,9 @@ main() {
   chmod +x "$tmp"
 
   local version_line candidate_identity
+  set +e
   version_line="$("$tmp" --version 2>/dev/null | head -n 1)"
+  set -e
   candidate_identity="$(version_line_identity "$version_line")"
   if ! is_finished_identity "$candidate_identity"; then
     rm -f "$tmp" "$sums_file"
