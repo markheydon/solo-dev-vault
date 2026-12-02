@@ -64,4 +64,5 @@ Do not open new slices for the following without an explicit scope change:
 | 2026-12-01 | Slice R1 repository manifest (library reader and normative `solo-vault.json` contract) |
 | 2026-12-02 | Slice R3 child process host (`SoloVault.ChildProcess`) |
 | 2026-12-02 | Slice R4 `sv run` (`SoloVault.Cli`, `SoloVault.Run`; install remains R5) |
-| 2026-12-02 | Epic E1 done; slice R5 install `sv` (first finished release `v0.1.0`) |
+| 2026-12-02 | Epic E1 done; slice R5 install `sv` (first finished release `v0.1.0`, draft docs) |
+| 2026-12-02 | Epic E1 shipped as GitHub Release `v1.0.0` |

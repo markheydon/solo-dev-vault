@@ -45,7 +45,7 @@ You do **not** need Solo Vault cloned to build the product. You clone the reposi
    sv --version
    ```
 
-   Expect one line such as `sv 0.1.0`, matching the current finished release.
+   Expect one line such as `sv 1.0.0`, matching the current finished release.
 
 If `sv` is not found by name, confirm `$HOME/.local/bin` is on `PATH` in the new terminal. See [Install `sv`](../how-to/install-sv.md).
 
