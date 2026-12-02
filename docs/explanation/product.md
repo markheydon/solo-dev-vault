@@ -38,7 +38,7 @@ A repo might need `FREEAGENT_CLIENT_ID` and `FREEAGENT_CLIENT_SECRET` as environ
 }
 ```
 
-The mapping is safe to commit. Slice **R1** defines the normative shape; see [Repository manifest](../reference/repository-manifest.md). The `SoloVault.Manifest` library can validate a manifest without Azure credentials. Slice **R2** adds `SoloVault.Secrets` to read named secrets from Key Vault with `az login`; see [Required secret reader](../reference/required-secrets.md). The `sv` CLI does not wire manifest and reader together yet.
+The mapping is safe to commit. Slice **R1** defines the normative shape; see [Repository manifest](../reference/repository-manifest.md). The `SoloVault.Manifest` library can validate a manifest without Azure credentials. Slice **R2** adds `SoloVault.Secrets` to read named secrets from Key Vault with `az login`; see [Required secret reader](../reference/required-secrets.md). Slice **R3** adds `SoloVault.ChildProcess` to run one program with environment assignments visible to the child only; see [Child process host](../reference/child-process-host.md). The `sv` CLI does not wire manifest, reader, and host together yet.
 
 ## Primary workflow: `sv run` (Epic E1)
 

@@ -22,6 +22,7 @@ The `sv` CLI is **not implemented yet**. Behaviour described here is **intended*
 | [Getting started](tutorial/getting-started.md) | Tutorial | Future CLI users; intended MVP workflow |
 | [Repository manifest](reference/repository-manifest.md) | Reference | Committed non-secret configuration (`solo-vault.json`) |
 | [Required secret reader](reference/required-secrets.md) | Reference | In-process Key Vault read API (slice R2) |
+| [Child process host](reference/child-process-host.md) | Reference | Run a command with child-only environment assignments (slice R3) |
 | [Product model](explanation/product.md) | Explanation | Product model, security posture, and roadmap context |
 | [Technology stack](explanation/tech-stack.md) | Explanation | Stack today vs Epic E1 |
 | [Contributor setup](contributing-setup.md) | How-to | Contributors cloning this repository |

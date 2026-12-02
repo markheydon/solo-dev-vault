@@ -25,7 +25,7 @@ Prerequisites will include:
 - Azure CLI (`az login`) or equivalent credential for local development
 - A committed `solo-vault.json` at the repository root mapping environment variables to Key Vault secret names (see [Repository manifest](../reference/repository-manifest.md); slice R1 is implemented in the library, not yet in the CLI)
 
-Today the library also implements slice **R2** ([Required secret reader](../reference/required-secrets.md)): with `az login`, code can read current secret values by vault and secret name. Epic E1 still needs the child-process host, `sv run`, and install slices before the intended tutorial workflow works end to end.
+Today the library also implements slice **R2** ([Required secret reader](../reference/required-secrets.md)): with `az login`, code can read current secret values by vault and secret name. Slice **R3** ([Child process host](../reference/child-process-host.md)) can start a program with caller-supplied environment assignments in the child only. Epic E1 still needs the `sv run` and install slices before the intended tutorial workflow works end to end.
 
 ## Read while you wait
 
