@@ -20,7 +20,7 @@ Implement that contract in the existing `SoloVault` class library. Check the pro
 
 **Storage**: N/A. Assignments live in the child environment until that process exits. The host does not write them to a file or keep them on the outcome.
 
-**Testing**: xUnit v3 with Microsoft.Testing.Platform and built-in `Assert`. Real child processes for exit status and environment delivery. No mocks and no Azure. Windows `.cmd` cases are skipped unless the OS is Windows. CI is Ubuntu.
+**Testing**: xUnit v3 with Microsoft.Testing.Platform and built-in `Assert`. Real child processes for exit status and environment delivery. No mocks and no Azure. Windows `.cmd` cases are skipped unless the OS is Windows. CI is Ubuntu. FR-007 wait-without-kill and no host timeout are asserted in the suite; developer stop signals (Ctrl+C and stop-ignored children) are verified manually via `quickstart.md` and task T041 before merge, not in CI.
 
 **Target Platform**: `net10.0` class library used later by the `sv` CLI on Windows and Linux. WSL, a Dev Container, and a Codespace are Linux. This slice does not add a CLI.
 
