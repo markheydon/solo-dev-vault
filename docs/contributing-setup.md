@@ -6,7 +6,7 @@ nav_order: 1
 
 # Contributor setup
 
-This guide is for developers **working on the Solo Vault repository**. Adopters who want the product workflow before slice R5 should start with [Getting started](tutorial/getting-started.md) and [Run `sv` from source](how-to/run-sv-from-source.md).
+This guide is for developers **working on the Solo Vault repository**. Adopters should start with [Install `sv`](how-to/install-sv.md) and [Getting started](tutorial/getting-started.md).
 
 ## Context files
 
@@ -79,4 +79,20 @@ The first run downloads the `ruby:3.3-bookworm` image and installs gems into `do
 
 Production publishes via the [Deploy documentation site](https://github.com/markheydon/solo-vault/blob/main/.github/workflows/docs-pages.yml) workflow (GitHub Actions). In repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**, not the legacy `/docs` Jekyll builder.
 
-See [docs/README.md](https://github.com/markheydon/solo-vault/blob/main/docs/README.md) for the published URL. When adding public docs, follow the existing pages under `docs/` and the front matter guidance on the [site home](index.md).
+See [docs/README.md](https://github.com/markheydon/solo-vault/blob/main/docs/README.md) for the published URL.
+
+## Adding a public docs page
+
+Add YAML front matter to every new page:
+
+```yaml
+---
+title: Page title
+parent: Section name   # Tutorial, How-to, Reference, Explanation, or Contributing
+nav_order: 10
+---
+```
+
+Use UK English spelling. Do not use the Unicode em dash (U+2014) in `docs/`; use spaced ASCII hyphen ` - ` for prose breaks (see [CONVENTIONS.md](https://github.com/markheydon/solo-vault/blob/main/CONVENTIONS.md#documentation) and [`scripts/verify-no-em-dash.sh`](https://github.com/markheydon/solo-vault/blob/main/scripts/verify-no-em-dash.sh)). Keep relative `.md` links between pages under `docs/`. Reference pages belong under `docs/reference/`.
+
+Adopter-facing pages should not duplicate delivery planning from `ROADMAP.md` or `specs/*/roadmap.md`; link contributors to those files from this guide instead.

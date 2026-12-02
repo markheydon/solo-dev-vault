@@ -6,7 +6,7 @@ nav_order: 1
 
 # Getting started
 
-This tutorial describes the Epic E1 workflow after `sv` is on your PATH: clone an application repository, sign in to Azure, and run a program with secrets injected into a child process only.
+This tutorial describes the v1 workflow after `sv` is on your PATH: clone an application repository, sign in to Azure, and run a program with secrets injected into a child process only.
 
 ## Install `sv` first
 
@@ -41,7 +41,7 @@ Prerequisites for `sv run`:
 - The .NET SDK when the program is `dotnet run`
 - A committed `solo-vault.json` in the directory from which you run `sv` (often the repository root); see [Repository manifest](../reference/repository-manifest.md)
 
-The `sv run` command composes the slice **R1** manifest reader, slice **R2** [required secret reader](../reference/required-secrets.md), and slice **R3** [child process host](../reference/child-process-host.md). See [sv run](../reference/sv-run.md) for invocation rules and exposure.
+The `sv run` command reads the manifest, fetches secrets via the [required secret reader](../reference/required-secrets.md), and starts your program through the [child process host](../reference/child-process-host.md). See [sv run](../reference/sv-run.md) for invocation rules and exposure.
 
 ## Contributors
 
@@ -50,4 +50,4 @@ Maintainers and contributors may run the CLI from a Solo Vault clone without a P
 ## Read next
 
 - [Product model](../explanation/product.md) - behaviour and security model
-- [ROADMAP.md](https://github.com/markheydon/solo-vault/blob/main/ROADMAP.md) - Epic E1 slices **R1**–**R5**
+- [sv run](../reference/sv-run.md) - diagnostics and platform rules

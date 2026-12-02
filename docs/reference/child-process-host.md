@@ -6,9 +6,9 @@ nav_order: 3
 
 # Child process host
 
-Slice **R3** starts one program with caller arguments and environment assignments, waits until that program exits, and returns its exit status. Assignments apply only on the child environment block; the parent shell keeps its environment and working directory. The host does not read `solo-vault.json`, call Azure, or write secrets to disk, logs, or telemetry.
+The child process host starts one program with caller arguments and environment assignments, waits until that program exits, and returns its exit status. Assignments apply only on the child environment block; the parent shell keeps its environment and working directory. The host does not read `solo-vault.json`, call Azure, or write secrets to disk, logs, or telemetry.
 
-**Status:** Normative for slice R3. The public API matches [specs/003-child-process-host/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/003-child-process-host/spec.md). The `sv run` command (slice R4) calls this host through `RunCommand`; see [sv run](sv-run.md) for exposure and composition.
+**Status:** Normative. The public API matches [specs/003-child-process-host/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/003-child-process-host/spec.md). The `sv run` command calls this host through `RunCommand`; see [sv run](sv-run.md) for exposure and composition.
 
 ## Platforms
 
@@ -71,7 +71,7 @@ Rejected name or program text never appears in `Program` or `EnvironmentName` me
 
 The parameterless `ChildProcessHost` constructor uses `System.Diagnostics.Process` directly. There is no shell wrapper and no stream capture.
 
-Contributors can validate R3 with:
+Contributors can validate the library with:
 
 ```bash
 dotnet test SoloVault.slnx -c Release
@@ -82,8 +82,7 @@ Tests start real child processes (for example `/bin/sh` on Linux). Manual stop-s
 ## Related reading
 
 - [Repository manifest](repository-manifest.md) - environment variable naming rules reused for assignments
-- [Required secret reader](required-secrets.md) - in-memory values `sv run` passes into R3
-- [sv run](sv-run.md) - slice R4 command that composes this host
-- [Product model](../explanation/product.md) - child-only secret exposure in Epic E1
+- [Required secret reader](required-secrets.md) - in-memory values `sv run` passes to the host
+- [sv run](sv-run.md) - command that composes this host
+- [Product model](../explanation/product.md) - child-only secret exposure
 - [ADR-0003: Child process host](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0003-child-process-host.md) - no-shell decision and outcome model
-- [sv-run-mvp roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/sv-run-mvp/roadmap.md) - slice R3 status in Epic E1

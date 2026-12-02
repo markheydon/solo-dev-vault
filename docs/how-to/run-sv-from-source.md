@@ -67,4 +67,4 @@ For normative command behaviour and diagnostics, see [sv run](../reference/sv-ru
 | Secret reader error naming a vault or secret | Sign-in, RBAC, secret name, or vault reachability; fix Azure access rather than Solo Vault install. |
 | Program start error after a successful read | Program name or PATH; on Windows, a name that resolves only to `.cmd` or `.bat` fails per the child host rules. |
 
-Fresh-machine install on the PATH is slice **R5**; this guide will remain valid for contributors and early adopters who run from a clone.
+Adopters should prefer [Install `sv`](install-sv.md). This guide stays valid for contributors who run from a clone.

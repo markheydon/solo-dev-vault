@@ -8,7 +8,7 @@ nav_order: 1
 
 Repositories that use Solo Vault commit **non-secret** configuration at the repository root in a file named `solo-vault.json`. The file names one Azure Key Vault and maps environment variable names to Key Vault **secret names**. Secret **values** never belong in git.
 
-**Status:** Normative for slice R1. The shape matches [specs/001-repository-manifest/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/001-repository-manifest/spec.md).
+**Status:** Normative. The shape matches [specs/001-repository-manifest/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/001-repository-manifest/spec.md).
 
 ## File identity
 
@@ -60,7 +60,6 @@ The `SoloVault.Manifest` namespace provides `RepositoryManifestReader` to parse 
 
 ## Related reading
 
-- [Required secret reader](required-secrets.md) - slice R2 reads named secrets after manifest naming
+- [Required secret reader](required-secrets.md) - reads named secrets after manifest naming
 - [Product model](../explanation/product.md) - principles and `sv run` workflow
-- [ADR-0001: In-process repository manifest parser](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0001-repository-manifest.md) - library design for R1
-- [sv-run-mvp roadmap](https://github.com/markheydon/solo-vault/blob/main/specs/sv-run-mvp/roadmap.md) - slice R1 status in Epic E1
+- [ADR-0001: In-process repository manifest parser](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0001-repository-manifest.md) - library design

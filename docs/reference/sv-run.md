@@ -6,11 +6,11 @@ nav_order: 4
 
 # sv run
 
-Slice **R4** is the `sv run` command. In a directory that contains an accepted `solo-vault.json`, a developer runs `sv run` plus a program name and optional arguments. The program receives the current secret values under the environment variable names in that file. The parent shell is unchanged.
+The `sv run` command runs a program with mapped secrets in the child process only. In a directory that contains an accepted `solo-vault.json`, a developer runs `sv run` plus a program name and optional arguments. The program receives the current secret values under the environment variable names in that file. The parent shell is unchanged.
 
-Slice **R5** adds executable-level dispatch before `sv run`. Behaviour matches [specs/004-sv-run/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/004-sv-run/spec.md) for the `run` branch and [specs/005-install-sv/contracts/command.md](https://github.com/markheydon/solo-vault/blob/main/specs/005-install-sv/contracts/command.md) for other words.
+Other words on the command line (`--version`, unknown commands) follow the install contract before `run` is considered.
 
-**Status:** Normative for slices R4 and R5. The executable is `src/SoloVault.Cli` (assembly name `sv`).
+**Status:** Normative. `run` behaviour matches [specs/004-sv-run/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/004-sv-run/spec.md). Executable dispatch matches [specs/005-install-sv/contracts/command.md](https://github.com/markheydon/solo-vault/blob/main/specs/005-install-sv/contracts/command.md). The published binary is built from `src/SoloVault.Cli` (assembly name `sv`).
 
 ## Platforms
 
@@ -22,7 +22,7 @@ Slice **R5** adds executable-level dispatch before `sv run`. Behaviour matches [
 | Environment names | Matched with the same rules as the manifest and child host; case sensitivity follows the platform for the child environment block |
 | Windows batch | Names that resolve only to `.cmd` or `.bat` fail to start with a fixed start sentence and exit code 1, per the child host rules |
 
-## Executable dispatch (R5)
+## Executable dispatch
 
 | Words after `sv` | Result |
 | --- | --- |
@@ -32,7 +32,7 @@ Slice **R5** adds executable-level dispatch before `sv run`. Behaviour matches [
 
 These rows do not read a manifest, start a program, or contact Azure.
 
-## `sv run` invocation (R4)
+## `sv run` invocation
 
 | Words after `sv` | Result |
 | --- | --- |
@@ -53,7 +53,7 @@ When the program starts and exits, the shell receives that exit status and Solo 
 2. `RequiredSecretReader` reads mapped secret names in file order with the developer's Azure CLI sign-in.
 3. `ChildProcessHost` starts the program with environment assignments visible to the child only.
 
-See [Repository manifest](repository-manifest.md), [Required secret reader](required-secrets.md), and [Child process host](child-process-host.md) for slice detail.
+See [Repository manifest](repository-manifest.md), [Required secret reader](required-secrets.md), and [Child process host](child-process-host.md) for library detail.
 
 ## Exposure (FR-013)
 
