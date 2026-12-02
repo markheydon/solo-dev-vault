@@ -6,9 +6,9 @@ nav_order: 1
 
 # Getting started
 
-This tutorial will walk through installing the `sv` CLI, signing in to Azure, adding a repository manifest, and running your first command with secrets injected into a child process.
+This tutorial describes the Epic E1 workflow: sign in to Azure, use a committed manifest, and run a program with secrets injected into a child process only.
 
-**Status:** Epic E1 is not implemented yet. The steps below describe the **intended** MVP workflow.
+**Status:** Slice **R4** implements `sv run` in `src/SoloVault.Cli`. Slice **R5** will add install on the PATH. Until then, run from source using [Run `sv` from source](../how-to/run-sv-from-source.md).
 
 ## Intended workflow
 
@@ -23,13 +23,23 @@ Prerequisites will include:
 
 - A Microsoft Entra identity with Azure RBAC access to the Key Vault named in the manifest
 - Azure CLI (`az login`) or equivalent credential for local development
-- A committed `solo-vault.json` at the repository root mapping environment variables to Key Vault secret names (see [Repository manifest](../reference/repository-manifest.md); slice R1 is implemented in the library, not yet in the CLI)
+- A committed `solo-vault.json` in the directory from which you run `sv` (often the repository root); see [Repository manifest](../reference/repository-manifest.md)
 
-Today the library also implements slice **R2** ([Required secret reader](../reference/required-secrets.md)): with `az login`, code can read current secret values by vault and secret name. Slice **R3** ([Child process host](../reference/child-process-host.md)) can start a program with caller-supplied environment assignments in the child only. Epic E1 still needs the `sv run` and install slices before the intended tutorial workflow works end to end.
+The `sv run` command composes the slice **R1** manifest reader, slice **R2** [required secret reader](../reference/required-secrets.md), and slice **R3** [child process host](../reference/child-process-host.md). See [sv run](../reference/sv-run.md) for invocation rules and exposure.
 
-## Read while you wait
+## Try it from a clone today
 
-- [Product model](../explanation/product.md) - full intended behaviour and security model
-- [ROADMAP.md](https://github.com/markheydon/solo-vault/blob/main/ROADMAP.md) - Epic E1 delivery slices and status
+Follow [Run `sv` from source](../how-to/run-sv-from-source.md) to invoke:
 
-When the CLI ships, this page will add install instructions, manifest examples, and a worked tutorial.
+```text
+dotnet run --project <solo-vault-clone>/src/SoloVault.Cli -- run dotnet run
+```
+
+from the directory that contains your `solo-vault.json`.
+
+## Read next
+
+- [Product model](../explanation/product.md) - behaviour and security model
+- [ROADMAP.md](https://github.com/markheydon/solo-vault/blob/main/ROADMAP.md) - Epic E1 slices **R1**–**R5**
+
+When slice **R5** lands, this page will add PATH install steps and a fuller worked example.

@@ -6,7 +6,7 @@ namespace SoloVault.Tests.ChildProcess;
 /// <summary>
 /// WSL, the Dev Container, and GitHub Codespaces run the Linux path for child-process tests.
 /// </summary>
-[Collection("ChildProcessMutating")]
+[Collection("SoloVaultDirectoryMutating")]
 public sealed class ChildProcessHostTests
 {
     private const string ValueSentinel = "__solo_vault_child_sentinel_value__";

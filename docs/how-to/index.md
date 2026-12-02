@@ -7,4 +7,10 @@ permalink: /how-to
 
 # How-to
 
-Problem-oriented recipes for common Solo Vault tasks. How-to guides will appear as Epic E1 and E2 capabilities land (for example vault discovery, profiles, and `sv doctor`).
+Problem-oriented recipes for common Solo Vault tasks.
+
+## Guides
+
+- [Run `sv` from source](run-sv-from-source.md) - use `sv run` before slice R5 PATH install
+
+Further how-to pages (vault discovery, profiles, `sv doctor`, and similar) will follow Epic E2 capabilities.

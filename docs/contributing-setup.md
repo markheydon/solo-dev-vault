@@ -6,7 +6,7 @@ nav_order: 1
 
 # Contributor setup
 
-This guide is for developers **working on the Solo Vault repository**, not for end users waiting to install the `sv` CLI. For the intended product workflow, see [Getting started](tutorial/getting-started.md).
+This guide is for developers **working on the Solo Vault repository**. Adopters who want the product workflow before slice R5 should start with [Getting started](tutorial/getting-started.md) and [Run `sv` from source](how-to/run-sv-from-source.md).
 
 ## Context files
 

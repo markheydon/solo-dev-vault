@@ -38,4 +38,14 @@ public sealed class AzureCliSecretGatewayTests
         Assert.Equal(SecretReadFailureKind.Unreadable, failure.Kind);
         Assert.False(failure.DuringNamedRead);
     }
+
+    [Theory]
+    [InlineData("""{"suffixes":{"keyvaultDns":".vault.azure.net"}}""")]
+    [InlineData("""{"suffixes":{"keyVaultDns":".vault.azure.net"}}""")]
+    public void TryGetKeyVaultSuffixFromCloudJson_AcceptsAzCliPropertyCasing(string json)
+    {
+        var suffix = AzureCliSecretGateway.TryGetKeyVaultSuffixFromCloudJson(json);
+
+        Assert.Equal(".vault.azure.net", suffix);
+    }
 }
