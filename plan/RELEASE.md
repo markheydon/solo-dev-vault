@@ -26,3 +26,7 @@ Each finished tag (`vMAJOR.MINOR.PATCH` without a hyphenated prerelease suffix) 
 `SHA256SUMS` is UTF-8 text with one line per asset: lowercase SHA-256 hex, two spaces, then the asset file name (GNU `sha256sum` format).
 
 Adopters install with the scripts and steps in [docs/how-to/install-sv.md](../docs/how-to/install-sv.md). The install script is fetched from the `main` branch URL in that guide; it downloads binaries from `releases/latest`. If a release changes the install contract, ship the script and documentation together in the tagged tree that receives the Pages deploy for that tag.
+
+## After `v1.0.0`
+
+Epic **E1** is complete. Use installed `sv` on real projects before starting Epic **E2** slice work. Raise bugs from the field with [`.github/ISSUE_TEMPLATE/bug_report.yml`](../.github/ISSUE_TEMPLATE/bug_report.yml). Planned E2 stories live on [milestone 2](https://github.com/markheydon/solo-vault/milestone/2) (see [ROADMAP.md](../ROADMAP.md)).
