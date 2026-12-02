@@ -16,6 +16,10 @@ public sealed class ChildProcessHost
     /// <param name="arguments">Ordered arguments; null is treated as empty.</param>
     /// <param name="environment">Ordered environment assignments; null is treated as empty.</param>
     /// <returns>The exit status or a failure that does not throw for rejected input or start errors.</returns>
+    /// <remarks>
+    /// There is no cancellation token; the host does not kill the child.
+    /// If waiting for exit fails after a successful start, the outcome is <see cref="ChildRunFailureKind.StartFailed"/> and the child may still be running.
+    /// </remarks>
 #pragma warning disable CA1822 // Instance entry points are the public contract for later CLI wiring.
     public async Task<ChildRunOutcome> RunAsync(
         string program,

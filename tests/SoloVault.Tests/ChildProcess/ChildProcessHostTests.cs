@@ -251,6 +251,18 @@ public sealed class ChildProcessHostTests
     }
 
     [Fact]
+    public async Task RunAsync_ChildStartsInParentWorkingDirectory()
+    {
+        var cwd = Directory.GetCurrentDirectory();
+        var outcome = await _host.RunAsync(
+            "/bin/sh",
+            ["-c", $"test \"$(pwd)\" = '{cwd.Replace("'", "'\\''")}'"]);
+
+        Assert.Equal(ChildRunOutcomeKind.Exited, outcome.Kind);
+        Assert.Equal(0, outcome.ExitCode);
+    }
+
+    [Fact]
     public void BuildProcessStartInfo_UsesInheritedStreamsAndCallerArgumentsInOrder()
     {
         var startInfo = ChildProcessHost.BuildProcessStartInfo(
@@ -290,10 +302,9 @@ public sealed class ChildProcessHostTests
     [Fact]
     public async Task RunAsync_WindowsCmdFileOnly_ReturnsStartFailedWithoutSentinel()
     {
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-        {
-            return;
-        }
+        Assert.SkipUnless(
+            RuntimeInformation.IsOSPlatform(OSPlatform.Windows),
+            "Windows-only batch policy is exercised on a Windows agent.");
 
         var cmdPath = Path.Combine(Path.GetTempPath(), $"solo-vault-test-{Guid.NewGuid():N}.cmd");
         await File.WriteAllTextAsync(cmdPath, "@echo off\r\nexit 0\r\n", TestContext.Current.CancellationToken);
@@ -310,6 +321,39 @@ public sealed class ChildProcessHostTests
         finally
         {
             File.Delete(cmdPath);
+        }
+    }
+
+    [Fact]
+    public async Task RunAsync_WindowsBareNameResolvingOnlyToCmd_ReturnsStartFailedWithoutSentinel()
+    {
+        Assert.SkipUnless(
+            RuntimeInformation.IsOSPlatform(OSPlatform.Windows),
+            "Windows-only batch policy is exercised on a Windows agent.");
+
+        var dir = Path.Combine(Path.GetTempPath(), $"solo-vault-cmd-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(dir);
+        var programName = $"solo-vault-{Guid.NewGuid():N}";
+        var cmdPath = Path.Combine(dir, programName + ".cmd");
+        await File.WriteAllTextAsync(cmdPath, "@echo off\r\nexit 0\r\n", TestContext.Current.CancellationToken);
+        try
+        {
+            var outcome = await _host.RunAsync(
+                programName,
+                environment:
+                [
+                    new EnvironmentAssignment("PATH", dir),
+                    new EnvironmentAssignment("VAR_A", ValueSentinel),
+                ]);
+
+            AssertFailed(outcome, ChildRunFailureKind.StartFailed, ChildRunMessages.StartFailed(programName));
+            Assert.DoesNotContain(ValueSentinel, outcome.Failure!.Message);
+            Assert.Null(outcome.ExitCode);
+        }
+        finally
+        {
+            File.Delete(cmdPath);
+            Directory.Delete(dir);
         }
     }
 
