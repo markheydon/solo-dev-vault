@@ -37,3 +37,7 @@ This check is not part of `dotnet test` and is not required for a contributor wh
 4. Confirm the process wrote no file that contains those values, and that a deliberate bad secret name prints `The secret name check failed.` with the bad text absent from the output.
 
 Do not print the values in a commit, a log pasted into an issue, or a test name.
+
+## SC-001 timing (optional)
+
+Spec **SC-001** expects a two-secret read to finish within 30 seconds when the vault answers promptly. That timing is verified only in the optional live check above. The default `dotnet test` suite does not measure latency.
