@@ -7,7 +7,7 @@ public sealed class SvEntryTests
 {
     private static readonly CancellationToken CancellationToken = TestContext.Current.CancellationToken;
 
-      private const string VaultSentinel = "mark-dev-secrets";
+    private const string VaultSentinel = "mark-dev-secrets";
     private const string SecretSentinel = "freeagent-sandbox-client-secret";
 
     [Fact]
