@@ -38,7 +38,7 @@ A repo might need `FREEAGENT_CLIENT_ID` and `FREEAGENT_CLIENT_SECRET` as environ
 }
 ```
 
-The mapping is safe to commit. Slice **R1** defines the normative shape; see [Repository manifest](../reference/repository-manifest.md). The `SoloVault.Manifest` library can validate a manifest without Azure credentials. The `sv` CLI does not use it yet.
+The mapping is safe to commit. Slice **R1** defines the normative shape; see [Repository manifest](../reference/repository-manifest.md). The `SoloVault.Manifest` library can validate a manifest without Azure credentials. Slice **R2** adds `SoloVault.Secrets` to read named secrets from Key Vault with `az login`; see [Required secret reader](../reference/required-secrets.md). The `sv` CLI does not wire manifest and reader together yet.
 
 ## Primary workflow: `sv run` (Epic E1)
 

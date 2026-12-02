@@ -7,8 +7,9 @@ permalink: /reference
 
 # Reference
 
-Technical reference for repository configuration and the `sv` CLI. The `solo-vault.json` contract is normative for slice R1. CLI command reference will expand when Epic E1 ships the host.
+Technical reference for repository configuration, the in-process library, and the future `sv` CLI. Slice **R1** and **R2** contracts are normative today. CLI command reference will expand when Epic E1 ships the host.
 
 ## Pages
 
 - [Repository manifest](repository-manifest.md) - normative `solo-vault.json` contract for slice R1
+- [Required secret reader](required-secrets.md) - normative `RequiredSecretReader` contract for slice R2
