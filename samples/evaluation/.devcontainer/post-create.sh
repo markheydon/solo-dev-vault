@@ -5,7 +5,7 @@ WORKSPACE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 INSTALL_SCRIPT="${WORKSPACE_ROOT}/install-sv.sh"
 
 curl -fsSL -o "${INSTALL_SCRIPT}" \
-  https://raw.githubusercontent.com/markheydon/solo-vault/main/scripts/install-sv.sh
+  https://raw.githubusercontent.com/markheydon/solo-dev-vault/main/scripts/install-sv.sh
 chmod +x "${INSTALL_SCRIPT}"
 "${INSTALL_SCRIPT}"
 

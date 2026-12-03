@@ -12,8 +12,8 @@
 
 ### Session 2026-12-02
 
-- Q: If a request has no secret names, or a vault or secret name that breaks the naming rules, and the developer is also not signed in to Azure, which failure should Solo Vault report? → A: Reject the empty list or illegal name first, with no sign-in check and no vault contact.
-- Q: When a missing, disabled, or soft-deleted secret and a permission failure look the same to Solo Vault, which cause should the message state? → A: State that the secret could not be read, and do not claim "no current value" or "not allowed".
+- Q: If a request has no secret names, or a vault or secret name that breaks the naming rules, and the developer is also not signed in to Azure, which failure should Solo Dev Vault report? → A: Reject the empty list or illegal name first, with no sign-in check and no vault contact.
+- Q: When a missing, disabled, or soft-deleted secret and a permission failure look the same to Solo Dev Vault, which cause should the message state? → A: State that the secret could not be read, and do not claim "no current value" or "not allowed".
 - Q: When a request is rejected before sign-in and before vault contact, what should the message tell the developer? → A: Name the failed check (no secret names, vault name, or secret name) and do not include the rejected text.
 - Q: When a vault that cannot be reached or does not exist looks the same as a permission failure, which cause should the message state? → A: State that the secret could not be read, and do not claim "vault could not be reached" or "not allowed".
 
@@ -21,7 +21,7 @@
 
 ### User Story 1 - Read the current values that were named (Priority: P1)
 
-A developer who is already signed in to Azure asks Solo Vault for the current values of specific secrets in one vault. They name the vault and the secret names. They receive those current values, in the order they asked, and no others.
+A developer who is already signed in to Azure asks Solo Dev Vault for the current values of specific secrets in one vault. They name the vault and the secret names. They receive those current values, in the order they asked, and no others.
 
 **Why this priority**: The run workflow cannot put development credentials into a command until those values have been read. This slice is that read. It does not discover a manifest and it does not start the command.
 
@@ -32,13 +32,13 @@ A developer who is already signed in to Azure asks Solo Vault for the current va
 1. **Given** a signed-in developer who can read `freeagent-sandbox-client-id` and `freeagent-sandbox-client-secret` in vault `mark-dev-secrets`, **When** they request those two names in that order, **Then** the result is the current value of each, in that order.
 2. **Given** a request that names the same secret twice, **When** the read succeeds, **Then** both entries carry that secret's current value and the vault is not asked for any other name.
 3. **Given** a current value that is empty or contains more than one line, **When** the read succeeds, **Then** the caller receives that text unchanged.
-4. **Given** a successful read, **When** the developer looks at the parent shell, Solo Vault messages, files, and command arguments, **Then** the secret values are not shown there.
+4. **Given** a successful read, **When** the developer looks at the parent shell, Solo Dev Vault messages, files, and command arguments, **Then** the secret values are not shown there.
 
 ---
 
 ### User Story 2 - Fail without revealing values (Priority: P1)
 
-A read cannot be completed because the developer is not signed in, is not allowed, the vault cannot be reached, or a named secret has no current value. Solo Vault reports that failure and returns no secret values at all.
+A read cannot be completed because the developer is not signed in, is not allowed, the vault cannot be reached, or a named secret has no current value. Solo Dev Vault reports that failure and returns no secret values at all.
 
 **Why this priority**: A partial result or a raw platform error would copy secret material into the place the developer looks when something goes wrong.
 
@@ -58,11 +58,11 @@ A read cannot be completed because the developer is not signed in, is not allowe
 
 ### User Story 3 - Only the named secrets, as the developer (Priority: P2)
 
-The same developer can read secrets with the Azure access they already have. Solo Vault does not ask for a client secret of its own, does not list or change the vault, and does not treat a hosted application identity as a substitute for the developer being signed in.
+The same developer can read secrets with the Azure access they already have. Solo Dev Vault does not ask for a client secret of its own, does not list or change the vault, and does not treat a hosted application identity as a substitute for the developer being signed in.
 
 **Why this priority**: The product promise is that `az login` (or an equivalent developer sign-in) is enough. A bootstrap secret, or a silent switch to a hosted identity, would break that promise.
 
-**Independent Test**: Confirm a successful read works with the developer's existing sign-in and existing permission. Confirm the product has no setting for a Solo Vault client secret. Confirm a request cannot list secrets, write a secret, or change who is allowed to read the vault.
+**Independent Test**: Confirm a successful read works with the developer's existing sign-in and existing permission. Confirm the product has no setting for a Solo Dev Vault client secret. Confirm a request cannot list secrets, write a secret, or change who is allowed to read the vault.
 
 **Acceptance Scenarios**:
 
@@ -95,7 +95,7 @@ The same developer can read secrets with the Azure access they already have. Sol
 - **FR-001**: A read request MUST name exactly one vault and at least one secret name. The caller MUST supply those names. This slice MUST NOT search for `solo-vault.json`, start a program, change the parent shell, or write values into another file.
 - **FR-002**: The product MUST accept a request only when it names at least one secret and the vault name and every secret name satisfy the naming rules below. Otherwise it MUST reject the request before any sign-in check and before contacting the vault, even when the developer is not signed in. The rejection MUST name exactly one failed check, using one of: vault name, no secret names, or secret name. It MUST choose the first of those that applies, in that order. It MUST NOT include the rejected text, a secret name, or a position in the list.
 - **FR-003**: The product MUST read only the current value of each requested secret: the value the vault returns for that secret name when no version is requested. It MUST NOT list secrets, list versions, create, update, delete, or change access, and it MUST NOT read a secret that was not named in the request.
-- **FR-004**: The product MUST perform the read as the developer's existing Microsoft Entra identity for local Azure work. It MUST NOT require a Solo Vault application registration or a Solo Vault client secret, and it MUST NOT store a new credential.
+- **FR-004**: The product MUST perform the read as the developer's existing Microsoft Entra identity for local Azure work. It MUST NOT require a Solo Dev Vault application registration or a Solo Dev Vault client secret, and it MUST NOT store a new credential.
 - **FR-005**: Access MUST be limited to the Azure permission that identity already has. This slice MUST NOT grant permission, create a vault, or change access policy.
 - **FR-006**: A hosted application identity MUST NOT satisfy this slice. If the developer has no usable local sign-in, the read MUST fail as not signed in. That sign-in check MUST run only after FR-002 has accepted the request.
 - **FR-007**: On success, the result MUST contain exactly one current value for each requested name, in request order. Names MUST keep the spelling the caller supplied. When the same secret name appears more than once, each entry MUST carry that same current value.
@@ -126,7 +126,7 @@ Letters and digits in this table mean English ASCII only.
 ### Measurable Outcomes
 
 - **SC-001**: A developer who is already signed in and already allowed to read two named secrets can obtain both current values, in the requested order, in one request. When the vault answers promptly, that request completes in under 30 seconds.
-- **SC-002**: In a set of one successful read and the blocked cases in the independent test for User Story 2, a person who sees only Solo Vault messages, files, command arguments, and the parent shell cannot recover any secret value.
+- **SC-002**: In a set of one successful read and the blocked cases in the independent test for User Story 2, a person who sees only Solo Dev Vault messages, files, command arguments, and the parent shell cannot recover any secret value.
 - **SC-003**: For every request in which at least one named secret cannot be read, the caller receives zero secret values.
 - **SC-004**: In a review of a successful read of two named secrets, an observer can confirm that no other secret was read and that the vault's secrets, values, and access are unchanged.
 - **SC-005**: A developer who already has Azure access does not need a new application, a new client secret, or a change to vault access in order to complete a successful read of secrets they can already read.

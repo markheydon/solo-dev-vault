@@ -2,7 +2,7 @@
 title: "ADR-0003: Child process host (R3)"
 status: "Accepted"
 date: "2026-12-02"
-authors: "Solo Vault maintainers"
+authors: "Solo Dev Vault maintainers"
 tags: ["architecture", "process", "r3"]
 ---
 
@@ -16,7 +16,7 @@ Slice R3 must start one program with caller arguments and environment assignment
 
 ## Decision
 
-- Implement the host in the existing `SoloVault` project under public namespace `SoloVault.ChildProcess`.
+- Implement the host in the existing `SoloDevVault` project under public namespace `SoloDevVault.ChildProcess`.
 - Expose `ChildProcessHost.RunAsync` returning `ChildRunOutcome` (`Exited` with an exit code or `Failed` with `ChildRunFailure`). Do not throw for rejected input or start failures.
 - Reuse internal `ManifestNameValidator.IsValidEnvironmentName` for environment name checks before any `Process.Start` call.
 - Start with `ProcessStartInfo.UseShellExecute` false, `ArgumentList` only, inherited standard streams, and an unset working directory. Do not call `Environment.SetEnvironmentVariable`, `Kill`, or `cmd.exe`.
@@ -56,7 +56,7 @@ Slice R3 must start one program with caller arguments and environment assignment
 
 ## Implementation Notes
 
-- **IMP-001**: Production types live under `src/SoloVault/ChildProcess/`; tests under `tests/SoloVault.Tests/ChildProcess/`.
+- **IMP-001**: Production types live under `src/SoloDevVault/ChildProcess/`; tests under `tests/SoloDevVault.Tests/ChildProcess/`.
 - **IMP-002**: `EnvironmentAssignment.ToString()` and debugger display return the fixed label `EnvironmentAssignment` only.
 - **IMP-003**: Merge gates are Release build with warnings as errors and full `dotnet test`.
 

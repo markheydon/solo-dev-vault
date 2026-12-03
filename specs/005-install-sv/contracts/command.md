@@ -6,9 +6,9 @@ Executable contract for [data-model.md](../data-model.md). Install text is [inst
 
 | Item | Value |
 | --- | --- |
-| Project | `src/SoloVault.Cli` |
+| Project | `src/SoloDevVault.Cli` |
 | Assembly name | `sv` |
-| Dispatch | `SoloVault.Run.SvEntry` |
+| Dispatch | `SoloDevVault.Run.SvEntry` |
 | Release line | `sv ` plus the assembly informational version |
 
 `Program.cs` reads the informational version, calls `SvEntry`, and returns that integer. It passes `CancellationToken.None`. It does not catch exceptions. It does not register a cancel-key handler. It constructs `RepositoryManifestReader`, `RequiredSecretReader`, and `ChildProcessHost` only when `SvEntry` invokes the run delegate.
@@ -34,7 +34,7 @@ Checks use ordinal comparison and stop at the first match.
 
 | Invocation | Exit | Stream | Text |
 | --- | --- | --- | --- |
-| No words | 1 | Error | `Solo Vault. Use sv run or sv --version.` |
+| No words | 1 | Error | `Solo Dev Vault. Use sv run or sv --version.` |
 | One word, exactly `--version` | 0 | Output | `sv <releaseIdentity>` |
 | First word exactly `run` | The R4 result | The R4 streams | The R4 sentences. This entry writes nothing of its own. |
 | Any other invocation, including `--version` with extra words, `--help`, and `doctor` | 1 | Error | `That command is not part of this install.` |

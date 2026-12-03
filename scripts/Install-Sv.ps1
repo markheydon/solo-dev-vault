@@ -167,7 +167,7 @@ function Resolve-SourceRepository {
         exit 1
     }
 
-    $csproj = Join-Path $resolved 'src\SoloVault.Cli\SoloVault.Cli.csproj'
+    $csproj = Join-Path $resolved 'src\SoloDevVault.Cli\SoloDevVault.Cli.csproj'
     if (-not (Test-Path -LiteralPath $csproj)) {
         Write-Error 'The source path is not valid.'
         exit 1
@@ -194,7 +194,7 @@ function Build-SourceFixture {
             exit 1
         }
 
-        $csproj = Join-Path $RepoRoot 'src\SoloVault.Cli\SoloVault.Cli.csproj'
+        $csproj = Join-Path $RepoRoot 'src\SoloDevVault.Cli\SoloDevVault.Cli.csproj'
         $publishArgs = @(
             'publish', $csproj,
             '-c', 'Release',
@@ -306,7 +306,7 @@ function Main {
             Copy-Item (Join-Path $fixtureDir 'SHA256SUMS') $sumsTmp -Force
             Copy-Item (Join-Path $fixtureDir $assetName) $tmp -Force
         } else {
-            $base = 'https://github.com/markheydon/solo-vault/releases/latest/download'
+            $base = 'https://github.com/markheydon/solo-dev-vault/releases/latest/download'
             Invoke-WebRequest -Uri "$base/SHA256SUMS" -OutFile $sumsTmp
             Invoke-WebRequest -Uri "$base/$assetName" -OutFile $tmp
         }

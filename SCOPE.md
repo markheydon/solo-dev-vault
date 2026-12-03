@@ -1,6 +1,6 @@
 # Scope
 
-**Project:** Solo Vault  
+**Project:** Solo Dev Vault  
 **Last updated:** 2026-12-02
 
 ---
@@ -30,7 +30,7 @@ Epic **E2**: secondary CLI (`doctor`, `set`, `list`, `init`, profiles, vault dis
 Do not implement without an explicit scope change (see also [ROADMAP.md](ROADMAP.md#outside-this-roadmap)):
 
 - General password manager, browser extensions, encrypted local database, master-password infrastructure, custom cryptography
-- Cloud-hosted Solo Vault API or multi-user SaaS
+- Cloud-hosted Solo Dev Vault API or multi-user SaaS
 - Blazor UI in v1
 - Secret sharing or automatic rotation
 - HashiCorp Vault, AWS Secrets Manager, GCP Secret Manager backends
@@ -43,7 +43,7 @@ Do not implement without an explicit scope change (see also [ROADMAP.md](ROADMAP
 
 | Date | Change | Reason |
 | --- | --- | --- |
-| 2026-12-01 | Solo Vault product scope | Initial product statement |
+| 2026-12-01 | Solo Dev Vault product scope | Initial product statement |
 | 2026-12-01 | Epic E2 command list aligned with roadmap (R12–R14) | Product review |
 | 2026-12-02 | E1 delivery unchanged; first finished release is semver `v0.1.0` | Pre-first-release documentation review |
 | 2026-12-02 | First finished release is semver `v1.0.0` | First GitHub Release |

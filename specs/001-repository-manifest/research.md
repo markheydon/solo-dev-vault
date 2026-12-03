@@ -4,7 +4,7 @@ Phase 0 for [spec.md](spec.md). Every technical choice below is resolved. There 
 
 ## Parser
 
-**Decision:** Parse with `System.Text.Json.Utf8JsonReader` in one pass inside `src/SoloVault`. Set comment handling to disallow and do not allow trailing commas (the reader defaults). Detect duplicate property names with an ordinal set while reading each object, and emit our own diagnostic.
+**Decision:** Parse with `System.Text.Json.Utf8JsonReader` in one pass inside `src/SoloDevVault`. Set comment handling to disallow and do not allow trailing commas (the reader defaults). Detect duplicate property names with an ordinal set while reading each object, and emit our own diagnostic.
 
 **Rationale:** The manifest rules are stricter than a normal deserialize. Only two properties are legal, duplicate keys are errors, and a rejection must not repeat the rejected text. On the installed runtime (`System.Text.Json` 10.0.15), `JsonDocumentOptions.AllowDuplicateProperties` defaults to true because the struct field is stored negated so the default value is true. With the default, a second `vault` or a second environment key is kept as the last value and the first is dropped. Setting the flag to false throws `JsonException` whose message includes the property name (`Duplicate property 'vault' encountered during deserialization.` and the same shape for an environment key). `JsonDocument.Parse` also rejects a leading UTF-8 BOM (`0xEF` is an invalid start of a value) and rejects comments and trailing commas. Those framework messages are the wrong surface for this slice. A reader pass can apply the spec and build diagnostics from fixed sentences.
 
@@ -62,13 +62,13 @@ Phase 0 for [spec.md](spec.md). Every technical choice below is resolved. There 
 
 ## Project shape and public API record
 
-**Decision:** Ship the types in the existing `SoloVault` project under the `SoloVault.Manifest` namespace. Use records for the accepted manifest, each mapping, the outcome, and the diagnostic. One sealed reader type owns `ReadAsync` and `Parse`. No interface, no second project, and no CLI. The implementing change adds an Accepted ADR because this is the first public API of the library.
+**Decision:** Ship the types in the existing `SoloDevVault` project under the `SoloDevVault.Manifest` namespace. Use records for the accepted manifest, each mapping, the outcome, and the diagnostic. One sealed reader type owns `ReadAsync` and `Parse`. No interface, no second project, and no CLI. The implementing change adds an Accepted ADR because this is the first public API of the library.
 
-**Rationale:** Constitution principle IV and the implementation guardrails require the smallest structure that meets the spec. There is one implementation and no second host in this slice. `CONVENTIONS.md` already allows folders inside `src/SoloVault` and says a Cli/Core/Azure split is optional later. The csharp rule prefers records for immutable DTOs. The constitution requires an ADR for a public API change with the implementing change, not a new package or project.
+**Rationale:** Constitution principle IV and the implementation guardrails require the smallest structure that meets the spec. There is one implementation and no second host in this slice. `CONVENTIONS.md` already allows folders inside `src/SoloDevVault` and says a Cli/Core/Azure split is optional later. The csharp rule prefers records for immutable DTOs. The constitution requires an ADR for a public API change with the implementing change, not a new package or project.
 
 **Alternatives considered:**
 
-- Split `SoloVault.Core` now so the CLI can reference it later. Nothing in R1 needs a second assembly. R4 can move types if a real host boundary appears.
+- Split `SoloDevVault.Core` now so the CLI can reference it later. Nothing in R1 needs a second assembly. R4 can move types if a real host boundary appears.
 - Hide the parser as `internal` until the CLI exists. The slice's independent test is "check this file", and the test project already references the library as a public surface. Internal-only types would need `InternalsVisibleTo` for no product gain.
 - Skip the ADR because the schema lives in the spec. The schema is specified. The ADR records the implementation choice (in-process reader, no Azure, absence versus rejection), which is the public API decision.
 

@@ -13,65 +13,65 @@
 ### Session 2026-12-02
 
 - Q: On Windows, if the program name matches only a `.cmd` or `.bat` file, should this slice start it? → A: No. Start only a direct executable. A name that resolves only to `.cmd` or `.bat` is a start failure.
-- Q: When you run a program from your terminal, should that program use the same terminal for typing, normal output, and error output? → A: Yes. The program uses that terminal directly. Solo Vault does not relay, combine, or store those streams.
-- Q: If you stop a running program the way you normally would and that program keeps running, should Solo Vault force it to end? → A: No. Wait until the program exits on its own, including when it handles the stop.
+- Q: When you run a program from your terminal, should that program use the same terminal for typing, normal output, and error output? → A: Yes. The program uses that terminal directly. Solo Dev Vault does not relay, combine, or store those streams.
+- Q: If you stop a running program the way you normally would and that program keeps running, should Solo Dev Vault force it to end? → A: No. Wait until the program exits on its own, including when it handles the stop.
 - Q: When two environment names are the same apart from letter case, what should the rejection message call that failure? → A: Call it a duplicate and include both environment names. Include no supplied value.
-- Q: When input and output are pipes rather than a terminal, should the program use those same pipes directly? → A: Yes. The program uses those pipes directly for typing, normal output, and error output. Solo Vault does not relay or combine the streams.
+- Q: When input and output are pipes rather than a terminal, should the program use those same pipes directly? → A: Yes. The program uses those pipes directly for typing, normal output, and error output. Solo Dev Vault does not relay or combine the streams.
 
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Run a command with supplied values (Priority: P1)
 
-A developer asks Solo Vault to run one program, with the arguments they supply, and with environment values they supply by name. The running program can read those values. The developer's own shell does not gain them, and it does not lose the values it already had.
+A developer asks Solo Dev Vault to run one program, with the arguments they supply, and with environment values they supply by name. The running program can read those values. The developer's own shell does not gain them, and it does not lose the values it already had.
 
 **Why this priority**: The run workflow only helps if the program being started can see the credentials and the shell the developer typed in stays unchanged. This slice is that hand-off. It does not find a manifest and it does not fetch secrets.
 
-**Independent Test**: From a shell that does not contain `FREEAGENT_CLIENT_ID`, ask Solo Vault to run a program that exits successfully only when that name is set to a known value, and pass that name and value in the request. The program exits successfully. After Solo Vault returns, the shell still does not contain `FREEAGENT_CLIENT_ID`.
+**Independent Test**: From a shell that does not contain `FREEAGENT_CLIENT_ID`, ask Solo Dev Vault to run a program that exits successfully only when that name is set to a known value, and pass that name and value in the request. The program exits successfully. After Solo Dev Vault returns, the shell still does not contain `FREEAGENT_CLIENT_ID`.
 
 **Acceptance Scenarios**:
 
 1. **Given** a request that names a program, its arguments, and `FREEAGENT_CLIENT_ID` with a value, **When** the program runs, **Then** that program can read that value and the arguments, in the order given.
 2. **Given** the developer is already in a working directory and already has other environment values, **When** the program runs, **Then** it starts in that same directory and can still read those existing values, except where a supplied name replaces one for the program only.
-3. **Given** the shell already has `FREEAGENT_CLIENT_ID`, **When** the request supplies a different value for that name, **Then** the program reads the supplied value and the shell still has its original value after Solo Vault returns.
+3. **Given** the shell already has `FREEAGENT_CLIENT_ID`, **When** the request supplies a different value for that name, **Then** the program reads the supplied value and the shell still has its original value after Solo Dev Vault returns.
 4. **Given** a request with a program and no environment values, **When** the program runs, **Then** it still starts with the developer's existing environment and working directory.
-5. **Given** a program that writes normal output, writes error output, and reads input, **When** it runs from the developer's terminal, **Then** the program uses that same terminal for all three. The developer sees each stream as the program wrote it, and what they type is delivered to the program. Solo Vault does not combine those streams, store them, or insert the supplied values into them.
-6. **Given** the same program, **When** its input and output are pipes rather than a terminal, **Then** the program uses those same pipes for typing, normal output, and error output. Solo Vault does not relay or combine those streams.
+5. **Given** a program that writes normal output, writes error output, and reads input, **When** it runs from the developer's terminal, **Then** the program uses that same terminal for all three. The developer sees each stream as the program wrote it, and what they type is delivered to the program. Solo Dev Vault does not combine those streams, store them, or insert the supplied values into them.
+6. **Given** the same program, **When** its input and output are pipes rather than a terminal, **Then** the program uses those same pipes for typing, normal output, and error output. Solo Dev Vault does not relay or combine those streams.
 
 ---
 
 ### User Story 2 - The result is the child's exit status (Priority: P1)
 
-When the program starts, Solo Vault waits until it finishes and reports that program's exit status as the result. A failure to start is a different outcome, so a caller can tell "it never started" from "it started and exited with a failure status".
+When the program starts, Solo Dev Vault waits until it finishes and reports that program's exit status as the result. A failure to start is a different outcome, so a caller can tell "it never started" from "it started and exited with a failure status".
 
 **Why this priority**: The developer, and the later `sv run` step, need the real outcome of the program. Replacing a failure status with success, or inventing a status when nothing started, would hide what happened.
 
-**Independent Test**: Run a program that exits with status 0, a program that exits with status 3, and a request whose program cannot be started. The first result is 0, the second is 3, and the third is a start failure with no exit status. In all three, the shell is unchanged and no supplied value appears in Solo Vault's message.
+**Independent Test**: Run a program that exits with status 0, a program that exits with status 3, and a request whose program cannot be started. The first result is 0, the second is 3, and the third is a start failure with no exit status. In all three, the shell is unchanged and no supplied value appears in Solo Dev Vault's message.
 
 **Acceptance Scenarios**:
 
-1. **Given** a program that exits with status 0, **When** Solo Vault runs it, **Then** the result is exit status 0.
-2. **Given** a program that exits with a non-zero status, **When** Solo Vault runs it, **Then** the result is that same status, not success.
-3. **Given** a program name that cannot be started, **When** the request runs, **Then** Solo Vault reports that the program could not be started, does not report an exit status, and does not include any supplied value.
-4. **Given** a program that keeps running, **When** the developer has not stopped it, **Then** Solo Vault waits until the program exits and does not stop it because of a time limit.
+1. **Given** a program that exits with status 0, **When** Solo Dev Vault runs it, **Then** the result is exit status 0.
+2. **Given** a program that exits with a non-zero status, **When** Solo Dev Vault runs it, **Then** the result is that same status, not success.
+3. **Given** a program name that cannot be started, **When** the request runs, **Then** Solo Dev Vault reports that the program could not be started, does not report an exit status, and does not include any supplied value.
+4. **Given** a program that keeps running, **When** the developer has not stopped it, **Then** Solo Dev Vault waits until the program exits and does not stop it because of a time limit.
 5. **Given** a program that is running, **When** the developer stops the run in the same way they would stop that program and the program then exits, **Then** the result is the exit status the machine reports for that exit.
-6. **Given** a program that handles that stop and keeps running, **When** the developer has used that stop, **Then** Solo Vault waits until the program exits on its own and does not force it to end. The result is the exit status the machine reports for that later exit.
-7. **Given** a Windows program name that resolves only to a `.cmd` or `.bat` file, **When** the request runs, **Then** Solo Vault reports that the program could not be started, does not report an exit status, and does not include any supplied value.
+6. **Given** a program that handles that stop and keeps running, **When** the developer has used that stop, **Then** Solo Dev Vault waits until the program exits on its own and does not force it to end. The result is the exit status the machine reports for that later exit.
+7. **Given** a Windows program name that resolves only to a `.cmd` or `.bat` file, **When** the request runs, **Then** Solo Dev Vault reports that the program could not be started, does not report an exit status, and does not include any supplied value.
 
 ---
 
-### User Story 3 - Supplied values stay out of the shell and out of Solo Vault (Priority: P1)
+### User Story 3 - Supplied values stay out of the shell and out of Solo Dev Vault (Priority: P1)
 
-The values in the request are placed where the program can read them as environment values. They are not added to the shell, not placed on the program's argument list, and not written into Solo Vault messages or files.
+The values in the request are placed where the program can read them as environment values. They are not added to the shell, not placed on the program's argument list, and not written into Solo Dev Vault messages or files.
 
 **Why this priority**: This slice is the boundary the product promises. A value left in the shell, or copied into a message when startup fails, is the leak the workflow exists to avoid.
 
-**Independent Test**: Run one successful program and one start failure, each with a distinctive supplied value. Afterwards, that value is absent from the shell, from Solo Vault's messages, and from files Solo Vault created. The successful program was able to read the value. The argument list does not contain it.
+**Independent Test**: Run one successful program and one start failure, each with a distinctive supplied value. Afterwards, that value is absent from the shell, from Solo Dev Vault's messages, and from files Solo Dev Vault created. The successful program was able to read the value. The argument list does not contain it.
 
 **Acceptance Scenarios**:
 
-1. **Given** a successful run, **When** the developer inspects the shell, Solo Vault messages, and files Solo Vault wrote, **Then** the supplied values are not there.
+1. **Given** a successful run, **When** the developer inspects the shell, Solo Dev Vault messages, and files Solo Dev Vault wrote, **Then** the supplied values are not there.
 2. **Given** a start failure or a rejected request, **When** the developer reads the message, **Then** it does not include a supplied value.
-3. **Given** a request whose arguments do not already contain a supplied value, **When** the program starts, **Then** Solo Vault has not added that value to the program name or the arguments.
+3. **Given** a request whose arguments do not already contain a supplied value, **When** the program starts, **Then** Solo Dev Vault has not added that value to the program name or the arguments.
 4. **Given** any completed request, **When** the shell is inspected, **Then** its environment values and working directory are the same as before the request.
 5. **Given** a request with `PATH` and `Path`, **When** the request is rejected, **Then** the message calls the failure a duplicate, includes both environment names, and includes no supplied value.
 
@@ -105,12 +105,12 @@ A developer on Windows, and a developer on Linux, can use this slice for the sam
 - On Windows, the program name resolves only to a `.cmd` or `.bat` file. The program does not start, no exit status is reported, and the message does not include any supplied value. It may name the program.
 - A supplied name matches an existing environment name. The program sees the supplied value. On Linux, matching is exact spelling. On Windows, matching follows the machine's own rule for environment names, which ignores English letter case. The shell keeps its original value.
 - The program changes its own environment or working directory while it runs. The developer's shell keeps the environment and directory from before the request.
-- The program prints a supplied value itself, on its normal output or its error output. Solo Vault shows that stream as the program wrote it on the developer's terminal and does not add a copy of the value in its own messages or files.
-- The developer runs from a terminal. The program uses that same terminal for typing, normal output, and error output. Solo Vault does not relay or combine those streams.
-- The developer's input and output are pipes. The program uses those same pipes for typing, normal output, and error output. Solo Vault does not relay or combine those streams.
+- The program prints a supplied value itself, on its normal output or its error output. Solo Dev Vault shows that stream as the program wrote it on the developer's terminal and does not add a copy of the value in its own messages or files.
+- The developer runs from a terminal. The program uses that same terminal for typing, normal output, and error output. Solo Dev Vault does not relay or combine those streams.
+- The developer's input and output are pipes. The program uses those same pipes for typing, normal output, and error output. Solo Dev Vault does not relay or combine those streams.
 - The argument list is empty. The program still starts.
-- The program name or an argument contains spaces. Solo Vault treats the program name as one program and each argument as one argument. It does not interpret shell syntax such as pipes, redirects, or chained commands.
-- The developer stops a running program in the same way they would stop that program. If the program exits, Solo Vault reports the exit status the machine reports. If the program handles the stop and keeps running, Solo Vault waits until it exits on its own and does not force it to end. Solo Vault does not report a result while the program is still running.
+- The program name or an argument contains spaces. Solo Dev Vault treats the program name as one program and each argument as one argument. It does not interpret shell syntax such as pipes, redirects, or chained commands.
+- The developer stops a running program in the same way they would stop that program. If the program exits, Solo Dev Vault reports the exit status the machine reports. If the program handles the stop and keeps running, Solo Dev Vault waits until it exits on its own and does not force it to end. Solo Dev Vault does not report a result while the program is still running.
 - This slice is asked to read `solo-vault.json`, contact Azure, export values into the shell, or write user-secrets. Those are outside this slice.
 
 ## Requirements *(mandatory)*
@@ -152,7 +152,7 @@ Letters and digits in this table mean English ASCII only. Any other character, i
 ### Measurable Outcomes
 
 - **SC-001**: A developer can run a program that requires one supplied environment value and receive that program's exit status. For a program that exits immediately, the run completes in under 5 seconds when the machine is otherwise idle.
-- **SC-002**: In a set of one successful run, one non-zero exit, one start failure, and one rejected request, a person who sees only the shell, Solo Vault messages, and files Solo Vault wrote cannot recover any supplied value. The successful program could read its value while it was running.
+- **SC-002**: In a set of one successful run, one non-zero exit, one start failure, and one rejected request, a person who sees only the shell, Solo Dev Vault messages, and files Solo Dev Vault wrote cannot recover any supplied value. The successful program could read its value while it was running.
 - **SC-003**: For every request whose program actually starts, the reported exit status is the status the machine reports for that program, including status 0 and a non-zero status.
 - **SC-004**: For every completed request, the shell's environment values and working directory are unchanged, including names the request supplied and names the program changed for itself.
 - **SC-005**: The outcomes in SC-002, SC-003, and SC-004 hold on Windows and on Linux. A WSL session, a Dev Container, or a Codespace satisfies the Linux check.
@@ -164,7 +164,7 @@ Letters and digits in this table mean English ASCII only. Any other character, i
 - Zero environment assignments is a valid request. The program still runs, which is how the host can be checked without any secret value.
 - An empty value is a real value. Trimming it would change what the program receives.
 - The program is named as the developer would name it on that machine, plus separate arguments. Finding `dotnet` through the developer's existing environment is part of starting the program. On Windows, a name that resolves only to a `.cmd` or `.bat` file does not start. Shell pipelines, redirects, and chained commands are out of scope.
-- The developer sees the program's own normal output and error output on the same terminal, or on the same pipes when input and output are piped, including output that happens to contain a value the program printed. Solo Vault does not relay, combine, filter, or store those streams. Writing the threat note that a child environment is ephemeral exposure, not secret storage, belongs to R4. This slice still must not copy values into the shell, arguments, files, or its own messages.
+- The developer sees the program's own normal output and error output on the same terminal, or on the same pipes when input and output are piped, including output that happens to contain a value the program printed. Solo Dev Vault does not relay, combine, filter, or store those streams. Writing the threat note that a child environment is ephemeral exposure, not secret storage, belongs to R4. This slice still must not copy values into the shell, arguments, files, or its own messages.
 - On Windows, two names that differ only by English letter case are one environment name. The request is rejected as a duplicate before start, which avoids depending on which spelling the machine would keep. The rejection message includes both environment names and no supplied value.
 - Contributor checks for rejection, an unchanged shell, and a start failure do not need Azure. A live vault is not part of this slice.
-- Stopping the program uses the same action the developer would use for that program in that environment. If the program keeps running after that action, Solo Vault waits until it exits on its own and does not force it to end. This slice does not add a separate cancel command.
+- Stopping the program uses the same action the developer would use for that program in that environment. If the program keeps running after that action, Solo Dev Vault waits until it exits on its own and does not force it to end. This slice does not add a separate cancel command.

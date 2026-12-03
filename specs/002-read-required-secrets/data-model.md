@@ -86,5 +86,5 @@ A sign-in that appears after a not-signed-in outcome does not change that outcom
 
 - A manifest path, environment variable name, or child process.
 - A secret version, a deleted-secret record, a certificate, or a key.
-- A Solo Vault client id, client secret, or cloud setting.
+- A Solo Dev Vault client id, client secret, or cloud setting.
 - Any file, environment variable, or log field that holds `Value`.

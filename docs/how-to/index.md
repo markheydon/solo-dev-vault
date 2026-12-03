@@ -7,7 +7,7 @@ permalink: /how-to
 
 # How-to
 
-Problem-oriented recipes for common Solo Vault tasks.
+Problem-oriented recipes for common Solo Dev Vault tasks.
 
 ## Guides
 

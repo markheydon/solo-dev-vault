@@ -29,4 +29,4 @@ Adopters install with the scripts and steps in [docs/how-to/install-sv.md](../do
 
 ## After `v1.0.0`
 
-Epic **E1** is complete. Use installed `sv` on real projects before starting Epic **E2** slice work. Raise bugs from the field with [`.github/ISSUE_TEMPLATE/bug_report.yml`](../.github/ISSUE_TEMPLATE/bug_report.yml). Planned E2 stories live on [milestone 2](https://github.com/markheydon/solo-vault/milestone/2) (see [ROADMAP.md](../ROADMAP.md)).
+Epic **E1** is complete. Use installed `sv` on real projects before starting Epic **E2** slice work. Raise bugs from the field with [`.github/ISSUE_TEMPLATE/bug_report.yml`](../.github/ISSUE_TEMPLATE/bug_report.yml). Planned E2 stories live on [milestone 2](https://github.com/markheydon/solo-dev-vault/milestone/2) (see [ROADMAP.md](../ROADMAP.md)).

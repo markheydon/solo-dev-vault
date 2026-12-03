@@ -10,7 +10,7 @@
 
 Slice R2 reads the current value of each secret the caller names in one vault. It uses the developer's existing `az login` identity, returns those values in request order, and returns nothing when any name fails. It does not open `solo-vault.json`, start a process, or show a secret value in a message.
 
-Implement that contract in the existing `SoloVault` class library. Check the vault name and secret names with the manifest name rules before any sign-in or network call. Then take a token with `AzureCliCredential` and call `SecretClient.GetSecretAsync` with no version. Map platform failures to the fixed sentences in the diagnostics contract, and never copy SDK exception text. Unit tests substitute the Azure boundary so the default suite stays offline.
+Implement that contract in the existing `SoloDevVault` class library. Check the vault name and secret names with the manifest name rules before any sign-in or network call. Then take a token with `AzureCliCredential` and call `SecretClient.GetSecretAsync` with no version. Map platform failures to the fixed sentences in the diagnostics contract, and never copy SDK exception text. Unit tests substitute the Azure boundary so the default suite stays offline.
 
 ## Technical Context
 
@@ -28,7 +28,7 @@ Implement that contract in the existing `SoloVault` class library. Check the vau
 
 **Performance Goals**: A two-secret read completes in under 30 seconds when the vault answers promptly (SC-001). Reads are sequential. A repeated name is one GET.
 
-**Constraints**: No secret value in the parent shell, files, logs, telemetry, exception text, or diagnostics. Name failures happen before sign-in and do not echo the rejected text. No hosted identity and no Solo Vault client secret. UK English. No em dash. Warnings are errors. Public members need XML documentation.
+**Constraints**: No secret value in the parent shell, files, logs, telemetry, exception text, or diagnostics. Name failures happen before sign-in and do not echo the rejected text. No hosted identity and no Solo Dev Vault client secret. UK English. No em dash. Warnings are errors. Public members need XML documentation.
 
 **Scale/Scope**: One vault and the names in a single request. Typical requests are the two or three secrets in a manifest. Listing, writing, versions, certificates, keys, and `sv run` are out of this slice.
 
@@ -73,7 +73,7 @@ specs/002-read-required-secrets/
 ### Source Code (repository root)
 
 ```text
-src/SoloVault/
+src/SoloDevVault/
 ├── Manifest/            # existing R1 reader; name validator reused
 └── Secrets/
     ├── RequiredSecretReader.cs
@@ -86,7 +86,7 @@ src/SoloVault/
     ├── AzureCliSecretGateway.cs       (internal)
     └── SecretFailureClassifier.cs     (internal)
 
-tests/SoloVault.Tests/
+tests/SoloDevVault.Tests/
 └── Secrets/
     ├── RequiredSecretReaderTests.cs
     └── SecretFailureClassifierTests.cs
@@ -94,7 +94,7 @@ tests/SoloVault.Tests/
 adr/adr-0002-read-required-secrets.md
 ```
 
-**Structure Decision**: Keep `src/SoloVault` and `tests/SoloVault.Tests`. Add a `Secrets` folder beside `Manifest`. Reuse `ManifestNameValidator` rather than copying the name rules. The public surface is the reader and the outcome types. The gateway that calls `AzureCliCredential` and `SecretClient` is internal, and tests receive `InternalsVisibleTo` so they can substitute it. Do not add a CLI project or a second production project. With the implementing change, add `adr/adr-0002-read-required-secrets.md` (Accepted) for this reader, the Azure CLI credential, and the two packages, and update the ADR index. Update the open credential bullet in `docs/explanation/tech-stack.md` so it records that R2 uses `AzureCliCredential`.
+**Structure Decision**: Keep `src/SoloDevVault` and `tests/SoloDevVault.Tests`. Add a `Secrets` folder beside `Manifest`. Reuse `ManifestNameValidator` rather than copying the name rules. The public surface is the reader and the outcome types. The gateway that calls `AzureCliCredential` and `SecretClient` is internal, and tests receive `InternalsVisibleTo` so they can substitute it. Do not add a CLI project or a second production project. With the implementing change, add `adr/adr-0002-read-required-secrets.md` (Accepted) for this reader, the Azure CLI credential, and the two packages, and update the ADR index. Update the open credential bullet in `docs/explanation/tech-stack.md` so it records that R2 uses `AzureCliCredential`.
 
 ## Complexity Tracking
 
@@ -107,6 +107,6 @@ No constitution violations require justification.
 - SDK and CLI exceptions are caught inside the gateway. Their `Message` is never copied into a failure, a log, or a rethrown exception.
 - Call `GetSecretAsync` only, with a null version. Do not call list, deleted-secret, set, or update methods.
 - `CurrentSecretValue` must not reveal `Value` from `ToString` or a debugger display.
-- Tests live in `tests/SoloVault.Tests`, follow `Method_State_Expected`, and use NSubstitute for the gateway. Assert order, the failure kind, the fixed message, and that a sentinel in rejected input is absent.
+- Tests live in `tests/SoloDevVault.Tests`, follow `Method_State_Expected`, and use NSubstitute for the gateway. Assert order, the failure kind, the fixed message, and that a sentinel in rejected input is absent.
 - Adding `Azure.Identity` and `Azure.Security.KeyVault.Secrets` is part of implementing this plan. Pin the latest stable versions in `Directory.Packages.props` at that time. Do not add any other package.
 - Out of scope: parsing `solo-vault.json` again, `sv` commands, child processes, managed identity, and writing secrets anywhere.

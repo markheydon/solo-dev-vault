@@ -1,6 +1,6 @@
 # Conventions
 
-**Project:** Solo Vault  
+**Project:** Solo Dev Vault  
 **Last updated:** 2026-12-01
 
 When in doubt, follow this file. Significant architecture changes need an ADR.
@@ -13,11 +13,11 @@ Current layout (Epic E1 may add Cli/Core/Azure or a simpler split):
 
 ```text
 src/
-└── SoloVault/
+└── SoloDevVault/
     └── Manifest/    # R1: RepositoryManifestReader and related public types
 
 tests/
-└── SoloVault.Tests/
+└── SoloDevVault.Tests/
     └── Manifest/
 ```
 

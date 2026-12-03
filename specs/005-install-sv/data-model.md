@@ -31,7 +31,7 @@ The executable prints the informational version it was built with, prefixed by `
 
 ## Current release
 
-The newest finished GitHub Release for `markheydon/solo-vault`. Drafts and prereleases are not the current release. The install script has no parameter that selects a tag.
+The newest finished GitHub Release for `markheydon/solo-dev-vault`. Drafts and prereleases are not the current release. The install script has no parameter that selects a tag.
 
 | Rule | Effect |
 | --- | --- |
@@ -68,7 +68,7 @@ The `sv` a new terminal starts after a successful install in that environment.
 | Support directory | `$HOME/.local/share/solo-vault/` | `%LOCALAPPDATA%\SoloVault\` |
 | PATH | The binary’s directory is already on `PATH` in a new terminal. The script does not edit shell startup files. | The script prepends the support directory to the user `Path`. A new process sees it. |
 
-The binary is not a path into a Solo Vault source checkout. Opening a repository, starting a Dev Container, or creating a Codespace does not create this entity. A container rebuild drops it because it lives on the container filesystem, not in a named volume and not in the application repository.
+The binary is not a path into a Solo Dev Vault source checkout. Opening a repository, starting a Dev Container, or creating a Codespace does not create this entity. A container rebuild drops it because it lives on the container filesystem, not in a named volume and not in the application repository.
 
 ## Install receipt
 

@@ -10,7 +10,7 @@ This tutorial describes the v1 workflow after `sv` is on your PATH: clone an app
 
 ## Install `sv` first
 
-Install `sv` for your environment before you clone an application repository. You do **not** clone Solo Vault to obtain the command.
+Install `sv` for your environment before you clone an application repository. You do **not** clone Solo Dev Vault to obtain the command.
 
 | Environment | Guide |
 | --- | --- |
@@ -45,6 +45,6 @@ The `sv run` command reads the manifest, fetches secrets via the [required secre
 
 ## Read next
 
-- [Evaluate in a Dev Container](evaluate-in-dev-container.md) - try Solo Vault in an isolated Dev Container before using your own repository
+- [Evaluate in a Dev Container](evaluate-in-dev-container.md) - try Solo Dev Vault in an isolated Dev Container before using your own repository
 - [Product model](../explanation/product.md) - behaviour and security model
 - [sv run](../reference/sv-run.md) - diagnostics and platform rules

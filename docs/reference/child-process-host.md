@@ -8,7 +8,7 @@ nav_order: 3
 
 The child process host starts one program with caller arguments and environment assignments, waits until that program exits, and returns its exit status. Assignments apply only on the child environment block; the parent shell keeps its environment and working directory. The host does not read `solo-vault.json`, call Azure, or write secrets to disk, logs, or telemetry.
 
-**Status:** Normative. The public API matches [specs/003-child-process-host/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/003-child-process-host/spec.md). The `sv run` command calls this host through `RunCommand`; see [sv run](sv-run.md) for exposure and composition.
+**Status:** Normative. The public API matches [specs/003-child-process-host/spec.md](https://github.com/markheydon/solo-dev-vault/blob/main/specs/003-child-process-host/spec.md). The `sv run` command calls this host through `RunCommand`; see [sv run](sv-run.md) for exposure and composition.
 
 ## Platforms
 
@@ -35,7 +35,7 @@ Whitespace is not trimmed on names or values except where the platform stores a 
 
 ## Public API
 
-Namespace: `SoloVault.ChildProcess`. Types include:
+Namespace: `SoloDevVault.ChildProcess`. Types include:
 
 | Type | Role |
 | --- | --- |
@@ -74,10 +74,10 @@ The parameterless `ChildProcessHost` constructor uses `System.Diagnostics.Proces
 Contributors can validate the library with:
 
 ```bash
-dotnet test SoloVault.slnx -c Release
+dotnet test SoloDevVault.slnx -c Release
 ```
 
-Tests start real child processes (for example `/bin/sh` on Linux). Manual stop-signal checks from [specs/003-child-process-host/quickstart.md](https://github.com/markheydon/solo-vault/blob/main/specs/003-child-process-host/quickstart.md) are not part of the default CI suite.
+Tests start real child processes (for example `/bin/sh` on Linux). Manual stop-signal checks from [specs/003-child-process-host/quickstart.md](https://github.com/markheydon/solo-dev-vault/blob/main/specs/003-child-process-host/quickstart.md) are not part of the default CI suite.
 
 ## Related reading
 
@@ -85,4 +85,4 @@ Tests start real child processes (for example `/bin/sh` on Linux). Manual stop-s
 - [Required secret reader](required-secrets.md) - in-memory values `sv run` passes to the host
 - [sv run](sv-run.md) - command that composes this host
 - [Product model](../explanation/product.md) - child-only secret exposure
-- [ADR-0003: Child process host](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0003-child-process-host.md) - no-shell decision and outcome model
+- [ADR-0003: Child process host](https://github.com/markheydon/solo-dev-vault/blob/main/adr/adr-0003-child-process-host.md) - no-shell decision and outcome model

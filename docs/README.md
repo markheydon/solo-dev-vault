@@ -1,8 +1,8 @@
 # Documentation source (maintainers)
 
-Adopter-facing pages publish to [markheydon.me.uk/solo-vault](https://markheydon.me.uk/solo-vault/). The site homepage is [`index.md`](index.md). This file is **not** on the public site (see [`_config.yml`](_config.yml) `exclude`).
+Adopter-facing pages publish to [markheydon.me.uk/solo-dev-vault](https://markheydon.me.uk/solo-dev-vault/). The site homepage is [`index.md`](index.md). This file is **not** on the public site (see [`_config.yml`](_config.yml) `exclude`).
 
-Contributors changing product behaviour read [GOALS.md](https://github.com/markheydon/solo-vault/blob/main/GOALS.md), [SCOPE.md](https://github.com/markheydon/solo-vault/blob/main/SCOPE.md), and [CONVENTIONS.md](https://github.com/markheydon/solo-vault/blob/main/CONVENTIONS.md). Repository workflow is in [CONTRIBUTING.md](https://github.com/markheydon/solo-vault/blob/main/CONTRIBUTING.md).
+Contributors changing product behaviour read [GOALS.md](https://github.com/markheydon/solo-dev-vault/blob/main/GOALS.md), [SCOPE.md](https://github.com/markheydon/solo-dev-vault/blob/main/SCOPE.md), and [CONVENTIONS.md](https://github.com/markheydon/solo-dev-vault/blob/main/CONVENTIONS.md). Repository workflow is in [CONTRIBUTING.md](https://github.com/markheydon/solo-dev-vault/blob/main/CONTRIBUTING.md).
 
 ## Audience
 
@@ -25,7 +25,7 @@ nav_order: 10
 ---
 ```
 
-Use UK English spelling. Do not use the Unicode em dash (U+2014) in `docs/`; use spaced ASCII hyphen ` - ` for prose breaks (see [CONVENTIONS.md](https://github.com/markheydon/solo-vault/blob/main/CONVENTIONS.md#documentation) and [`scripts/verify-no-em-dash.sh`](https://github.com/markheydon/solo-vault/blob/main/scripts/verify-no-em-dash.sh)). Keep relative `.md` links between pages under `docs/`. Reference pages belong under `docs/reference/`.
+Use UK English spelling. Do not use the Unicode em dash (U+2014) in `docs/`; use spaced ASCII hyphen ` - ` for prose breaks (see [CONVENTIONS.md](https://github.com/markheydon/solo-dev-vault/blob/main/CONVENTIONS.md#documentation) and [`scripts/verify-no-em-dash.sh`](https://github.com/markheydon/solo-dev-vault/blob/main/scripts/verify-no-em-dash.sh)). Keep relative `.md` links between pages under `docs/`. Reference pages belong under `docs/reference/`.
 
 ## Local preview
 
@@ -51,4 +51,4 @@ The first run downloads the `ruby:3.3-bookworm` image and installs gems into `do
 
 ## Production publish
 
-Production publishes via the [Deploy documentation site](https://github.com/markheydon/solo-vault/blob/main/.github/workflows/docs-pages.yml) workflow when a release tag `v*.*.*` is pushed, alongside the Release workflow. Pushes to `main` still build the site in CI but do not deploy to Pages. In repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**, not the legacy `/docs` Jekyll builder. The `github-pages` environment must allow tags matching `v*.*.*`. Maintainer checklist: [RELEASE.md](https://github.com/markheydon/solo-vault/blob/main/plan/RELEASE.md).
+Production publishes via the [Deploy documentation site](https://github.com/markheydon/solo-dev-vault/blob/main/.github/workflows/docs-pages.yml) workflow when a release tag `v*.*.*` is pushed, alongside the Release workflow. Pushes to `main` still build the site in CI but do not deploy to Pages. In repository settings, **Pages → Build and deployment → Source** must be **GitHub Actions**, not the legacy `/docs` Jekyll builder. The `github-pages` environment must allow tags matching `v*.*.*`. Maintainer checklist: [RELEASE.md](https://github.com/markheydon/solo-dev-vault/blob/main/plan/RELEASE.md).

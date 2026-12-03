@@ -37,7 +37,7 @@ A developer adds one file at the root of a repository that states which Azure Ke
 
 ### User Story 2 - Reject values and unsafe diagnostics (Priority: P1)
 
-A developer, or a later Solo Vault command, checks a manifest that is incomplete, malformed, or contains pasted credential-like text. The check fails with a message that tells them what rule broke and where, without repeating the rejected text.
+A developer, or a later Solo Dev Vault command, checks a manifest that is incomplete, malformed, or contains pasted credential-like text. The check fails with a message that tells them what rule broke and where, without repeating the rejected text.
 
 **Why this priority**: The manifest is safe to commit only if value-like content is refused and diagnostics cannot become a second copy of a secret.
 
@@ -160,4 +160,4 @@ Letters and digits in this table mean English ASCII only. Any other character, i
 - A file larger than 64 KB is outside the manifest contract so a pasted dump is refused without being copied into diagnostics.
 - One vault per file. Multi-profile layouts and resource tags stay deferred (roadmap R14 and the R1 boundary). Unknown fields are rejected so those future shapes are not silently ignored.
 - The manifest does not prove that the signed-in user can read the vault, or that the secret names exist. Those checks are later slices. Azure Key Vault treats secret names as case-insensitive, so two secret names that differ only by English ASCII letter case are rejected here rather than stored as two mappings.
-- Applications do not read this file at runtime. It is input to Solo Vault, not to the child program.
+- Applications do not read this file at runtime. It is input to Solo Dev Vault, not to the child program.

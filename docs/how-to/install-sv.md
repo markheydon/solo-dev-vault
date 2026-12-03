@@ -6,7 +6,7 @@ nav_order: 2
 
 # Install `sv`
 
-Published steps install the newest **finished** GitHub Release for your machine. They do not clone Solo Vault, need administrator rights, or edit shell startup files by hand. Success is judged in a **new terminal** (the terminal open during install may not see `sv` yet).
+Published steps install the newest **finished** GitHub Release for your machine. They do not clone Solo Dev Vault, need administrator rights, or edit shell startup files by hand. Success is judged in a **new terminal** (the terminal open during install may not see `sv` yet).
 
 Default CI runs bash install fixtures only. The Windows PowerShell scripts follow the same contract; parity is validated manually where a Windows host is available until optional Windows automation exists.
 
@@ -31,7 +31,7 @@ On supported Linux targets, a new terminal is assumed to include `$HOME/.local/b
 
    ```bash
    curl -fsSL -o install-sv.sh \
-     https://raw.githubusercontent.com/markheydon/solo-vault/main/scripts/install-sv.sh
+     https://raw.githubusercontent.com/markheydon/solo-dev-vault/main/scripts/install-sv.sh
    chmod +x install-sv.sh
    ```
 
@@ -52,7 +52,7 @@ On supported Linux targets, a new terminal is assumed to include `$HOME/.local/b
 1. Save the install script from this repository in Windows PowerShell:
 
    ```powershell
-   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/markheydon/solo-vault/main/scripts/Install-Sv.ps1" -OutFile Install-Sv.ps1
+   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/markheydon/solo-dev-vault/main/scripts/Install-Sv.ps1" -OutFile Install-Sv.ps1
    ```
 
 2. Run the saved file:
@@ -84,7 +84,7 @@ Removal uses the uninstall script copied into your profile at install time. It d
 ### Windows
 
 ```powershell
-& "$env:LOCALAPPDATA\SoloVault\Uninstall-Sv.ps1"
+& "$env:LOCALAPPDATA\SoloDevVault\Uninstall-Sv.ps1"
 ```
 
 Open a new terminal to confirm `sv` no longer starts from this install. Another program named `sv` elsewhere may still start; removal deletes only this published install.

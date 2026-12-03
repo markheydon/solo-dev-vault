@@ -8,7 +8,7 @@
 
 ## Summary
 
-Slice R4 is the `sv run` command. A developer in a directory that contains an accepted `solo-vault.json` runs `sv run` plus a program and arguments. The program receives the current secret values under the environment names in that file. The parent shell stays unchanged. When the program starts, the process exit code is the program's status and Solo Vault writes nothing. When it does not start, the process exit code is 1 and the error line does not contain a secret value.
+Slice R4 is the `sv run` command. A developer in a directory that contains an accepted `solo-vault.json` runs `sv run` plus a program and arguments. The program receives the current secret values under the environment names in that file. The parent shell stays unchanged. When the program starts, the process exit code is the program's status and Solo Dev Vault writes nothing. When it does not start, the process exit code is 1 and the error line does not contain a secret value.
 
 Compose the existing slices. Check the verb, the program name, and a leading `-` before opening a file. Read `solo-vault.json` only in the current directory with `RepositoryManifestReader`. Read the mapped current values with `RequiredSecretReader`. Start the program with `ChildProcessHost`. Add a thin `sv` console project and a `RunCommand` composer in the class library. Do not add a package, a timeout, or a cancel-key handler. State the short-lived child-environment exposure in `docs/reference/sv-run.md`.
 
@@ -16,19 +16,19 @@ Compose the existing slices. Check the verb, the program name, and a leading `-`
 
 **Language/Version**: C# on .NET 10 (`net10.0`, SDK band in `global.json`)
 
-**Primary Dependencies**: The existing `SoloVault` library, including `Azure.Identity` and `Azure.Security.KeyVault.Secrets` already pinned for slice R2. The console project references that library only. No new NuGet package.
+**Primary Dependencies**: The existing `SoloDevVault` library, including `Azure.Identity` and `Azure.Security.KeyVault.Secrets` already pinned for slice R2. The console project references that library only. No new NuGet package.
 
 **Storage**: The manifest remains the git file `solo-vault.json` in the current directory. Secret values are not written to a file, a log, or the parent environment. They exist in the child environment until that process exits.
 
 **Testing**: xUnit v3 with Microsoft.Testing.Platform and built-in `Assert`. Composer tests use the internal secret gateway substitute and, on Linux, `/bin/sh`. No live Azure in the default suite. NSubstitute only at the existing gateway boundary.
 
-**Target Platform**: Windows and Linux. WSL, a Dev Container, and a Codespace are Linux. The executable name is `sv`. Fresh-machine install is slice R5; this slice is runnable with `dotnet run --project src/SoloVault.Cli`.
+**Target Platform**: Windows and Linux. WSL, a Dev Container, and a Codespace are Linux. The executable name is `sv`. Fresh-machine install is slice R5; this slice is runnable with `dotnet run --project src/SoloDevVault.Cli`.
 
 **Project Type**: Class library plus a console host. The library keeps the manifest reader, the secret reader, the child host, and the new composer. The console project is `Main` only.
 
 **Performance Goals**: When the vault answers promptly and the program exits immediately, the command completes in under 30 seconds (SC-001). That figure is a target, not a deadline. The command waits until the platform succeeds or fails. The default suite does not encode a latency benchmark and does not wait 30 seconds.
 
-**Constraints**: No secret value in the shell, arguments, files, logs, telemetry, exception text, or Solo Vault diagnostics. No shell execution. No stream relay. No parent environment or working-directory change. An interrupt during the vault wait is not rewritten as exit code 1. UK English. No em dash. Warnings are errors. Public members need XML documentation. The default suite passes without Azure credentials or network access to Key Vault.
+**Constraints**: No secret value in the shell, arguments, files, logs, telemetry, exception text, or Solo Dev Vault diagnostics. No shell execution. No stream relay. No parent environment or working-directory change. An interrupt during the vault wait is not rewritten as exit code 1. UK English. No em dash. Warnings are errors. Public members need XML documentation. The default suite passes without Azure credentials or network access to Key Vault.
 
 **Scale/Scope**: One current directory, one manifest, the mappings in that file, and one child process. Typical manifests have two or three mappings. Other `sv` commands, profiles, parent-directory search, and install are out of this slice.
 
@@ -74,18 +74,18 @@ specs/004-sv-run/
 ### Source Code (repository root)
 
 ```text
-src/SoloVault/
+src/SoloDevVault/
 ├── Manifest/                 # existing R1 reader
 ├── Secrets/                  # existing R2 reader
 ├── ChildProcess/             # existing R3 host
 └── Run/
     └── RunCommand.cs
 
-src/SoloVault.Cli/
-├── SoloVault.Cli.csproj      # AssemblyName sv, OutputType Exe
+src/SoloDevVault.Cli/
+├── SoloDevVault.Cli.csproj      # AssemblyName sv, OutputType Exe
 └── Program.cs
 
-tests/SoloVault.Tests/
+tests/SoloDevVault.Tests/
 └── Run/
     ├── RunCommandTests.cs
     └── RunCommandSourceConstraintsTests.cs
@@ -94,7 +94,7 @@ docs/reference/sv-run.md      # product description required by FR-013
 adr/adr-0004-sv-run.md
 ```
 
-**Structure Decision**: Keep `src/SoloVault` as the class library and add `src/SoloVault.Cli` so the executable name is `sv`. Put `RunCommand` in the library so tests can reuse the internal secret gateway. `Program.cs` only constructs the public readers and host, calls the composer with `Console.Error`, and returns the exit code. Add the console project to `SoloVault.slnx`. With the implementing change, add `adr/adr-0004-sv-run.md` (Accepted) for that host boundary, and add `docs/reference/sv-run.md` for the exposure statement. Update the ADR index and the existing product and child-host pages so they describe this command without claiming the values are secure or invisible storage. Do not add a test project or a NuGet package.
+**Structure Decision**: Keep `src/SoloDevVault` as the class library and add `src/SoloDevVault.Cli` so the executable name is `sv`. Put `RunCommand` in the library so tests can reuse the internal secret gateway. `Program.cs` only constructs the public readers and host, calls the composer with `Console.Error`, and returns the exit code. Add the console project to `SoloDevVault.slnx`. With the implementing change, add `adr/adr-0004-sv-run.md` (Accepted) for that host boundary, and add `docs/reference/sv-run.md` for the exposure statement. Update the ADR index and the existing product and child-host pages so they describe this command without claiming the values are secure or invisible storage. Do not add a test project or a NuGet package.
 
 ## Complexity Tracking
 
@@ -109,6 +109,6 @@ No constitution violations require justification.
 - Do not register `Console.CancelKeyPress` and do not create a 30 second timeout. Do not catch `OperationCanceledException` in `Main` or in `RunCommand`.
 - On `Exited`, write nothing and return the child status. On any completed non-start, write one line and return 1.
 - `docs/reference/sv-run.md` must contain the FR-013 statement in those terms: program environment only, inspection can read the values, deliberate short-lived exposure rather than secure or invisible storage, shell unchanged, values not kept after exit.
-- Tests live in `tests/SoloVault.Tests`, follow `Method_State_Expected`, and use built-in `Assert`. Directory and environment tests share one non-parallel collection. Assert the exit code, the exact sentence, and that a sentinel value is absent.
+- Tests live in `tests/SoloDevVault.Tests`, follow `Method_State_Expected`, and use built-in `Assert`. Directory and environment tests share one non-parallel collection. Assert the exit code, the exact sentence, and that a sentinel value is absent.
 - Do not add a NuGet package.
 - Out of scope: install, profiles, parent-directory discovery, `sv env`, user-secrets, and any other `sv` command.

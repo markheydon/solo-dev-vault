@@ -245,7 +245,7 @@ resolve_source_repo() {
   if ! resolved="$(cd "$candidate" 2>/dev/null && pwd)"; then
     fatal "The source path is not valid."
   fi
-  csproj="$resolved/src/SoloVault.Cli/SoloVault.Cli.csproj"
+  csproj="$resolved/src/SoloDevVault.Cli/SoloDevVault.Cli.csproj"
   if [[ ! -f "$csproj" ]]; then
     fatal "The source path is not valid."
   fi
@@ -269,7 +269,7 @@ build_source_fixture() {
   SOURCE_PUBLISH_DIR="$(mktemp -d)"
   SOURCE_FIXTURE_DIR="$(mktemp -d)"
 
-  csproj="$repo/src/SoloVault.Cli/SoloVault.Cli.csproj"
+  csproj="$repo/src/SoloDevVault.Cli/SoloDevVault.Cli.csproj"
   if ! dotnet publish "$csproj" -c Release -r "$rid" --self-contained true \
     -p:PublishSingleFile=true \
     -p:IncludeNativeLibrariesForSelfExtract=true \
@@ -346,8 +346,8 @@ main() {
     copy_asset "$fixture_dir/SHA256SUMS" "$sums_file"
     copy_asset "$fixture_dir/$asset_name" "$tmp"
   else
-    sums_url="https://github.com/markheydon/solo-vault/releases/latest/download/SHA256SUMS"
-    asset_url="https://github.com/markheydon/solo-vault/releases/latest/download/$asset_name"
+    sums_url="https://github.com/markheydon/solo-dev-vault/releases/latest/download/SHA256SUMS"
+    asset_url="https://github.com/markheydon/solo-dev-vault/releases/latest/download/$asset_name"
     if ! fetch_asset "$sums_url" "$sums_file"; then
       rm -f "$tmp" "$sums_file"
       fatal "The release cannot be obtained."

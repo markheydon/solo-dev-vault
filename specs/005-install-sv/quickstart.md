@@ -17,12 +17,12 @@ A published install uses the steps in `docs/tutorial/getting-started.md`. Those 
 Run the suite:
 
 ```bash
-dotnet test SoloVault.slnx -c Release
+dotnet test SoloDevVault.slnx -c Release
 ```
 
 The new tests must pass with no network to Key Vault and no network to GitHub. They cover:
 
-1. No words prints `Solo Vault. Use sv run or sv --version.` on the error stream, returns 1, and does not call the run delegate.
+1. No words prints `Solo Dev Vault. Use sv run or sv --version.` on the error stream, returns 1, and does not call the run delegate.
 2. `--version` alone prints `sv ` plus the supplied identity on standard output, returns 0, and does not call the run delegate.
 3. `--version` with another word, `--help`, and `doctor` each print `That command is not part of this install.` and return 1, without calling the run delegate.
 4. A first word `run` calls the run delegate with the original words and returns that delegate’s code. The entry writes nothing of its own.
@@ -44,7 +44,7 @@ The new tests must pass with no network to Key Vault and no network to GitHub. T
 
 Existing `RunCommand` tests stay. A bare `RunCommand` invocation can still print `The command is sv run.` That sentence is not the executable’s bare-invocation line.
 
-`docs/tutorial/getting-started.md` links to install steps, then clone, `az login`, and `sv run`. It does not tell an adopter to clone Solo Vault in order to obtain `sv`. Contributor source runs live in [CONTRIBUTING.md](../../CONTRIBUTING.md) (Validate `sv` as a contributor).
+`docs/tutorial/getting-started.md` links to install steps, then clone, `az login`, and `sv run`. It does not tell an adopter to clone Solo Dev Vault in order to obtain `sv`. Contributor source runs live in [CONTRIBUTING.md](../../CONTRIBUTING.md) (Validate `sv` as a contributor).
 
 ## Optional source install (contributors)
 

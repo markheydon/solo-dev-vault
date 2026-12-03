@@ -1,10 +1,10 @@
-# Solo Vault
+# Solo Dev Vault
 
 Open-source developer secrets workflow around **Azure Key Vault** and **Microsoft Entra ID**. Secret values stay in Key Vault; repositories commit only **non-secret** maps from environment variable names to Key Vault secret names.
 
-The first delivery is **`sv run`**: install `sv` from [GitHub Releases](https://github.com/markheydon/solo-vault/releases), clone a repo, sign in to Azure, and run your app with credentials injected into a **child process** only. Install steps are in [docs/how-to/install-sv.md](docs/how-to/install-sv.md); to try everything in isolation, see [Evaluate in a Dev Container](docs/tutorial/evaluate-in-dev-container.md) (`samples/evaluation/`). Contributors see [CONTRIBUTING.md](CONTRIBUTING.md).
+The first delivery is **`sv run`**: install `sv` from [GitHub Releases](https://github.com/markheydon/solo-dev-vault/releases), clone a repo, sign in to Azure, and run your app with credentials injected into a **child process** only. Install steps are in [docs/how-to/install-sv.md](docs/how-to/install-sv.md); to try everything in isolation, see [Evaluate in a Dev Container](docs/tutorial/evaluate-in-dev-container.md) (`samples/evaluation/`). Contributors see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Documentation site:** [markheydon.me.uk/solo-vault](https://markheydon.me.uk/solo-vault/) ([source](docs/)).
+**Documentation site:** [markheydon.me.uk/solo-dev-vault](https://markheydon.me.uk/solo-dev-vault/) ([source](docs/)).
 
 ## v1 workflow
 
@@ -34,9 +34,9 @@ With the .NET 10 SDK, or inside the [Dev Container](.devcontainer/devcontainer.j
 
 ```bash
 bash scripts/verify-no-em-dash.sh
-dotnet format SoloVault.slnx --verify-no-changes
-dotnet build SoloVault.slnx -c Release -warnaserror
-dotnet test SoloVault.slnx -c Release --no-build
+dotnet format SoloDevVault.slnx --verify-no-changes
+dotnet build SoloDevVault.slnx -c Release -warnaserror
+dotnet test SoloDevVault.slnx -c Release --no-build
 ```
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for pull request checks and context files.
@@ -45,7 +45,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for pull request checks and context file
 
 | Path | Purpose |
 | --- | --- |
-| `src/SoloVault/`, `src/SoloVault.Cli/`, `tests/SoloVault.Tests/` | Libraries (manifest, secrets, child process, run) and `sv` CLI host |
+| `src/SoloDevVault/`, `src/SoloDevVault.Cli/`, `tests/SoloDevVault.Tests/` | Libraries (manifest, secrets, child process, run) and `sv` CLI host |
 | `specs/` | Epic roadmaps; Spec Kit feature work when initialised |
 | `docs/` | Product and stack documentation |
 | `samples/evaluation/` | Dev Container workspace for evaluating `sv run` |

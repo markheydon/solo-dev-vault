@@ -20,8 +20,8 @@ description: "Task list for Repository Manifest (slice R1)"
 
 ## Path Conventions
 
-- Production: `src/SoloVault/Manifest/`
-- Tests: `tests/SoloVault.Tests/Manifest/`
+- Production: `src/SoloDevVault/Manifest/`
+- Tests: `tests/SoloDevVault.Tests/Manifest/`
 - Docs: `docs/reference/`, `adr/`
 
 ---
@@ -30,8 +30,8 @@ description: "Task list for Repository Manifest (slice R1)"
 
 **Purpose**: Manifest module layout and removal of scaffold placeholders once the public API exists (placeholder removal is finalised in Polish after tests pass).
 
-- [X] T001 Create `src/SoloVault/Manifest/` folder per plan.md project structure
-- [X] T002 [P] Add namespace documentation comment in `src/SoloVault/Manifest/` establishing `SoloVault.Manifest` per contracts/library.md
+- [X] T001 Create `src/SoloDevVault/Manifest/` folder per plan.md project structure
+- [X] T002 [P] Add namespace documentation comment in `src/SoloDevVault/Manifest/` establishing `SoloDevVault.Manifest` per contracts/library.md
 
 ---
 
@@ -41,17 +41,17 @@ description: "Task list for Repository Manifest (slice R1)"
 
 **Critical**: No user story phase work should merge without the reader entry points stubbed here.
 
-- [X] T003 [P] Add `EnvironmentMapping` record with `EnvironmentVariableName` and `SecretName` per data-model.md `EnvironmentMapping.EnvironmentVariableName` and `EnvironmentMapping.SecretName` in `src/SoloVault/Manifest/EnvironmentMapping.cs`
-- [X] T004 [P] Add `RepositoryManifest` record with `VaultName` and ordered `Mappings` (at least one entry when accepted) per data-model.md `RepositoryManifest.VaultName` and `RepositoryManifest.Mappings` in `src/SoloVault/Manifest/RepositoryManifest.cs`
-- [X] T005 [P] Add `ManifestOutcomeKind`, `ManifestRule`, and `ManifestLocation` closed enums matching contracts/diagnostics.md in `src/SoloVault/Manifest/ManifestEnums.cs`
-- [X] T006 [P] Add `ManifestDiagnostic` record per data-model.md `ManifestDiagnostic.Rule`, `ManifestDiagnostic.Location`, `ManifestDiagnostic.Message`, and `ManifestDiagnostic.EnvironmentVariableNames` in `src/SoloVault/Manifest/ManifestDiagnostic.cs`
-- [X] T007 Add `ManifestOutcome` discriminated result per data-model.md manifest outcome invariants in `src/SoloVault/Manifest/ManifestOutcome.cs`
-- [X] T008 [P] Add `ManifestDiagnosticMessages` with UK English fixed sentences per contracts/diagnostics.md message shape in `src/SoloVault/Manifest/ManifestDiagnosticMessages.cs`
-- [X] T009 [P] Add `ManifestNameValidator` for vault, secret, and environment rules per data-model.md name rules table in `src/SoloVault/Manifest/ManifestNameValidator.cs`
-- [X] T010 [P] Add ASCII-only case conflict comparison per research.md (map `A-Z` to `a-z` only) in `src/SoloVault/Manifest/ManifestAscii.cs`
-- [X] T011 Add sealed `RepositoryManifestReader` with `FileName` (`solo-vault.json`), `MaxFileBytes` (`65536`), `Parse(ReadOnlySpan<byte>)`, and `ReadAsync` skeleton per contracts/library.md in `src/SoloVault/Manifest/RepositoryManifestReader.cs`
-- [X] T012 Implement pre-JSON pipeline in `RepositoryManifestReader`: length and encoding per data-model.md File identity (maximum 65,536 bytes, UTF-8 with optional BOM stripped) and research.md throw-on-invalid UTF-8 decode in `src/SoloVault/Manifest/RepositoryManifestReader.cs`
-- [X] T013 Implement internal `Utf8JsonReader` root-object walk with duplicate-key ordinal detection and `UnexpectedProperty` guard per research.md and contracts/repository-manifest.md in `src/SoloVault/Manifest/ManifestJsonParser.cs`
+- [X] T003 [P] Add `EnvironmentMapping` record with `EnvironmentVariableName` and `SecretName` per data-model.md `EnvironmentMapping.EnvironmentVariableName` and `EnvironmentMapping.SecretName` in `src/SoloDevVault/Manifest/EnvironmentMapping.cs`
+- [X] T004 [P] Add `RepositoryManifest` record with `VaultName` and ordered `Mappings` (at least one entry when accepted) per data-model.md `RepositoryManifest.VaultName` and `RepositoryManifest.Mappings` in `src/SoloDevVault/Manifest/RepositoryManifest.cs`
+- [X] T005 [P] Add `ManifestOutcomeKind`, `ManifestRule`, and `ManifestLocation` closed enums matching contracts/diagnostics.md in `src/SoloDevVault/Manifest/ManifestEnums.cs`
+- [X] T006 [P] Add `ManifestDiagnostic` record per data-model.md `ManifestDiagnostic.Rule`, `ManifestDiagnostic.Location`, `ManifestDiagnostic.Message`, and `ManifestDiagnostic.EnvironmentVariableNames` in `src/SoloDevVault/Manifest/ManifestDiagnostic.cs`
+- [X] T007 Add `ManifestOutcome` discriminated result per data-model.md manifest outcome invariants in `src/SoloDevVault/Manifest/ManifestOutcome.cs`
+- [X] T008 [P] Add `ManifestDiagnosticMessages` with UK English fixed sentences per contracts/diagnostics.md message shape in `src/SoloDevVault/Manifest/ManifestDiagnosticMessages.cs`
+- [X] T009 [P] Add `ManifestNameValidator` for vault, secret, and environment rules per data-model.md name rules table in `src/SoloDevVault/Manifest/ManifestNameValidator.cs`
+- [X] T010 [P] Add ASCII-only case conflict comparison per research.md (map `A-Z` to `a-z` only) in `src/SoloDevVault/Manifest/ManifestAscii.cs`
+- [X] T011 Add sealed `RepositoryManifestReader` with `FileName` (`solo-vault.json`), `MaxFileBytes` (`65536`), `Parse(ReadOnlySpan<byte>)`, and `ReadAsync` skeleton per contracts/library.md in `src/SoloDevVault/Manifest/RepositoryManifestReader.cs`
+- [X] T012 Implement pre-JSON pipeline in `RepositoryManifestReader`: length and encoding per data-model.md File identity (maximum 65,536 bytes, UTF-8 with optional BOM stripped) and research.md throw-on-invalid UTF-8 decode in `src/SoloDevVault/Manifest/RepositoryManifestReader.cs`
+- [X] T013 Implement internal `Utf8JsonReader` root-object walk with duplicate-key ordinal detection and `UnexpectedProperty` guard per research.md and contracts/repository-manifest.md in `src/SoloDevVault/Manifest/ManifestJsonParser.cs`
 
 **Checkpoint**: Types compile; `Parse` returns `Empty` or `TooLarge` for boundary bytes; framework exceptions are not surfaced to callers.
 
@@ -65,15 +65,15 @@ description: "Task list for Repository Manifest (slice R1)"
 
 ### Tests for User Story 1
 
-- [X] T014 [P] [US1] Create `tests/SoloVault.Tests/Manifest/RepositoryManifestReaderTests.cs` with xUnit v3 `Method_State_Expected` tests for canonical accept per quickstart.md
-- [X] T015 [P] [US1] Add [US1] test asserting mapping order matches file order (e.g. keys `B` then `A`) in `tests/SoloVault.Tests/Manifest/RepositoryManifestReaderTests.cs`
+- [X] T014 [P] [US1] Create `tests/SoloDevVault.Tests/Manifest/RepositoryManifestReaderTests.cs` with xUnit v3 `Method_State_Expected` tests for canonical accept per quickstart.md
+- [X] T015 [P] [US1] Add [US1] test asserting mapping order matches file order (e.g. keys `B` then `A`) in `tests/SoloDevVault.Tests/Manifest/RepositoryManifestReaderTests.cs`
 
 ### Implementation for User Story 1
 
-- [X] T016 [US1] Implement `Parse` acceptance path: read `vault` string and `environment` object entries in file order into `RepositoryManifest` per data-model.md `RepositoryManifest.VaultName` and `RepositoryManifest.Mappings` (at least one mapping) in `src/SoloVault/Manifest/ManifestJsonParser.cs`
-- [X] T017 [US1] Wire accepted `ManifestOutcome` factory in `src/SoloVault/Manifest/RepositoryManifestReader.cs`
-- [X] T018 [US1] Implement `ReadAsync` happy path: combine `repositoryRoot` with `solo-vault.json`, read bytes, delegate to `Parse` in `src/SoloVault/Manifest/RepositoryManifestReader.cs`
-- [X] T019 [US1] Add XML documentation on all new public members in `src/SoloVault/Manifest/*.cs` per constitution V
+- [X] T016 [US1] Implement `Parse` acceptance path: read `vault` string and `environment` object entries in file order into `RepositoryManifest` per data-model.md `RepositoryManifest.VaultName` and `RepositoryManifest.Mappings` (at least one mapping) in `src/SoloDevVault/Manifest/ManifestJsonParser.cs`
+- [X] T017 [US1] Wire accepted `ManifestOutcome` factory in `src/SoloDevVault/Manifest/RepositoryManifestReader.cs`
+- [X] T018 [US1] Implement `ReadAsync` happy path: combine `repositoryRoot` with `solo-vault.json`, read bytes, delegate to `Parse` in `src/SoloDevVault/Manifest/RepositoryManifestReader.cs`
+- [X] T019 [US1] Add XML documentation on all new public members in `src/SoloDevVault/Manifest/*.cs` per constitution V
 
 **Checkpoint**: US1 tests pass; canonical example matches contracts/library.md accepted result.
 
@@ -87,18 +87,18 @@ description: "Task list for Repository Manifest (slice R1)"
 
 ### Tests for User Story 2
 
-- [X] T020 [P] [US2] Add file-level rejection fixtures (`Empty`, `TooLarge`, `NotUtf8`, `NotJsonObject`, `DuplicateKey`, `Unreadable` via temp dir) in `tests/SoloVault.Tests/Manifest/RepositoryManifestReaderRejectionTests.cs`
-- [X] T021 [P] [US2] Add vault and environment rejection fixtures (URL vault, connection-string secret, illegal env name, over-long vault/secret/env per data-model.md name rules lengths, whitespace in names, non-ASCII characters) with sentinel leakage asserts in `tests/SoloVault.Tests/Manifest/RepositoryManifestReaderRejectionTests.cs`
-- [X] T022 [P] [US2] Add `ReadAsync` absence test (no file → `Absent`, no diagnostic) per data-model.md manifest outcome `Absent` in `tests/SoloVault.Tests/Manifest/RepositoryManifestReaderReadTests.cs`
+- [X] T020 [P] [US2] Add file-level rejection fixtures (`Empty`, `TooLarge`, `NotUtf8`, `NotJsonObject`, `DuplicateKey`, `Unreadable` via temp dir) in `tests/SoloDevVault.Tests/Manifest/RepositoryManifestReaderRejectionTests.cs`
+- [X] T021 [P] [US2] Add vault and environment rejection fixtures (URL vault, connection-string secret, illegal env name, over-long vault/secret/env per data-model.md name rules lengths, whitespace in names, non-ASCII characters) with sentinel leakage asserts in `tests/SoloDevVault.Tests/Manifest/RepositoryManifestReaderRejectionTests.cs`
+- [X] T022 [P] [US2] Add `ReadAsync` absence test (no file → `Absent`, no diagnostic) per data-model.md manifest outcome `Absent` in `tests/SoloDevVault.Tests/Manifest/RepositoryManifestReaderReadTests.cs`
 
 ### Implementation for User Story 2
 
-- [X] T023 [US2] Map pre-JSON failures to `Empty`, `TooLarge`, `NotUtf8` diagnostics per contracts/diagnostics.md in `src/SoloVault/Manifest/RepositoryManifestReader.cs`
-- [X] T024 [US2] Map JSON structural failures to `NotJsonObject` and `DuplicateKey` without copying exception messages in `src/SoloVault/Manifest/ManifestJsonParser.cs`
+- [X] T023 [US2] Map pre-JSON failures to `Empty`, `TooLarge`, `NotUtf8` diagnostics per contracts/diagnostics.md in `src/SoloDevVault/Manifest/RepositoryManifestReader.cs`
+- [X] T024 [US2] Map JSON structural failures to `NotJsonObject` and `DuplicateKey` without copying exception messages in `src/SoloDevVault/Manifest/ManifestJsonParser.cs`
 - [X] T025 [US2] Implement vault rules: `VaultMissing`, `VaultNotText`, `VaultName` per contracts/diagnostics.md using `ManifestNameValidator` and data-model.md vault name shape
-- [X] T026 [US2] Implement environment rules through `SecretName`: `EnvironmentMissing`, `EnvironmentNotObject`, `EnvironmentEmpty`, `EnvironmentName`, `EnvironmentValueNotText`, `SecretName` with allowed `EnvironmentVariableNames` on mapping failures per data-model.md `ManifestDiagnostic.EnvironmentVariableNames` in `src/SoloVault/Manifest/ManifestJsonParser.cs`
-- [X] T027 [US2] Implement `ReadAsync` `Absent` for missing file or directory and `Unreadable` for I/O failures per research.md in `src/SoloVault/Manifest/RepositoryManifestReader.cs`
-- [X] T028 [US2] Ensure first failing rule in contracts/diagnostics.md table order wins; catch and replace all parser exceptions at reader boundary per plan.md in `src/SoloVault/Manifest/RepositoryManifestReader.cs`
+- [X] T026 [US2] Implement environment rules through `SecretName`: `EnvironmentMissing`, `EnvironmentNotObject`, `EnvironmentEmpty`, `EnvironmentName`, `EnvironmentValueNotText`, `SecretName` with allowed `EnvironmentVariableNames` on mapping failures per data-model.md `ManifestDiagnostic.EnvironmentVariableNames` in `src/SoloDevVault/Manifest/ManifestJsonParser.cs`
+- [X] T027 [US2] Implement `ReadAsync` `Absent` for missing file or directory and `Unreadable` for I/O failures per research.md in `src/SoloDevVault/Manifest/RepositoryManifestReader.cs`
+- [X] T028 [US2] Ensure first failing rule in contracts/diagnostics.md table order wins; catch and replace all parser exceptions at reader boundary per plan.md in `src/SoloDevVault/Manifest/RepositoryManifestReader.cs`
 
 **Checkpoint**: US2 tests pass; no diagnostic contains rejected vault, secret, or file body text.
 
@@ -112,14 +112,14 @@ description: "Task list for Repository Manifest (slice R1)"
 
 ### Tests for User Story 3
 
-- [X] T029 [P] [US3] Add unexpected property and empty-map rejection tests in `tests/SoloVault.Tests/Manifest/RepositoryManifestReaderShapeTests.cs`
-- [X] T030 [P] [US3] Add shared-secret accept, secret name with consecutive hyphens accept (`freeagent--sandbox`), and case-conflict reject tests with leakage asserts per spec.md US3 edge cases in `tests/SoloVault.Tests/Manifest/RepositoryManifestReaderShapeTests.cs`
+- [X] T029 [P] [US3] Add unexpected property and empty-map rejection tests in `tests/SoloDevVault.Tests/Manifest/RepositoryManifestReaderShapeTests.cs`
+- [X] T030 [P] [US3] Add shared-secret accept, secret name with consecutive hyphens accept (`freeagent--sandbox`), and case-conflict reject tests with leakage asserts per spec.md US3 edge cases in `tests/SoloDevVault.Tests/Manifest/RepositoryManifestReaderShapeTests.cs`
 
 ### Implementation for User Story 3
 
-- [X] T031 [US3] Reject root `UnexpectedProperty` before reading values per contracts/repository-manifest.md in `src/SoloVault/Manifest/ManifestJsonParser.cs`
-- [X] T032 [US3] After all mappings pass name rules, detect `EnvironmentCaseConflict` and `SecretCaseConflict` in file order per contracts/diagnostics.md in `src/SoloVault/Manifest/ManifestJsonParser.cs`
-- [X] T033 [US3] Populate `EnvironmentVariableNames` and message text for case conflicts per data-model.md `ManifestDiagnostic.EnvironmentVariableNames` in `src/SoloVault/Manifest/ManifestDiagnosticFactory.cs`
+- [X] T031 [US3] Reject root `UnexpectedProperty` before reading values per contracts/repository-manifest.md in `src/SoloDevVault/Manifest/ManifestJsonParser.cs`
+- [X] T032 [US3] After all mappings pass name rules, detect `EnvironmentCaseConflict` and `SecretCaseConflict` in file order per contracts/diagnostics.md in `src/SoloDevVault/Manifest/ManifestJsonParser.cs`
+- [X] T033 [US3] Populate `EnvironmentVariableNames` and message text for case conflicts per data-model.md `ManifestDiagnostic.EnvironmentVariableNames` in `src/SoloDevVault/Manifest/ManifestDiagnosticFactory.cs`
 
 **Checkpoint**: US3 tests pass; MVP slice R1 behaviour matches spec success criteria SC-003 through SC-005.
 
@@ -133,9 +133,9 @@ description: "Task list for Repository Manifest (slice R1)"
 - [X] T035 [P] Update ADR index in `adr/README.md` for adr-0001-repository-manifest
 - [X] T036 [P] Replace schema TBD illustration with normative content in `docs/reference/repository-manifest.md` aligned to contracts/repository-manifest.md and quickstart.md review check (SC-002)
 - [X] T037 [P] Remove schema TBD wording from `docs/index.md` and `docs/reference/index.md`
-- [X] T038 Remove `src/SoloVault/Placeholder.cs` and `tests/SoloVault.Tests/PlaceholderTests.cs` once manifest tests pass
-- [X] T039 Run quickstart.md validation: `dotnet test SoloVault.slnx -c Release --filter "FullyQualifiedName~SoloVault.Tests.Manifest"`
-- [X] T040 Run merge gates from AGENTS.md: `bash scripts/verify-no-em-dash.sh`, `dotnet format SoloVault.slnx --verify-no-changes`, `dotnet build SoloVault.slnx -c Release -warnaserror`, full Release test suite; confirm `src/SoloVault` has no Azure SDK package references (FR-012)
+- [X] T038 Remove `src/SoloDevVault/Placeholder.cs` and `tests/SoloDevVault.Tests/PlaceholderTests.cs` once manifest tests pass
+- [X] T039 Run quickstart.md validation: `dotnet test SoloDevVault.slnx -c Release --filter "FullyQualifiedName~SoloDevVault.Tests.Manifest"`
+- [X] T040 Run merge gates from AGENTS.md: `bash scripts/verify-no-em-dash.sh`, `dotnet format SoloDevVault.slnx --verify-no-changes`, `dotnet build SoloDevVault.slnx -c Release -warnaserror`, full Release test suite; confirm `src/SoloDevVault` has no Azure SDK package references (FR-012)
 
 ---
 

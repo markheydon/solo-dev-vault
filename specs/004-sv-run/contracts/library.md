@@ -2,7 +2,7 @@
 
 In-process composer for [command.md](command.md). The console project is the executable. This type is what the tests call.
 
-Namespace: `SoloVault.Run`. Assembly: `SoloVault`.
+Namespace: `SoloDevVault.Run`. Assembly: `SoloDevVault`.
 
 ## Type
 

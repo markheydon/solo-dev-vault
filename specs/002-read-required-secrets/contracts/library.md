@@ -2,7 +2,7 @@
 
 In-process API for [data-model.md](../data-model.md). There is no CLI and no HTTP surface in this slice. The product does not expose Key Vault to the caller.
 
-Namespace: `SoloVault.Secrets`. Assembly: `SoloVault`.
+Namespace: `SoloDevVault.Secrets`. Assembly: `SoloDevVault`.
 
 ## Types
 
