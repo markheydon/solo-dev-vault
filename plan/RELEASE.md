@@ -6,10 +6,10 @@ Maintainer guide for tag-based GitHub Releases. Policy: [VERSIONING.md](../VERSI
 
 1. Ensure `main` is green on CI.
 2. Merge release changes.
-3. Tag and push: `git tag -s v1.0.0 -m "v1.0.0: Epic E1" && git push origin v1.0.0`
+3. Tag and push: `git tag -s v1.0.1 -m "v1.0.1: Solo Dev Vault rename and install path migration" && git push origin v1.0.1`
 4. Confirm the Release workflow publishes assets and the GitHub Releases page lists them.
 5. Confirm **Deploy documentation site** (`.github/workflows/docs-pages.yml`) succeeded for the **same tag**. The public site is published from release tags only, not from every push to `main`.
-6. Smoke check: open the published docs site (footer shows the tag when the deploy ran on a tag), run `sv --version` after a published install (expect `sv 1.0.0` for the E1 release), and optionally walk through [Evaluate in a Dev Container](../docs/tutorial/evaluate-in-dev-container.md).
+6. Smoke check: open the published docs site (footer shows the tag when the deploy ran on a tag), run `sv --version` after a published install (expect `sv 1.0.1` for the current finished release), and optionally walk through [Evaluate in a Dev Container](../docs/tutorial/evaluate-in-dev-container.md).
 
 ## Published assets
 
@@ -29,8 +29,14 @@ Adopters install with the scripts and steps in [docs/how-to/install-sv.md](../do
 
 ## `v1.0.1` (install paths)
 
-Tag when install support paths, receipts, and migration from `v1.0.0` folders ship on `main` (see [ADR-0005](../adr/adr-0005-install-sv.md) **IMP-004**). Release notes: support directories are `solo-dev-vault` / `SoloDevVault`; repeat install upgrades in place and migrates legacy receipts automatically.
+Shipped after [ADR-0005](../adr/adr-0005-install-sv.md) **IMP-004** merged on `main`: support directories are `solo-dev-vault` / `SoloDevVault`; repeat install upgrades in place and migrates legacy `v1.0.0` receipts automatically.
 
-## After `v1.0.0`
+**Release notes template (GitHub UI):**
 
-Epic **E1** is complete. Use installed `sv` on real projects before starting Epic **E2** slice work. Raise bugs from the field with [`.github/ISSUE_TEMPLATE/bug_report.yml`](../.github/ISSUE_TEMPLATE/bug_report.yml). Planned E2 stories live on [milestone 2](https://github.com/markheydon/solo-dev-vault/milestone/2) (see [ROADMAP.md](../ROADMAP.md)).
+- Repository and documentation URLs use **solo-dev-vault**.
+- Re-run published install steps to upgrade; support files move with automatic migration from `v1.0.0` layouts.
+- No change to `solo-vault.json` or `sv run` semantics.
+
+## After `v1.0.1`
+
+Epic **E1** is complete (`v1.0.0` plus rename patch `v1.0.1`). Use installed `sv` on real projects before starting Epic **E2** slice work. Raise bugs from the field with [`.github/ISSUE_TEMPLATE/bug_report.yml`](../.github/ISSUE_TEMPLATE/bug_report.yml). Planned E2 stories live on [milestone 2](https://github.com/markheydon/solo-dev-vault/milestone/2) (see [ROADMAP.md](../ROADMAP.md)).

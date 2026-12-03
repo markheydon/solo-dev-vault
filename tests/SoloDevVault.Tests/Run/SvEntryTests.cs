@@ -34,10 +34,10 @@ public sealed class SvEntryTests
     [Fact]
     public async Task ExecuteAsync_VersionAlone_WritesIdentityAndReturnsZero()
     {
-        var (exit, output, error, runCalled) = await InvokeAsync(["--version"], "1.0.0+source");
+        var (exit, output, error, runCalled) = await InvokeAsync(["--version"], "1.0.1+source");
 
         Assert.Equal(0, exit);
-        Assert.Equal("sv 1.0.0+source", output);
+        Assert.Equal("sv 1.0.1+source", output);
         Assert.Empty(error);
         Assert.False(runCalled);
     }
@@ -78,7 +78,7 @@ public sealed class SvEntryTests
     [Fact]
     public async Task ExecuteAsync_SourceVersionLine_ContainsNoVaultOrSecretName()
     {
-        var (exit, output, _, _) = await InvokeAsync(["--version"], "1.0.0+source");
+        var (exit, output, _, _) = await InvokeAsync(["--version"], "1.0.1+source");
 
         Assert.Equal(0, exit);
         Assert.DoesNotContain(VaultSentinel, output, StringComparison.Ordinal);
