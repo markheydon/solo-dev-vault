@@ -18,7 +18,7 @@ The executable gains `sv --version`, a bare-invocation hint, and an unknown-comm
 
 **Primary Dependencies**: The existing `SoloDevVault` library and `src/SoloDevVault.Cli`. GitHub Releases on `markheydon/solo-dev-vault` for the finished release and its checksum file. No new NuGet package. Linux steps use `curl` and `sha256sum`, which ship on Ubuntu WSL, the .NET Dev Container image, and GitHub Codespaces. Windows steps use `Invoke-WebRequest` and `Get-FileHash` in Windows PowerShell.
 
-**Storage**: One user-local install per environment. Linux binary `$HOME/.local/bin/sv` and support files under `$HOME/.local/share/solo-vault/`. Windows binary and support files under `%LOCALAPPDATA%\SoloVault\`. A receipt file records that this product owns that binary. No repository files, no vault, no secret store.
+**Storage**: One user-local install per environment. Linux binary `$HOME/.local/bin/sv` and support files under `$HOME/.local/share/solo-dev-vault/`. Windows binary and support files under `%LOCALAPPDATA%\SoloDevVault\`. A receipt file records that this product owns that binary. No repository files, no vault, no secret store. Install migrates legacy `solo-vault` / `SoloVault` state from the `v1.0.0` paths per [contracts/install.md](contracts/install.md) **Legacy migration**.
 
 **Testing**: xUnit v3 with Microsoft.Testing.Platform and built-in `Assert`. Entry-point tests call a library type and do not sign in to Azure. Bash install and removal tests use a local fixture directory and do not contact GitHub or Key Vault. The PowerShell scripts implement the same contract; the default suite does not require a Windows runner.
 
@@ -119,7 +119,7 @@ No constitution violations require justification.
 - Publish properties (`PublishSingleFile`, `SelfContained`, `IncludeNativeLibrariesForSelfExtract`, `InformationalVersion`) belong on the release workflow command, not on everyday `dotnet build`.
 - The install commit point is an atomic rename of a checksum-verified file onto the destination. Until that rename, the previous `sv` stays in place. A checksum failure deletes only the temporary file.
 - The removal commit point is an atomic rename of the installed binary aside, then delete of that renamed file. Do not truncate the destination in place. Do not edit PATH before that rename. Do not delete a path that the receipt does not own.
-- Do not append to shell startup files. Linux uses `$HOME/.local/bin`, which a new terminal on the supported Linux environments already searches. Windows prepends `%LOCALAPPDATA%\SoloVault` to the user `Path` environment variable.
+- Do not append to shell startup files. Linux uses `$HOME/.local/bin`, which a new terminal on the supported Linux environments already searches. Windows prepends `%LOCALAPPDATA%\SoloDevVault` to the user `Path` environment variable.
 - Fixture environment variables in the scripts are for tests. The published steps do not set them and do not mention them.
 - Do not add a NuGet package, a `dotnet tool` manifest, winget, or a Dev Container feature that installs `sv`.
 - Out of scope: per-repository auto-install, Codespaces prebuilds, macOS, 32-bit, installing the .NET SDK, Azure CLI, or git, and any change to secret-read or child-process rules.

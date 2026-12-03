@@ -40,12 +40,29 @@ Each message is one line. None of them include a secret value, a token, a vault 
 
 A failure leaves the previous destination bytes in place when they existed. It does not write a receipt for the failed candidate.
 
+## Legacy migration
+
+Run after the runtime identifier and home directory are known, and before the PATH and receipt checks in **Install order** steps 2 through 5. Use no network.
+
+| Environment | Legacy support directory | Legacy receipt `product` | Legacy fixed binary |
+| --- | --- | --- | --- |
+| Linux | `$HOME/.local/share/solo-vault/` | `solo-vault` | `$HOME/.local/bin/sv` |
+| Windows | `%LOCALAPPDATA%\SoloVault\` | `solo-vault` | `%LOCALAPPDATA%\SoloVault\sv.exe` |
+
+When the new support directory has no valid receipt and the legacy row above matches:
+
+- **Linux**: If the Linux fixed binary exists and the legacy receipt’s `binary=` equals that path, write the new receipt under `solo-dev-vault`, copy the current uninstall script there, and delete legacy support files only. Do not remove the binary.
+- **Windows**: If the legacy receipt’s `binary=` equals the legacy fixed binary, follow the published removal order for that legacy tree only (rename-delete `sv.exe`, remove the legacy directory from the user `Path`, delete the legacy receipt and copied uninstall), then continue install into `SoloDevVault`.
+
+Skip migration when the new receipt already has `product=solo-dev-vault`. Copied uninstall scripts under legacy folders from `v1.0.0` keep recognising `product=solo-vault` until the developer removes them or repeats install.
+
 ## Install order
 
 1. Resolve the runtime identifier from the machine, or from `SV_INSTALL_RID` in fixture mode.
+1a. Run [Legacy migration](#legacy-migration) when it applies.
 2. On Linux, if `$HOME/.local/bin` is not on `PATH`, print `sv cannot be started by name.` and stop.
-3. On Windows, read the user and system `Path` as a new process would see them after prepending `%LOCALAPPDATA%\SoloVault`.
-4. If the fixed destination exists and `install-receipt.txt` is missing or its `product` is not `solo-vault`, print `The name sv is already taken.` and stop.
+3. On Windows, read the user and system `Path` as a new process would see them after prepending `%LOCALAPPDATA%\SoloDevVault`.
+4. If the fixed destination exists and `install-receipt.txt` is missing or its `product` is not `solo-dev-vault`, print `The name sv is already taken.` and stop.
 5. If some other `sv` would still be the one a new terminal starts, print `The name sv is already taken.` and stop.
 6. Obtain `SHA256SUMS` and the asset: download from GitHub when neither fixture nor source mode applies; read from `SV_INSTALL_FIXTURE` in fixture mode; build from the source repository in source mode, then read from the temporary fixture directory. Copy the asset to a temporary file in the destination directory. The temporary name is not `sv` or `sv.exe`.
 7. Verify the digest. On failure, delete the temporary file and print the checksum sentence.

@@ -51,12 +51,23 @@ linux_binary_path() {
 }
 
 linux_support_dir() {
+  echo "$(home_dir)/.local/share/solo-dev-vault"
+}
+
+linux_legacy_support_dir() {
   echo "$(home_dir)/.local/share/solo-vault"
 }
 
 linux_receipt_path() {
   echo "$(linux_support_dir)/install-receipt.txt"
 }
+
+linux_legacy_receipt_path() {
+  echo "$(linux_legacy_support_dir)/install-receipt.txt"
+}
+
+PRODUCT_LINE="product=solo-dev-vault"
+LEGACY_PRODUCT_LINE="product=solo-vault"
 
 path_contains_dir() {
   local dir="$1"
@@ -93,11 +104,59 @@ read_receipt_product() {
   fi
   local line
   while IFS= read -r line || [[ -n "$line" ]]; do
-    if [[ "$line" == product=solo-vault ]]; then
+    if [[ "$line" == "$PRODUCT_LINE" ]]; then
       return 0
     fi
   done < "$receipt"
   return 1
+}
+
+read_legacy_receipt_product() {
+  local receipt="$1"
+  if [[ ! -f "$receipt" ]]; then
+    return 1
+  fi
+  local line
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    if [[ "$line" == "$LEGACY_PRODUCT_LINE" ]]; then
+      return 0
+    fi
+  done < "$receipt"
+  return 1
+}
+
+migrate_legacy_linux_if_needed() {
+  local dest="$1"
+  local receipt="$2"
+  local legacy_receipt legacy_binary support_dir legacy_support
+
+  if read_receipt_product "$receipt"; then
+    return 0
+  fi
+
+  if [[ ! -f "$dest" ]]; then
+    return 0
+  fi
+
+  legacy_receipt="$(linux_legacy_receipt_path)"
+  if ! read_legacy_receipt_product "$legacy_receipt"; then
+    return 0
+  fi
+
+  legacy_binary="$(read_receipt_binary "$legacy_receipt" || true)"
+  if [[ "$legacy_binary" != "$dest" ]]; then
+    return 0
+  fi
+
+  support_dir="$(linux_support_dir)"
+  legacy_support="$(linux_legacy_support_dir)"
+  mkdir -p "$support_dir"
+  write_receipt "$receipt" "$dest"
+  cp "$SCRIPT_DIR/uninstall-sv.sh" "$support_dir/uninstall-sv.sh"
+  chmod +x "$support_dir/uninstall-sv.sh"
+  rm -f "$legacy_receipt"
+  rm -f "$legacy_support/uninstall-sv.sh"
+  rmdir "$legacy_support" 2>/dev/null || true
 }
 
 read_receipt_binary() {
@@ -164,7 +223,7 @@ write_receipt() {
   local binary="$2"
   mkdir -p "$(dirname "$receipt")"
   {
-    echo "product=solo-vault"
+    echo "$PRODUCT_LINE"
     echo "binary=$binary"
   } > "$receipt"
 }
@@ -311,6 +370,8 @@ main() {
   dest="$(linux_binary_path)"
   support_dir="$(linux_support_dir)"
   receipt="$(linux_receipt_path)"
+
+  migrate_legacy_linux_if_needed "$dest" "$receipt"
 
   local bin_dir
   bin_dir="$(dirname "$dest")"

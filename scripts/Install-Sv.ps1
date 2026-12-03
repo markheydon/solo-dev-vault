@@ -40,7 +40,19 @@ function Get-HomeDirectory {
 }
 
 function Get-SupportDirectory {
+    Join-Path (Get-HomeDirectory) 'AppData\Local\SoloDevVault'
+}
+
+function Get-LegacySupportDirectory {
     Join-Path (Get-HomeDirectory) 'AppData\Local\SoloVault'
+}
+
+function Get-LegacyBinaryPath {
+    Join-Path (Get-LegacySupportDirectory) 'sv.exe'
+}
+
+function Get-LegacyReceiptPath {
+    Join-Path (Get-LegacySupportDirectory) 'install-receipt.txt'
 }
 
 function Get-BinaryPath {
@@ -120,6 +132,15 @@ function Read-ReceiptProduct {
     param([string]$ReceiptPath)
     if (-not (Test-Path $ReceiptPath)) { return $false }
     foreach ($line in Get-Content $ReceiptPath) {
+        if ($line -eq 'product=solo-dev-vault') { return $true }
+    }
+    return $false
+}
+
+function Read-LegacyReceiptProduct {
+    param([string]$ReceiptPath)
+    if (-not (Test-Path $ReceiptPath)) { return $false }
+    foreach ($line in Get-Content $ReceiptPath) {
         if ($line -eq 'product=solo-vault') { return $true }
     }
     return $false
@@ -138,9 +159,53 @@ function Write-Receipt {
     $dir = Split-Path -Parent $ReceiptPath
     if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
     @(
-        'product=solo-vault'
+        'product=solo-dev-vault'
         "binary=$Binary"
     ) | Set-Content -Path $ReceiptPath -Encoding UTF8
+}
+
+function Remove-LegacySupportFromUserPath {
+    param([string]$LegacySupport)
+
+    $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+    if ($userPath -like "*$LegacySupport*") {
+        $parts = $userPath -split ';' | Where-Object { $_ -and $_ -ne $LegacySupport }
+        [Environment]::SetEnvironmentVariable('Path', ($parts -join ';'), 'User')
+    }
+}
+
+function Remove-LegacyWindowsInstallIfNeeded {
+    param(
+        [string]$ReceiptPath
+    )
+
+    if (Read-ReceiptProduct $ReceiptPath) {
+        return
+    }
+
+    $legacyReceipt = Get-LegacyReceiptPath
+    if (-not (Read-LegacyReceiptProduct $legacyReceipt)) {
+        return
+    }
+
+    $legacyDest = Get-LegacyBinaryPath
+    $legacyBinary = Read-ReceiptBinary $legacyReceipt
+    if ($legacyBinary -ne $legacyDest) {
+        return
+    }
+
+    if (Test-Path $legacyDest) {
+        $removing = "$legacyDest.removing"
+        if (Test-Path $removing) { Remove-Item -Force $removing }
+        Move-Item -Force $legacyDest $removing
+        Remove-Item -Force $removing
+    }
+
+    Remove-LegacySupportFromUserPath (Get-LegacySupportDirectory)
+
+    $legacySupport = Get-LegacySupportDirectory
+    $copiedUninstall = Join-Path $legacySupport 'Uninstall-Sv.ps1'
+    Remove-Item -Force -ErrorAction SilentlyContinue $legacyReceipt, $copiedUninstall
 }
 
 function Test-Checksum {
@@ -274,6 +339,8 @@ function Main {
     $support = Get-SupportDirectory
     $receipt = Get-ReceiptPath
     $fixtureDir = $env:SV_INSTALL_FIXTURE
+
+    Remove-LegacyWindowsInstallIfNeeded $receipt
 
     $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
     $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')

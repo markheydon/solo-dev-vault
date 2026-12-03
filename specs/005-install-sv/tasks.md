@@ -226,4 +226,4 @@ Task: T027 Removal documentation
 - Do not add NuGet packages, `dotnet tool`, winget, or Dev Container features that install `sv` ([plan.md](plan.md)).
 - PowerShell scripts implement the same contract as bash; default CI does not execute them ([research.md](research.md)).
 - Public messages and docs: UK English; no em dash ([plan.md](plan.md) constraints).
-- Receipt fields: only `product=solo-vault` and `binary=<absolute path>` per `data-model.md` **Install receipt**.
+- Receipt fields: only `product=solo-dev-vault` and `binary=<absolute path>` per `data-model.md` **Install receipt**.

@@ -52,5 +52,6 @@ ADR-0004 placed orchestration in `RunCommand` and used one unknown sentence for 
 ## Implementation Notes
 
 - **IMP-001**: Executable dispatch for `--version`, bare invocation, and unknown commands is this ADR; `sv run` dispatch remains ADR-0004.
-- **IMP-002**: Receipt files contain only `product=solo-vault` and `binary=<absolute path>`; identity comparisons run the installed binary with `--version`.
+- **IMP-002**: Receipt files contain only `product=solo-dev-vault` and `binary=<absolute path>`; identity comparisons run the installed binary with `--version`.
 - **IMP-003**: `1.0.0+source` is for unreleased `dotnet run` binaries. `0.0.1` from install source mode is a finished identity for contributor PATH installs only; GitHub release assets use the tag version.
+- **IMP-004**: Support directories are `solo-dev-vault` (Linux) and `SoloDevVault` (Windows). Install scripts migrate one-time from `solo-vault` / `SoloVault` receipts shipped with `v1.0.0` before PATH and receipt checks; new uninstall copies recognise `product=solo-dev-vault` only.

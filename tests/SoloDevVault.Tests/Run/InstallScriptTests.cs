@@ -8,6 +8,10 @@ public sealed class InstallScriptTests
 {
     private const string VaultSentinel = "mark-dev-secrets";
     private const string SecretSentinel = "freeagent-sandbox-client-secret";
+    private const string LegacySupportSegment = "solo-vault";
+    private const string SupportSegment = "solo-dev-vault";
+    private const string ProductLine = "product=solo-dev-vault";
+    private const string LegacyProductLine = "product=solo-vault";
 
     private static readonly CancellationToken CancellationToken = TestContext.Current.CancellationToken;
 
@@ -90,11 +94,11 @@ public sealed class InstallScriptTests
         Assert.Equal(0, exit);
         Assert.Equal("Installed sv 0.0.1. Open a new terminal to start sv.", stdout.Trim());
         var svPath = Path.Combine(home, ".local", "bin", "sv");
-        var receipt = Path.Combine(home, ".local", "share", "solo-vault", "install-receipt.txt");
+        var receipt = SupportReceiptPath(home);
         Assert.True(File.Exists(svPath));
         Assert.True(File.Exists(receipt));
-        Assert.Contains("product=solo-vault", await File.ReadAllTextAsync(receipt, CancellationToken));
-        Assert.True(File.Exists(Path.Combine(home, ".local", "share", "solo-vault", "uninstall-sv.sh")));
+        Assert.Contains(ProductLine, await File.ReadAllTextAsync(receipt, CancellationToken));
+        Assert.True(File.Exists(SupportUninstallPath(home)));
         var version = await RunSvVersionAsync(svPath);
         Assert.Equal("sv 0.0.1", version);
     }
@@ -112,11 +116,50 @@ public sealed class InstallScriptTests
         Assert.Equal(0, exit);
         Assert.Equal("Installed sv 1.0.0. Open a new terminal to start sv.", stdout.Trim());
         var svPath = Path.Combine(home, ".local", "bin", "sv");
-        var receipt = Path.Combine(home, ".local", "share", "solo-vault", "install-receipt.txt");
+        var receipt = SupportReceiptPath(home);
         Assert.True(File.Exists(svPath));
         Assert.True(File.Exists(receipt));
-        Assert.Contains("product=solo-vault", await File.ReadAllTextAsync(receipt, CancellationToken));
-        Assert.True(File.Exists(Path.Combine(home, ".local", "share", "solo-vault", "uninstall-sv.sh")));
+        Assert.Contains(ProductLine, await File.ReadAllTextAsync(receipt, CancellationToken));
+        Assert.True(File.Exists(SupportUninstallPath(home)));
+    }
+
+    [Fact]
+    public async Task Install_FreshUsesNewSupportPaths()
+    {
+        Assert.SkipUnless(BashPath is not null, "bash is required for install script fixtures.");
+
+        var home = CreateTempHome();
+        var fixture = CreateFixture("1.0.0", "linux-x64");
+        await RunInstallAsync(home, fixture, rid: "linux-x64");
+
+        Assert.False(Directory.Exists(LegacySupportPath(home)));
+        Assert.True(Directory.Exists(SupportPath(home)));
+    }
+
+    [Fact]
+    public async Task Install_LegacyReceipt_MigratesAndUpgrades()
+    {
+        Assert.SkipUnless(BashPath is not null, "bash is required for install script fixtures.");
+
+        var home = CreateTempHome();
+        var svPath = Path.Combine(home, ".local", "bin", "sv");
+        var legacySupport = LegacySupportPath(home);
+        Directory.CreateDirectory(legacySupport);
+        await WriteFakeSvAsync(Path.GetDirectoryName(svPath)!, "1.0.0");
+        await File.WriteAllTextAsync(
+            Path.Combine(legacySupport, "install-receipt.txt"),
+            $"{LegacyProductLine}{Environment.NewLine}binary={svPath}{Environment.NewLine}",
+            CancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(legacySupport, "uninstall-sv.sh"), "#!/bin/sh\n", CancellationToken);
+
+        var upgrade = CreateFixture("1.0.1", "linux-x64");
+        var (exit, stdout, _) = await RunInstallAsync(home, upgrade, rid: "linux-x64");
+
+        Assert.Equal(0, exit);
+        Assert.StartsWith("Installed sv 1.0.1", stdout.Trim(), StringComparison.Ordinal);
+        Assert.False(Directory.Exists(legacySupport));
+        Assert.Contains(ProductLine, await File.ReadAllTextAsync(SupportReceiptPath(home), CancellationToken));
+        Assert.Equal("sv 1.0.1", (await RunSvVersionAsync(svPath)).Trim());
     }
 
     [Theory]
@@ -250,11 +293,11 @@ public sealed class InstallScriptTests
         var home = CreateTempHome();
         var svPath = Path.Combine(home, ".local", "bin", "sv");
         await WriteFakeSvAsync(Path.GetDirectoryName(svPath)!, "1.0.0-preview.1");
-        var support = Path.Combine(home, ".local", "share", "solo-vault");
+        var support = LegacySupportPath(home);
         Directory.CreateDirectory(support);
         await File.WriteAllTextAsync(
             Path.Combine(support, "install-receipt.txt"),
-            $"product=solo-vault{Environment.NewLine}binary={svPath}{Environment.NewLine}",
+            $"{LegacyProductLine}{Environment.NewLine}binary={svPath}{Environment.NewLine}",
             CancellationToken);
 
         var finished = CreateFixture("1.0.0", "linux-x64");
@@ -275,7 +318,7 @@ public sealed class InstallScriptTests
         var fixture = CreateFixture("1.0.0", "linux-x64");
         await RunInstallAsync(home, fixture, rid: "linux-x64");
         var svPath = Path.Combine(home, ".local", "bin", "sv");
-        var uninstall = Path.Combine(home, ".local", "share", "solo-vault", "uninstall-sv.sh");
+        var uninstall = SupportUninstallPath(home);
 
         var (exit1, stdout1, _) = await RunBashAsync(uninstall, home, path: null);
         Assert.Equal(0, exit1);
@@ -299,7 +342,7 @@ public sealed class InstallScriptTests
 
         var fixture = CreateFixture("1.0.0", "linux-x64");
         await RunInstallAsync(home, fixture, rid: "linux-x64");
-        var uninstall = Path.Combine(home, ".local", "share", "solo-vault", "uninstall-sv.sh");
+        var uninstall = SupportUninstallPath(home);
         await RunBashAsync(uninstall, home, path: null);
 
         Assert.True(File.Exists(Path.Combine(siblingDir, "sv")));
@@ -314,7 +357,7 @@ public sealed class InstallScriptTests
         var fixture = CreateFixture("1.0.0", "linux-x64");
         await RunInstallAsync(home, fixture, rid: "linux-x64");
         var svPath = Path.Combine(home, ".local", "bin", "sv");
-        var uninstall = Path.Combine(home, ".local", "share", "solo-vault", "uninstall-sv.sh");
+        var uninstall = SupportUninstallPath(home);
 
         await RunBashAsync(
             uninstall,
@@ -352,6 +395,18 @@ public sealed class InstallScriptTests
         Assert.Single(appFiles);
         Assert.Equal("solo-vault.json", appFiles[0]);
     }
+
+    private static string SupportPath(string home) =>
+        Path.Combine(home, ".local", "share", SupportSegment);
+
+    private static string LegacySupportPath(string home) =>
+        Path.Combine(home, ".local", "share", LegacySupportSegment);
+
+    private static string SupportReceiptPath(string home) =>
+        Path.Combine(SupportPath(home), "install-receipt.txt");
+
+    private static string SupportUninstallPath(string home) =>
+        Path.Combine(SupportPath(home), "uninstall-sv.sh");
 
     private static string CreateTempHome()
     {

@@ -10,7 +10,7 @@ function Get-HomeDirectory {
 }
 
 function Get-SupportDirectory {
-    Join-Path (Get-HomeDirectory) 'AppData\Local\SoloVault'
+    Join-Path (Get-HomeDirectory) 'AppData\Local\SoloDevVault'
 }
 
 function Get-BinaryPath {
@@ -25,7 +25,7 @@ function Read-ReceiptProduct {
     param([string]$ReceiptPath)
     if (-not (Test-Path $ReceiptPath)) { return $false }
     foreach ($line in Get-Content $ReceiptPath) {
-        if ($line -eq 'product=solo-vault') { return $true }
+        if ($line -eq 'product=solo-dev-vault') { return $true }
     }
     return $false
 }

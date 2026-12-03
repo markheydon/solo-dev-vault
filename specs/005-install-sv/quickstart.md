@@ -28,7 +28,7 @@ The new tests must pass with no network to Key Vault and no network to GitHub. T
 4. A first word `run` calls the run delegate with the original words and returns that delegate’s code. The entry writes nothing of its own.
 5. A local informational version of `1.0.0+source` is what `sv --version` prints for an unreleased build. The line does not contain a vault name or a secret name.
 6. On Linux, when `$HOME/.local/bin` is not on `PATH`, the bash install script prints `sv cannot be started by name.`, returns 1, and does not download or create `sv`.
-7. With `SV_INSTALL_FIXTURE` pointing at a directory that holds a fake `sv-linux-x64` (or the identifier under test) and a matching `SHA256SUMS`, the bash install script places `sv` under the fixture home, writes a receipt whose product is `solo-vault`, copies the uninstall script, and prints the installed sentence. It does not need `dotnet`, `az`, or `git` on `PATH`.
+7. With `SV_INSTALL_FIXTURE` pointing at a directory that holds a fake `sv-linux-x64` (or the identifier under test) and a matching `SHA256SUMS`, the bash install script places `sv` under the fixture home, writes a receipt whose product is `solo-dev-vault`, copies the uninstall script, and prints the installed sentence. It does not need `dotnet`, `az`, or `git` on `PATH`.
 8. A digest mismatch and a missing checksum line each print `The release cannot be obtained. The checksum check failed.`, return 1, and leave an existing good `sv` byte-for-byte.
 9. A missing asset prints `The release cannot be obtained.`, returns 1, and does not create `sv`.
 10. A destination file with no receipt prints `The name sv is already taken.`, returns 1, and leaves that file.
@@ -40,7 +40,7 @@ The new tests must pass with no network to Key Vault and no network to GitHub. T
 16. Unknown bash install arguments, including `--help`, print `This install script does not accept that option.` and return 1.
 17. Bash install with an invalid `--source` path prints `The source path is not valid.` and returns 1.
 18. Bash install with `--source` and `SV_INSTALL_FIXTURE` set prints `The source and fixture options cannot be used together.` and returns 1.
-19. When `dotnet` is on `PATH`, bash install with `--source` pointing at this repository root builds and places `sv` with identity `0.0.1`, writes a receipt whose product is `solo-vault`, copies the uninstall script, and prints the installed sentence. It does not contact GitHub. Skip when `dotnet` is absent.
+19. When `dotnet` is on `PATH`, bash install with `--source` pointing at this repository root builds and places `sv` with identity `0.0.1`, writes a receipt whose product is `solo-dev-vault`, copies the uninstall script, and prints the installed sentence. It does not contact GitHub. Skip when `dotnet` is absent.
 
 Existing `RunCommand` tests stay. A bare `RunCommand` invocation can still print `The command is sv run.` That sentence is not the executable’s bare-invocation line.
 
