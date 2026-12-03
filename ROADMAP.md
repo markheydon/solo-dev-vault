@@ -28,7 +28,7 @@ The first delivery is **Epic E1** (`sv run`): clone a repo, sign in to Azure, an
 | E1 | `sv run` (MVP) | Prove clone → `az login` → `sv run <cmd>` with secrets only in the child process | - | done | [specs/sv-run-mvp/roadmap.md](specs/sv-run-mvp/roadmap.md) |
 | E2 | CLI operations | Secondary commands (`doctor`, `set`, `list`, `init`, profiles, vault discovery, then lower-priority `get`, `sync`, `env`) after the MVP foundation exists | E1 (at minimum slice R2; several slices also need R1 and/or R4) | planned | [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md) |
 
-On GitHub, pull requests for epic work use milestone [**E2: CLI operations**](https://github.com/markheydon/solo-dev-vault/milestone/2) (see [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md)). Epic **E1** was delivered in release **`v1.0.0`**; its milestone is [closed](https://github.com/markheydon/solo-dev-vault/milestone/1).
+On GitHub, pull requests for epic work use milestone [**E2: CLI operations**](https://github.com/markheydon/solo-dev-vault/milestone/2) (see [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md)). Epic **E1** was delivered in releases **`v1.0.0`** and rename patch **`v1.0.1`**; its milestone is [closed](https://github.com/markheydon/solo-dev-vault/milestone/1).
 
 Epic **E2** backlog is tracked on milestone 2 (issues [#8](https://github.com/markheydon/solo-dev-vault/issues/8)–[#16](https://github.com/markheydon/solo-dev-vault/issues/16), slices **R6**–**R14**). Suggested specify order is in [specs/cli-operations/roadmap.md](specs/cli-operations/roadmap.md). After **`v1.0.0`**, active product work pauses for **dogfooding** on real repositories; file field bugs with the bug report template. Pick an E2 issue when resuming delivery (Spec Kit specify, then implement).
 
@@ -69,3 +69,4 @@ Do not open new slices for the following without an explicit scope change:
 | 2026-12-02 | Epic E1 done; slice R5 install `sv` (first finished release `v0.1.0`, draft docs) |
 | 2026-12-02 | Epic E1 shipped as GitHub Release `v1.0.0` |
 | 2026-12-02 | E1 milestone closed; E2 slices R6–R14 tracked as GitHub issues #8–#16; dogfooding-first |
+| 2026-12-03 | Patch release `v1.0.1` (repo rename and install path migration) |

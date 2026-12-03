@@ -1,7 +1,7 @@
 # Versioning policy
 
 **Project:** Solo Dev Vault  
-**Last updated:** 2026-12-02
+**Last updated:** 2026-12-03
 
 ---
 
@@ -26,3 +26,4 @@ See [plan/RELEASE.md](plan/RELEASE.md). This repository creates **GitHub Release
 | 2026-12-01 | Solo Dev Vault versioning notes | Initial product statement |
 | 2026-12-02 | First release `v0.1.0` vs product v1.0 wording | Pre-first-release documentation review |
 | 2026-12-02 | First published tag is `v1.0.0` (Epic E1) | Align semver with product v1.0 at first release |
+| 2026-12-03 | Patch release `v1.0.1` | GitHub repo rename to `solo-dev-vault` and install support path migration (ADR-0005 IMP-004) |
