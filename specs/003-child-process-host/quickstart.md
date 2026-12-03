@@ -14,7 +14,7 @@ Validation for the host in [contracts/library.md](contracts/library.md). The def
 Run the suite:
 
 ```bash
-dotnet test SoloVault.slnx -c Release
+dotnet test SoloDevVault.slnx -c Release
 ```
 
 The child-host tests must pass with no network. They cover:

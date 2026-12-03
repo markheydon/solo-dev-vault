@@ -50,4 +50,4 @@ Two environment variable names that differ only by ASCII letter case are rejecte
 - It does not contain secret values.
 - It does not prove the vault or the secret names exist.
 - It does not name a cloud, a subscription, or a second vault.
-- Applications do not read it at runtime. Solo Vault does.
+- Applications do not read it at runtime. Solo Dev Vault does.

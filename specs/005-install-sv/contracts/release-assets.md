@@ -1,6 +1,6 @@
 # Contract: Release assets
 
-Files attached to a GitHub Release of `markheydon/solo-vault`. The install script consumes them as [install.md](install.md) describes.
+Files attached to a GitHub Release of `markheydon/solo-dev-vault`. The install script consumes them as [install.md](install.md) describes.
 
 ## When a release is built
 
@@ -21,7 +21,7 @@ If the release for that tag already exists, the workflow does not create a secon
 From `ubuntu-latest`, for each of `linux-x64`, `linux-arm64`, `win-x64`, and `win-arm64`:
 
 ```text
-dotnet publish src/SoloVault.Cli/SoloVault.Cli.csproj -c Release -r <rid> --self-contained true
+dotnet publish src/SoloDevVault.Cli/SoloDevVault.Cli.csproj -c Release -r <rid> --self-contained true
 ```
 
 MSBuild properties on that command, not in the project file used by ordinary builds:
@@ -60,8 +60,8 @@ The digest is SHA-256 of the asset bytes. The workflow generates the file with `
 When fixture mode is off:
 
 ```text
-https://github.com/markheydon/solo-vault/releases/latest/download/SHA256SUMS
-https://github.com/markheydon/solo-vault/releases/latest/download/<asset name>
+https://github.com/markheydon/solo-dev-vault/releases/latest/download/SHA256SUMS
+https://github.com/markheydon/solo-dev-vault/releases/latest/download/<asset name>
 ```
 
 A failure to retrieve either URL is a release that cannot be obtained. The script does not try a prerelease URL.

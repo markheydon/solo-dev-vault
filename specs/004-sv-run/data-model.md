@@ -46,7 +46,7 @@ Present only when `ChildProcessHost` returns `Exited`.
 
 | Field | Type | Rules |
 | --- | --- | --- |
-| Exit status | int | The status the machine reports, including 0 and 1. This is the process exit code. Solo Vault writes nothing of its own. |
+| Exit status | int | The status the machine reports, including 0 and 1. This is the process exit code. Solo Dev Vault writes nothing of its own. |
 
 ## Command failure
 

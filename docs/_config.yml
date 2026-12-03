@@ -1,9 +1,9 @@
-title: Solo Vault
+title: Solo Dev Vault
 description: Developer secrets workflow around Azure Key Vault and Microsoft Entra ID
 theme: just-the-docs
 
 url: https://markheydon.me.uk
-baseurl: /solo-vault
+baseurl: /solo-dev-vault
 
 permalink: pretty
 
@@ -24,9 +24,9 @@ heading_anchors: true
 
 aux_links:
   GitHub:
-    - "https://github.com/markheydon/solo-vault"
+    - "https://github.com/markheydon/solo-dev-vault"
 
-footer_content: "Copyright &copy; Mark Heydon. Distributed under the <a href=\"https://github.com/markheydon/solo-vault/blob/main/LICENSE\">MIT licence</a>."
+footer_content: "Copyright &copy; Mark Heydon. Distributed under the <a href=\"https://github.com/markheydon/solo-dev-vault/blob/main/LICENSE\">MIT licence</a>."
 
 plugins:
   - jekyll-relative-links

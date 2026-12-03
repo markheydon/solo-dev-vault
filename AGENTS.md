@@ -32,7 +32,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 | --- | --- |
 | Project skills | [`.agents/skills/`](.agents/skills/) (authored in git) |
 | .NET plugin bundles (primary) | `dotnet`, `dotnet-test`, `dotnet-data`, `dotnet-nuget` |
-| Optional plugin bundles | `dotnet-blazor`, `aspire-skills/aspire` (enabled in [`.cursor/settings.json`](.cursor/settings.json) for Dev Container tooling; not Solo Vault product architecture) |
+| Optional plugin bundles | `dotnet-blazor`, `aspire-skills/aspire` (enabled in [`.cursor/settings.json`](.cursor/settings.json) for Dev Container tooling; not Solo Dev Vault product architecture) |
 | Spec Kit | `.cursor/skills/speckit-*` |
 | `dotnet-inspect` companion | Vendored [`.agents/skills/dotnet-inspect/`](.agents/skills/dotnet-inspect/) ([richlander/dotnet-inspect](https://github.com/richlander/dotnet-inspect)); separate from the Microsoft plugin bundles |
 
@@ -118,9 +118,9 @@ Before opening a PR:
 
 ```bash
 bash scripts/verify-no-em-dash.sh
-dotnet format SoloVault.slnx --verify-no-changes
-dotnet build SoloVault.slnx -c Release -warnaserror
-dotnet test SoloVault.slnx -c Release --no-build
+dotnet format SoloDevVault.slnx --verify-no-changes
+dotnet build SoloDevVault.slnx -c Release -warnaserror
+dotnet test SoloDevVault.slnx -c Release --no-build
 ```
 
 Title shape: `[Type] Imperative summary (#NNN)` with labels from [plan/LABEL_STRATEGY.md](plan/LABEL_STRATEGY.md).
@@ -129,7 +129,7 @@ All agent-authored pull requests require human review before merge.
 
 ## Repository note
 
-This is the **Solo Vault product repository**.
+This is the **Solo Dev Vault product repository**.
 
 The Dev Container includes **Azure CLI** for `az login`. **Spec Kit** and `specs/` support epic specify work.
 

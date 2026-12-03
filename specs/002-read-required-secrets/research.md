@@ -8,7 +8,7 @@ Evidence used on 2026-12-02: `dotnet-inspect` on `Azure.Identity` 1.21.0 and `Az
 
 **Decision:** Use `Azure.Identity.AzureCliCredential` (package `Azure.Identity` 1.21.0, which type-forwards the credential types into `Azure.Core` 1.53.0). Do not use `DefaultAzureCredential`. Do not construct `EnvironmentCredential`, `ManagedIdentityCredential`, `WorkloadIdentityCredential`, `ClientSecretCredential`, or `InteractiveBrowserCredential`.
 
-**Rationale:** Constitution II and FR-004 require the developer's Microsoft Entra sign-in and forbid a Solo Vault client secret. FR-006 says a hosted application identity must not satisfy the read, and a missing local sign-in must fail as not signed in. `DefaultAzureCredential` tries `EnvironmentCredential`, `WorkloadIdentityCredential`, and `ManagedIdentityCredential` before `AzureCliCredential` ([DefaultAzureCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.defaultazurecredential)). That order would read secrets with a hosted identity or with `AZURE_CLIENT_SECRET` when `az login` is absent. `AzureCliCredential` uses only the identity from `az login`, which is the sign-in named in `GOALS.md`, the Dev Container, and roadmap R2. The SDK starts the Azure CLI to obtain a token. This slice does not parse `az` output for the secret value.
+**Rationale:** Constitution II and FR-004 require the developer's Microsoft Entra sign-in and forbid a Solo Dev Vault client secret. FR-006 says a hosted application identity must not satisfy the read, and a missing local sign-in must fail as not signed in. `DefaultAzureCredential` tries `EnvironmentCredential`, `WorkloadIdentityCredential`, and `ManagedIdentityCredential` before `AzureCliCredential` ([DefaultAzureCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.defaultazurecredential)). That order would read secrets with a hosted identity or with `AZURE_CLIENT_SECRET` when `az login` is absent. `AzureCliCredential` uses only the identity from `az login`, which is the sign-in named in `GOALS.md`, the Dev Container, and roadmap R2. The SDK starts the Azure CLI to obtain a token. This slice does not parse `az` output for the secret value.
 
 A failed token request surfaces as `CredentialUnavailableException` or `AuthenticationFailedException`. Both mean not signed in. Their `Message` text is discarded.
 
@@ -37,12 +37,12 @@ The vault URI is `https://{vaultName}{suffix}/`. The token scope is `https://{su
 
 If the Azure CLI cannot be started, or the suffix is missing or not in the table, fail as not signed in when the CLI itself did not run, and as "secret could not be read" when the CLI ran but the suffix is not in the table. Do not copy CLI stderr or the rejected suffix into the message.
 
-**Rationale:** The spec says the vault is the short name, and the cloud is the one the developer is already using. It also says sovereign-cloud selection is not a separate Solo Vault setting. The Azure CLI cloud list is that existing choice. `AzureCliCredential` does not expose the suffix, so a separate `az cloud show` is required. The allowlist stops a surprising CLI string from becoming a host name.
+**Rationale:** The spec says the vault is the short name, and the cloud is the one the developer is already using. It also says sovereign-cloud selection is not a separate Solo Dev Vault setting. The Azure CLI cloud list is that existing choice. `AzureCliCredential` does not expose the suffix, so a separate `az cloud show` is required. The allowlist stops a surprising CLI string from becoming a host name.
 
 **Alternatives considered:**
 
 - Always use `https://{vaultName}.vault.azure.net/`. Rejected. A developer already using Azure Government or Azure China would be sent to the public cloud.
-- A Solo Vault configuration key for the cloud. Rejected. The spec forbids a separate setting.
+- A Solo Dev Vault configuration key for the cloud. Rejected. The spec forbids a separate setting.
 
 ## Secret read
 
@@ -84,13 +84,13 @@ User cancellation (`OperationCanceledException` while the caller's `Cancellation
 
 ## Library shape
 
-**Decision:** Add the public types under `SoloVault.Secrets` in the existing `src/SoloVault` project. `RequiredSecretReader.ReadAsync` returns a `SecretReadOutcome` and does not throw for a rejected name or a failed read. Name checks call the existing internal `ManifestNameValidator`. An internal gateway interface is the Azure boundary. The test project receives `InternalsVisibleTo` so tests can pass an NSubstitute gateway. `CurrentSecretValue.ToString` returns a fixed label and does not include the value.
+**Decision:** Add the public types under `SoloDevVault.Secrets` in the existing `src/SoloDevVault` project. `RequiredSecretReader.ReadAsync` returns a `SecretReadOutcome` and does not throw for a rejected name or a failed read. Name checks call the existing internal `ManifestNameValidator`. An internal gateway interface is the Azure boundary. The test project receives `InternalsVisibleTo` so tests can pass an NSubstitute gateway. `CurrentSecretValue.ToString` returns a fixed label and does not include the value.
 
 **Rationale:** R1 already established one library and result types instead of thrown framework exceptions. The manifest validator is the naming rule this spec says to reuse. `SecretClient` methods are a large surface, so the reader depends on a one-method gateway rather than on the SDK type. The default test suite can then run with no Azure token and no network, which constitution III requires. A record that includes `Value` would print the secret from the generated `ToString`.
 
 **Alternatives considered:**
 
-- A new `SoloVault.Azure` project. Rejected. One production project still holds the feature, and a split can wait until the CLI host exists.
+- A new `SoloDevVault.Azure` project. Rejected. One production project still holds the feature, and a split can wait until the CLI host exists.
 - A public Azure-facing interface. Rejected. Callers need the outcome, not the SDK. The gateway stays internal.
 - Static `ReadAsync` with no seam. Rejected. The Azure call is a boundary the constitution says to substitute in unit tests.
 

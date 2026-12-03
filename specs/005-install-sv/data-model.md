@@ -31,7 +31,7 @@ The executable prints the informational version it was built with, prefixed by `
 
 ## Current release
 
-The newest finished GitHub Release for `markheydon/solo-vault`. Drafts and prereleases are not the current release. The install script has no parameter that selects a tag.
+The newest finished GitHub Release for `markheydon/solo-dev-vault`. Drafts and prereleases are not the current release. The install script has no parameter that selects a tag.
 
 | Rule | Effect |
 | --- | --- |
@@ -64,11 +64,11 @@ The `sv` a new terminal starts after a successful install in that environment.
 
 | Field | Linux | Windows |
 | --- | --- | --- |
-| Binary | `$HOME/.local/bin/sv` | `%LOCALAPPDATA%\SoloVault\sv.exe` |
-| Support directory | `$HOME/.local/share/solo-vault/` | `%LOCALAPPDATA%\SoloVault\` |
+| Binary | `$HOME/.local/bin/sv` | `%LOCALAPPDATA%\SoloDevVault\sv.exe` |
+| Support directory | `$HOME/.local/share/solo-dev-vault/` | `%LOCALAPPDATA%\SoloDevVault\` |
 | PATH | The binary’s directory is already on `PATH` in a new terminal. The script does not edit shell startup files. | The script prepends the support directory to the user `Path`. A new process sees it. |
 
-The binary is not a path into a Solo Vault source checkout. Opening a repository, starting a Dev Container, or creating a Codespace does not create this entity. A container rebuild drops it because it lives on the container filesystem, not in a named volume and not in the application repository.
+The binary is not a path into a Solo Dev Vault source checkout. Opening a repository, starting a Dev Container, or creating a Codespace does not create this entity. A container rebuild drops it because it lives on the container filesystem, not in a named volume and not in the application repository.
 
 ## Install receipt
 
@@ -76,7 +76,7 @@ A UTF-8 text file in the support directory, named `install-receipt.txt`. It cont
 
 | Line | Rule |
 | --- | --- |
-| `product=solo-vault` | Required. Removal ignores a receipt without this line. |
+| `product=solo-dev-vault` | Required. Removal ignores a receipt without this line. |
 | `binary=<absolute path>` | The fixed destination for this operating system. Removal deletes the binary only when this path is that fixed destination. |
 
 The receipt is written only after the binary rename succeeds. A failed install does not write a new receipt over a good one.

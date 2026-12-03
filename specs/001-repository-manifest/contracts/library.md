@@ -2,7 +2,7 @@
 
 In-process API for [repository-manifest.md](repository-manifest.md). There is no CLI and no HTTP surface in this slice.
 
-Namespace: `SoloVault.Manifest`. Assembly: `SoloVault`.
+Namespace: `SoloDevVault.Manifest`. Assembly: `SoloDevVault`.
 
 ## Types
 

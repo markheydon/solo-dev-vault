@@ -18,26 +18,26 @@ This tutorial walks through a **self-contained** evaluation: install published `
 
 You need:
 
-- A **finished** Solo Vault release on GitHub (install uses `releases/latest`; see [Install `sv`](../how-to/install-sv.md)). Until a release exists, install reports `The release cannot be obtained.`
+- A **finished** Solo Dev Vault release on GitHub (install uses `releases/latest`; see [Install `sv`](../how-to/install-sv.md)). Until a release exists, install reports `The release cannot be obtained.`
 - An Azure subscription and a Key Vault you can read with your Microsoft Entra identity (Key Vault Secrets User or equivalent RBAC)
 - At least one secret in that vault to map in the manifest
 - Git, and VS Code, Cursor, or GitHub Codespaces with the Dev Containers extension
 
-You do **not** need Solo Vault cloned to build the product. You clone the repository only to open the evaluation workspace under `samples/evaluation/`.
+You do **not** need Solo Dev Vault cloned to build the product. You clone the repository only to open the evaluation workspace under `samples/evaluation/`.
 
 ## Step 1 - Open the evaluation workspace
 
-1. Clone [solo-vault](https://github.com/markheydon/solo-vault) (a release tag or `main` is fine; the live docs site is published from release tags).
+1. Clone [solo-dev-vault](https://github.com/markheydon/solo-dev-vault) (a release tag or `main` is fine; the live docs site is published from release tags).
 
    ```bash
-   git clone https://github.com/markheydon/solo-vault.git
+   git clone https://github.com/markheydon/solo-dev-vault.git
    ```
 
-2. Open the folder `solo-vault/samples/evaluation` in your editor.
+2. Open the folder `solo-dev-vault/samples/evaluation` in your editor.
 
 3. Run **Dev Containers: Reopen in Container** (or the equivalent for Codespaces).
 
-   Post-create downloads [install-sv.sh](https://github.com/markheydon/solo-vault/blob/main/scripts/install-sv.sh) and installs `sv` under `$HOME/.local/bin`.
+   Post-create downloads [install-sv.sh](https://github.com/markheydon/solo-dev-vault/blob/main/scripts/install-sv.sh) and installs `sv` under `$HOME/.local/bin`.
 
 4. Open a **new terminal** in the container and confirm:
 
@@ -71,7 +71,7 @@ Work in the evaluation workspace root (the directory that contains `.devcontaine
    }
    ```
 
-   You can copy [solo-vault.json.example](https://github.com/markheydon/solo-vault/blob/main/samples/evaluation/app/solo-vault.json.example) and edit it.
+   You can copy [solo-vault.json.example](https://github.com/markheydon/solo-dev-vault/blob/main/samples/evaluation/app/solo-vault.json.example) and edit it.
 
 3. Set `Program.cs` to read the variable you mapped (match the manifest key):
 
@@ -88,7 +88,7 @@ Work in the evaluation workspace root (the directory that contains `.devcontaine
    return 0;
    ```
 
-4. Verify **without** Solo Vault:
+4. Verify **without** Solo Dev Vault:
 
    ```bash
    dotnet run
@@ -128,7 +128,7 @@ Work in the evaluation workspace root (the directory that contains `.devcontaine
 
 | Symptom | Likely cause | What to do |
 | --- | --- | --- |
-| `The release cannot be obtained.` during post-create | No finished GitHub Release yet | Wait for a `v*.*.*` release on [GitHub Releases](https://github.com/markheydon/solo-vault/releases) |
+| `The release cannot be obtained.` during post-create | No finished GitHub Release yet | Wait for a `v*.*.*` release on [GitHub Releases](https://github.com/markheydon/solo-dev-vault/releases) |
 | `There is no manifest in the current directory.` | `solo-vault.json` is not in the cwd | `cd` to the project folder that contains the manifest |
 | `Not signed in for vault '…'.` | Azure CLI not signed in | Run `az login` in this container |
 | `Not allowed to read '…' in vault '…'.` | RBAC | Grant your identity read access to that secret |

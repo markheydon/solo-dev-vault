@@ -41,7 +41,7 @@ Empty text is stored as an empty string. The runtime skips null values in `GetEn
 
 - Build a fresh dictionary with only the supplied names. Rejected. The child would lose the developer's existing environment.
 - `EnvironmentVariables` (`StringDictionary`). Rejected. That wrapper is a second view of the same data and is not the API this slice needs.
-- A Solo Vault limit on value length or block size. Rejected. The operating system accepts or rejects the block. A second limit would disagree with the machine.
+- A Solo Dev Vault limit on value length or block size. Rejected. The operating system accepts or rejects the block. A second limit would disagree with the machine.
 
 ## Windows `.cmd` and `.bat`
 
@@ -79,15 +79,15 @@ Empty text is stored as an empty string. The runtime skips null values in `GetEn
 
 ## Library shape
 
-**Decision:** Add public types under `SoloVault.ChildProcess` in the existing `src/SoloVault` project. `ChildProcessHost.RunAsync` returns a `ChildRunOutcome` and does not throw for a rejected request or a start failure. Name checks call the existing internal `ManifestNameValidator.IsValidEnvironmentName`. No new project and no new NuGet package.
+**Decision:** Add public types under `SoloDevVault.ChildProcess` in the existing `src/SoloDevVault` project. `ChildProcessHost.RunAsync` returns a `ChildRunOutcome` and does not throw for a rejected request or a start failure. Name checks call the existing internal `ManifestNameValidator.IsValidEnvironmentName`. No new project and no new NuGet package.
 
-**Rationale:** R1 and R2 already use one library and result types instead of thrown framework exceptions. The manifest validator is the environment-name rule this spec says to reuse. `Process` is in the shared framework. A second production project, or a public launcher interface, is not needed for the default tests: rejections never start a process, and a real child can be `/bin/sh` on the Linux CI agents. `InternalsVisibleTo` for `SoloVault.Tests` is already present, so tests can call an internal start-info builder to assert the flags that inheritance depends on.
+**Rationale:** R1 and R2 already use one library and result types instead of thrown framework exceptions. The manifest validator is the environment-name rule this spec says to reuse. `Process` is in the shared framework. A second production project, or a public launcher interface, is not needed for the default tests: rejections never start a process, and a real child can be `/bin/sh` on the Linux CI agents. `InternalsVisibleTo` for `SoloDevVault.Tests` is already present, so tests can call an internal start-info builder to assert the flags that inheritance depends on.
 
 `EnvironmentAssignment`, `ChildRunOutcome`, and `ChildRunFailure` override `ToString` to the type name. `EnvironmentAssignment` also has a debugger display that does not include the value. The outcome does not store assignments.
 
 **Alternatives considered:**
 
-- A new `SoloVault.Cli` project. Rejected. This slice is not `sv run` and does not add a command.
+- A new `SoloDevVault.Cli` project. Rejected. This slice is not `sv run` and does not add a command.
 - An internal `IChildProcessLauncher` substituted in every test. Rejected. The behaviour under test is process start, environment inheritance, and exit status. A substitute would not show that the parent environment stayed unchanged.
 - Static `RunAsync` only. Rejected. An instance matches `RequiredSecretReader` and keeps a later host seam off the public signature.
 

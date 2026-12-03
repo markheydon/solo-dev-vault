@@ -41,8 +41,8 @@ Repeat this cycle until converge reports **converged** (no new tasks appended) o
 3. **Verify**  -  From the repo root, run per [AGENTS.md](../../AGENTS.md):
 
    ```shell
-   dotnet build SoloVault.slnx -c Release -warnaserror
-   dotnet test SoloVault.slnx -c Release --no-build
+   dotnet build SoloDevVault.slnx -c Release -warnaserror
+   dotnet test SoloDevVault.slnx -c Release --no-build
    ```
 
    Fix failures before the next converge loop.

@@ -2,7 +2,7 @@
 title: "ADR-0001: In-process repository manifest parser"
 status: "Accepted"
 date: "2026-12-01"
-authors: "Solo Vault maintainers"
+authors: "Solo Dev Vault maintainers"
 tags: ["architecture", "manifest", "r1"]
 ---
 
@@ -12,11 +12,11 @@ tags: ["architecture", "manifest", "r1"]
 
 ## Context
 
-Slice R1 needs a committed `solo-vault.json` at the repository root that maps environment variable names to Key Vault secret names without holding secret values. Callers must learn whether a manifest is absent, accepted, or rejected using fixed diagnostics that never echo rejected text. The check must not contact Azure. This is the first public API surface of the `SoloVault` class library.
+Slice R1 needs a committed `solo-vault.json` at the repository root that maps environment variable names to Key Vault secret names without holding secret values. Callers must learn whether a manifest is absent, accepted, or rejected using fixed diagnostics that never echo rejected text. The check must not contact Azure. This is the first public API surface of the `SoloDevVault` class library.
 
 ## Decision
 
-- Implement manifest reading and validation in the existing `SoloVault` project under the public namespace `SoloVault.Manifest`.
+- Implement manifest reading and validation in the existing `SoloDevVault` project under the public namespace `SoloDevVault.Manifest`.
 - Expose an immutable accepted model (`RepositoryManifest`, `EnvironmentMapping`) and a non-throwing outcome type (`ManifestOutcome` with `Absent`, `Accepted`, or `Rejected`).
 - Provide `RepositoryManifestReader` with `Parse(ReadOnlySpan<byte>)` and `ReadAsync(string repositoryRoot, CancellationToken)`.
 - Parse JSON with `System.Text.Json.Utf8JsonReader` only. Do not add NuGet packages or Azure SDK references for this slice.
@@ -43,14 +43,14 @@ Slice R1 needs a committed `solo-vault.json` at the repository root that maps en
 - **ALT-001**: **Description**: Parse with `JsonDocument.Parse` and reject on duplicate keys via `AllowDuplicateProperties = false`.
 - **ALT-002**: **Rejection Reason**: Framework duplicate-key exceptions embed property names, which violates the diagnostic leakage rules.
 
-### Separate `SoloVault.Core` assembly
+### Separate `SoloDevVault.Core` assembly
 
 - **ALT-003**: **Description**: Split parser into a core library for future CLI references.
 - **ALT-004**: **Rejection Reason**: R1 has no second host; one project is sufficient until slice R4 defines a host boundary.
 
 ## Implementation Notes
 
-- **IMP-001**: Public types live under `src/SoloVault/Manifest/`; tests under `tests/SoloVault.Tests/Manifest/`.
+- **IMP-001**: Public types live under `src/SoloDevVault/Manifest/`; tests under `tests/SoloDevVault.Tests/Manifest/`.
 - **IMP-002**: Remove scaffold `Placeholder` types when manifest tests pass.
 - **IMP-003**: Success is measured by manifest test filter and full Release merge gates.
 

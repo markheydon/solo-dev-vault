@@ -6,7 +6,7 @@ nav_order: 2
 
 # Technology stack
 
-What Solo Vault is built on and how it talks to Azure. Product behaviour and security rules are in [Product model](product.md).
+What Solo Dev Vault is built on and how it talks to Azure. Product behaviour and security rules are in [Product model](product.md).
 
 ## Product shape
 
@@ -23,15 +23,15 @@ What Solo Vault is built on and how it talks to Azure. Product behaviour and sec
 
 | Area | Choice |
 | --- | --- |
-| Language | C# on **.NET 10** (`net10.0`; SDK pinned in [`global.json`](https://github.com/markheydon/solo-vault/blob/main/global.json)) |
-| Libraries | `SoloVault.Manifest`, `SoloVault.Secrets`, `SoloVault.ChildProcess`, and `SoloVault.Run` (composition for `sv run`) |
-| CLI | `src/SoloVault.Cli` (assembly name **`sv`**) |
-| Azure SDKs | **Azure.Identity** and **Azure.Security.KeyVault.Secrets**; reads use **`AzureCliCredential`** (see [ADR-0002](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0002-read-required-secrets.md)) |
+| Language | C# on **.NET 10** (`net10.0`; SDK pinned in [`global.json`](https://github.com/markheydon/solo-dev-vault/blob/main/global.json)) |
+| Libraries | `SoloDevVault.Manifest`, `SoloDevVault.Secrets`, `SoloDevVault.ChildProcess`, and `SoloDevVault.Run` (composition for `sv run`) |
+| CLI | `src/SoloDevVault.Cli` (assembly name **`sv`**) |
+| Azure SDKs | **Azure.Identity** and **Azure.Security.KeyVault.Secrets**; reads use **`AzureCliCredential`** (see [ADR-0002](https://github.com/markheydon/solo-dev-vault/blob/main/adr/adr-0002-read-required-secrets.md)) |
 | Distribution | Install scripts put published release binaries on the PATH (see [Install `sv`](../how-to/install-sv.md)) |
 
 ## Platforms
 
-Solo Vault targets **Windows** and **Linux** (including WSL, Dev Containers, and GitHub Codespaces on the Linux path). Install once per environment; Windows and WSL do not share the same binary location.
+Solo Dev Vault targets **Windows** and **Linux** (including WSL, Dev Containers, and GitHub Codespaces on the Linux path). Install once per environment; Windows and WSL do not share the same binary location.
 
 ## Planned but not in v1
 
@@ -39,7 +39,7 @@ A future optional Blazor UI may share core services with the CLI. Additional CLI
 
 ## Open design questions
 
-- Further Azure Identity sources beyond `AzureCliCredential` for local dev without a Solo Vault client secret (see [ADR-0002](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0002-read-required-secrets.md))
+- Further Azure Identity sources beyond `AzureCliCredential` for local dev without a Solo Dev Vault client secret (see [ADR-0002](https://github.com/markheydon/solo-dev-vault/blob/main/adr/adr-0002-read-required-secrets.md))
 - Vault discovery and multi-profile manifest layout for future commands
 
-Contributors track decisions in [`adr/`](https://github.com/markheydon/solo-vault/tree/main/adr) and [`ROADMAP.md`](https://github.com/markheydon/solo-vault/blob/main/ROADMAP.md); those files are not part of the published adopter narrative on this site.
+Contributors track decisions in [`adr/`](https://github.com/markheydon/solo-dev-vault/tree/main/adr) and [`ROADMAP.md`](https://github.com/markheydon/solo-dev-vault/blob/main/ROADMAP.md); those files are not part of the published adopter narrative on this site.

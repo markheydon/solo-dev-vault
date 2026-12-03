@@ -19,7 +19,7 @@ linux_binary_path() {
 }
 
 linux_support_dir() {
-  echo "$(home_dir)/.local/share/solo-vault"
+  echo "$(home_dir)/.local/share/solo-dev-vault"
 }
 
 linux_receipt_path() {
@@ -33,7 +33,7 @@ read_receipt_product() {
   fi
   local line
   while IFS= read -r line || [[ -n "$line" ]]; do
-    if [[ "$line" == product=solo-vault ]]; then
+    if [[ "$line" == product=solo-dev-vault ]]; then
       return 0
     fi
   done < "$receipt"

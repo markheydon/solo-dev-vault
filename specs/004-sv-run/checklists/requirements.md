@@ -32,5 +32,5 @@
 ## Notes
 
 - Validation iteration 1 (2026-12-02): all items pass.
-- The command words (`sv run`, `solo-vault.json`, vault and secret names in messages) are the product contract from the parent roadmap. They are not an implementation choice. Success criteria stay in user outcomes: a signed-in run finishes in under 30 seconds, secret values cannot be recovered from Solo Vault's own output, the program's exit status is preserved, and the product description states the ephemeral environment exposure.
-- No [NEEDS CLARIFICATION] markers. Current-directory discovery, no Solo Vault options in this slice, and the honest exposure statement are recorded as decisions and assumptions. Install remains R5. Other Solo Vault commands remain deferred.
+- The command words (`sv run`, `solo-vault.json`, vault and secret names in messages) are the product contract from the parent roadmap. They are not an implementation choice. Success criteria stay in user outcomes: a signed-in run finishes in under 30 seconds, secret values cannot be recovered from Solo Dev Vault's own output, the program's exit status is preserved, and the product description states the ephemeral environment exposure.
+- No [NEEDS CLARIFICATION] markers. Current-directory discovery, no Solo Dev Vault options in this slice, and the honest exposure statement are recorded as decisions and assumptions. Install remains R5. Other Solo Dev Vault commands remain deferred.

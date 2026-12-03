@@ -6,7 +6,7 @@ nav_order: 1
 
 # Product model
 
-Solo Vault is an open-source **developer secrets workflow** built around **Azure Key Vault** and **Microsoft Entra ID**. It is not a password manager and does not store secret values in its own database. Values stay in Key Vault; repositories may commit only **non-secret** configuration that maps environment variable names to Key Vault secret names and names the vault to use.
+Solo Dev Vault is an open-source **developer secrets workflow** built around **Azure Key Vault** and **Microsoft Entra ID**. It is not a password manager and does not store secret values in its own database. Values stay in Key Vault; repositories may commit only **non-secret** configuration that maps environment variable names to Key Vault secret names and names the vault to use.
 
 Behaviour below is what v1 aims to deliver. Command-line reference pages describe the normative contracts.
 
@@ -38,7 +38,7 @@ A repo might need `FREEAGENT_CLIENT_ID` and `FREEAGENT_CLIENT_SECRET` as environ
 }
 ```
 
-The mapping is safe to commit. See [Repository manifest](../reference/repository-manifest.md). The `SoloVault.Manifest` library validates a manifest without Azure credentials. `SoloVault.Secrets` reads named secrets from Key Vault with `az login` ([Required secret reader](../reference/required-secrets.md)). `SoloVault.ChildProcess` runs one program with environment assignments visible to the child only ([Child process host](../reference/child-process-host.md)). `sv run` composes those pieces ([sv run](../reference/sv-run.md)).
+The mapping is safe to commit. See [Repository manifest](../reference/repository-manifest.md). The `SoloDevVault.Manifest` library validates a manifest without Azure credentials. `SoloDevVault.Secrets` reads named secrets from Key Vault with `az login` ([Required secret reader](../reference/required-secrets.md)). `SoloDevVault.ChildProcess` runs one program with environment assignments visible to the child only ([Child process host](../reference/child-process-host.md)). `sv run` composes those pieces ([sv run](../reference/sv-run.md)).
 
 ## Primary workflow: `sv run`
 
@@ -57,7 +57,7 @@ Conceptually:
 Repository configuration
         |
         v
-   Solo Vault CLI  --(Microsoft Entra identity)-->  Azure Key Vault
+   Solo Dev Vault CLI  --(Microsoft Entra identity)-->  Azure Key Vault
         |
         | required secret values (ephemeral)
         v
@@ -86,30 +86,30 @@ These are product directions, not shipped commands:
 
 - Start with Key Vault as the only backend.
 - Separate vaults per environment (for example development versus production) are normal; one giant vault is not assumed. Future **profiles** are the intended way to select which vault or context to use; profile names such as `sandbox` or `development` are ordinary labels, not a privileged `production` keyword.
-- Developers should **not** automatically receive production access because they can run Solo Vault or choose a profile name.
+- Developers should **not** automatically receive production access because they can run Solo Dev Vault or choose a profile name.
 - Control plane operations (discovery, management) and data plane reads (secret values) must be treated separately in permissions and threat modelling.
 
-Production applications in Azure should use platform mechanisms and managed identities, not `sv run`. Solo Vault targets **local and development** secret friction.
+Production applications in Azure should use platform mechanisms and managed identities, not `sv run`. Solo Dev Vault targets **local and development** secret friction.
 
 ## Security and threat model
 
 Secret values must not appear in:
 
-- Git repositories or Solo Vault configuration files
+- Git repositories or Solo Dev Vault configuration files
 - Command-line arguments or shell history
-- Normal application logs, Solo Vault logs, exception messages, or telemetry
+- Normal application logs, Solo Dev Vault logs, exception messages, or telemetry
 - Temporary files or casual diagnostic output
 
 `sv run` deliberately places values in the **child process environment**. That is controlled ephemeral exposure, not secure storage. The implementation must document this honestly rather than treating environment variables as invisible.
 
-Authentication should not introduce `SOLOVAULT_CLIENT_SECRET` merely so Solo Vault can read other secrets. Authorisation follows Azure RBAC already granted to the signed-in user.
+Authentication should not introduce `SOLODEVVAULT_CLIENT_SECRET` merely so Solo Dev Vault can read other secrets. Authorisation follows Azure RBAC already granted to the signed-in user.
 
-Report vulnerabilities per [SECURITY.md](https://github.com/markheydon/solo-vault/blob/main/SECURITY.md).
+Report vulnerabilities per [SECURITY.md](https://github.com/markheydon/solo-dev-vault/blob/main/SECURITY.md).
 
 ## Explicit non-goals (v1)
 
 - General password manager, browser extensions, encrypted local database, master-password infrastructure, custom cryptography
-- Cloud-hosted Solo Vault API or multi-user SaaS
+- Cloud-hosted Solo Dev Vault API or multi-user SaaS
 - Blazor UI in v1
 - Secret sharing or automatic rotation
 - HashiCorp Vault, AWS Secrets Manager, or GCP Secret Manager backends

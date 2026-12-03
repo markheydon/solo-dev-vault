@@ -10,7 +10,7 @@
 
 Slice R3 starts one program with the caller's arguments and environment assignments, waits until that program exits, and returns the exit status. The parent shell keeps its environment and working directory. Supplied values stay out of arguments, files, and messages. A failure to start is not an exit status. On Windows a name that resolves only to `.cmd` or `.bat` does not start.
 
-Implement that contract in the existing `SoloVault` class library. Check the program name and environment names before any process starts, reusing the manifest environment-name rule. Start through `Process` with `UseShellExecute` false, an argument list, and inherited standard streams. Map every start or wait exception to the fixed start sentence, and never copy runtime exception text. Tests start `/bin/sh` on Linux and do not need Azure.
+Implement that contract in the existing `SoloDevVault` class library. Check the program name and environment names before any process starts, reusing the manifest environment-name rule. Start through `Process` with `UseShellExecute` false, an argument list, and inherited standard streams. Map every start or wait exception to the fixed start sentence, and never copy runtime exception text. Tests start `/bin/sh` on Linux and do not need Azure.
 
 ## Technical Context
 
@@ -73,7 +73,7 @@ specs/003-child-process-host/
 ### Source Code (repository root)
 
 ```text
-src/SoloVault/
+src/SoloDevVault/
 ├── Manifest/                 # existing R1 reader; environment-name validator reused
 ├── Secrets/                  # existing R2 reader; not called from this slice
 └── ChildProcess/
@@ -84,7 +84,7 @@ src/SoloVault/
     ├── EnvironmentAssignment.cs
     └── ChildRunMessages.cs   (internal)
 
-tests/SoloVault.Tests/
+tests/SoloDevVault.Tests/
 └── ChildProcess/
     ├── ChildProcessHostTests.cs
     └── ChildProcessSourceConstraintsTests.cs
@@ -92,7 +92,7 @@ tests/SoloVault.Tests/
 adr/adr-0003-child-process-host.md
 ```
 
-**Structure Decision**: Keep `src/SoloVault` and `tests/SoloVault.Tests`. Add a `ChildProcess` folder beside `Manifest` and `Secrets`. Reuse `ManifestNameValidator.IsValidEnvironmentName` rather than copying the name rule. The public surface is the host, the assignment type, and the outcome types. Do not add a CLI project, a probe project, or a second production project. Linux tests start `/bin/sh`, which is a direct executable. With the implementing change, add `adr/adr-0003-child-process-host.md` (Accepted) for this host and the decision not to use a shell, and update the ADR index.
+**Structure Decision**: Keep `src/SoloDevVault` and `tests/SoloDevVault.Tests`. Add a `ChildProcess` folder beside `Manifest` and `Secrets`. Reuse `ManifestNameValidator.IsValidEnvironmentName` rather than copying the name rule. The public surface is the host, the assignment type, and the outcome types. Do not add a CLI project, a probe project, or a second production project. Linux tests start `/bin/sh`, which is a direct executable. With the implementing change, add `adr/adr-0003-child-process-host.md` (Accepted) for this host and the decision not to use a shell, and update the ADR index.
 
 ## Complexity Tracking
 
@@ -107,6 +107,6 @@ No constitution violations require justification.
 - Do not search `PATHEXT` and do not start `cmd.exe` for a `.cmd` or `.bat` name. Those names fail as `StartFailed`.
 - Apply assignments on `ProcessStartInfo.Environment` only. Do not call `Environment.SetEnvironmentVariable`. A null value is stored as empty text. A value that contains `U+0000` is `StartFailed` before `Process.Start`.
 - `EnvironmentAssignment` must not reveal `Value` from `ToString` or a debugger display. Outcome string forms are the type names.
-- Tests live in `tests/SoloVault.Tests`, follow `Method_State_Expected`, and use built-in `Assert`. Tests that change the process environment or current directory share one non-parallel collection. Assert the exit code, the failure kind, the fixed message, and that a sentinel in a value or a rejected name is absent.
+- Tests live in `tests/SoloDevVault.Tests`, follow `Method_State_Expected`, and use built-in `Assert`. Tests that change the process environment or current directory share one non-parallel collection. Assert the exit code, the failure kind, the fixed message, and that a sentinel in a value or a rejected name is absent.
 - Do not add a NuGet package.
 - Out of scope: parsing `solo-vault.json`, reading Key Vault, the `sv` command, exporting to the parent shell, and user-secrets. The threat note that a child environment is ephemeral exposure belongs to R4.

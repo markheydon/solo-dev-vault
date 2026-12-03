@@ -6,7 +6,7 @@ Sync Impact Report
 - Removed sections: none
 - Follow-up TODOs: none
 -->
-# Solo Vault Constitution
+# Solo Dev Vault Constitution
 
 ## Core Principles
 
@@ -26,8 +26,8 @@ secrets into notes, shells, or the repository. Any leak path undermines trust an
 
 v1 authentication MUST use the developer's Microsoft Entra identity (`az login` or equivalent).
 The design MUST NOT depend on a repository-wide bootstrap client secret (no
-`SOLOVAULT_CLIENT_SECRET` pattern). Secret material MUST be read from Azure Key Vault under
-existing Azure RBAC. Multi-cloud or hosted Solo Vault API backends are out of scope for v1 unless
+`SOLODEVVAULT_CLIENT_SECRET` pattern). Secret material MUST be read from Azure Key Vault under
+existing Azure RBAC. Multi-cloud or hosted Solo Dev Vault API backends are out of scope for v1 unless
 scope is formally changed.
 
 **Rationale:** Aligns with goals G1 and G2: frictionless local runs with platform-native identity
@@ -50,7 +50,7 @@ Work outside scope requires an explicit scope change, not incremental drift. Sig
 or public API changes MUST be recorded in `adr/` before or with the implementing change. Complexity
 MUST be justified against the smallest change that meets the spec; YAGNI applies.
 
-**Rationale:** Solo Vault v1 is intentionally narrow (`sv run` and manifest-driven dev workflows).
+**Rationale:** Solo Dev Vault v1 is intentionally narrow (`sv run` and manifest-driven dev workflows).
 Uncontrolled expansion dilutes delivery and security review.
 
 ### V. Engineering Quality Gates

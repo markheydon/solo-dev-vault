@@ -8,7 +8,7 @@
 
 ## Summary
 
-Slice R5 makes `sv` startable by name on a fresh Windows, WSL, Dev Container, or Codespace machine, without a Solo Vault clone, administrator rights, or a hand-edited shell startup file. Publish four self-contained single-file builds (Windows and Linux, each for 64-bit Intel/AMD and 64-bit Arm) on the existing GitHub Release for a `v*.*.*` tag, with one `SHA256SUMS` asset. Published install steps download the newest finished release only, verify the checksum, and place `sv` for the current user. Removal is a local script planted at install time, so it works with no network and deletes only that install.
+Slice R5 makes `sv` startable by name on a fresh Windows, WSL, Dev Container, or Codespace machine, without a Solo Dev Vault clone, administrator rights, or a hand-edited shell startup file. Publish four self-contained single-file builds (Windows and Linux, each for 64-bit Intel/AMD and 64-bit Arm) on the existing GitHub Release for a `v*.*.*` tag, with one `SHA256SUMS` asset. Published install steps download the newest finished release only, verify the checksum, and place `sv` for the current user. Removal is a local script planted at install time, so it works with no network and deletes only that install.
 
 The executable gains `sv --version`, a bare-invocation hint, and an unknown-command refusal. `sv run` stays the R4 composer. No new NuGet package.
 
@@ -16,9 +16,9 @@ The executable gains `sv --version`, a bare-invocation hint, and an unknown-comm
 
 **Language/Version**: C# on .NET 10 (`net10.0`, SDK band in `global.json`) for the CLI. Install and removal are a bash script and a Windows PowerShell 5.1 script. Release publishing uses the existing .NET SDK on GitHub Actions.
 
-**Primary Dependencies**: The existing `SoloVault` library and `src/SoloVault.Cli`. GitHub Releases on `markheydon/solo-vault` for the finished release and its checksum file. No new NuGet package. Linux steps use `curl` and `sha256sum`, which ship on Ubuntu WSL, the .NET Dev Container image, and GitHub Codespaces. Windows steps use `Invoke-WebRequest` and `Get-FileHash` in Windows PowerShell.
+**Primary Dependencies**: The existing `SoloDevVault` library and `src/SoloDevVault.Cli`. GitHub Releases on `markheydon/solo-dev-vault` for the finished release and its checksum file. No new NuGet package. Linux steps use `curl` and `sha256sum`, which ship on Ubuntu WSL, the .NET Dev Container image, and GitHub Codespaces. Windows steps use `Invoke-WebRequest` and `Get-FileHash` in Windows PowerShell.
 
-**Storage**: One user-local install per environment. Linux binary `$HOME/.local/bin/sv` and support files under `$HOME/.local/share/solo-vault/`. Windows binary and support files under `%LOCALAPPDATA%\SoloVault\`. A receipt file records that this product owns that binary. No repository files, no vault, no secret store.
+**Storage**: One user-local install per environment. Linux binary `$HOME/.local/bin/sv` and support files under `$HOME/.local/share/solo-dev-vault/`. Windows binary and support files under `%LOCALAPPDATA%\SoloDevVault\`. A receipt file records that this product owns that binary. No repository files, no vault, no secret store. Install migrates legacy `solo-vault` / `SoloVault` state from the `v1.0.0` paths per [contracts/install.md](contracts/install.md) **Legacy migration**.
 
 **Testing**: xUnit v3 with Microsoft.Testing.Platform and built-in `Assert`. Entry-point tests call a library type and do not sign in to Azure. Bash install and removal tests use a local fixture directory and do not contact GitHub or Key Vault. The PowerShell scripts implement the same contract; the default suite does not require a Windows runner.
 
@@ -74,13 +74,13 @@ specs/005-install-sv/
 ### Source Code (repository root)
 
 ```text
-src/SoloVault/
+src/SoloDevVault/
 └── Run/
     ├── RunCommand.cs           # existing sv run composer
     └── SvEntry.cs              # version, bare, unknown, then run
 
-src/SoloVault.Cli/
-├── SoloVault.Cli.csproj        # InformationalVersion 1.0.0+source unless publish overrides it
+src/SoloDevVault.Cli/
+├── SoloDevVault.Cli.csproj        # InformationalVersion 1.0.0+source unless publish overrides it
 └── Program.cs                  # calls SvEntry; constructs RunCommand only for sv run
 
 scripts/
@@ -89,7 +89,7 @@ scripts/
 ├── Install-Sv.ps1
 └── Uninstall-Sv.ps1
 
-tests/SoloVault.Tests/
+tests/SoloDevVault.Tests/
 ├── Run/
 │   ├── SvEntryTests.cs
 │   └── InstallScriptTests.cs   # bash fixtures; skip when bash is absent
@@ -105,7 +105,7 @@ plan/RELEASE.md
 VERSIONING.md
 ```
 
-**Structure Decision**: Keep the class library and the `sv` console project from R4. Put dispatch in `SvEntry` so tests can supply a release identity and a run delegate without launching Azure. Keep `RunCommand` as the `sv run` composer and do not retarget its existing unknown-command tests; the executable no longer uses that sentence for a bare or unknown invocation. Put install and removal in `scripts/`, matching the existing shell and PowerShell split. Extend `.github/workflows/release.yml` so a finished tag carries the four binaries and `SHA256SUMS`. With the implementing change, add `adr/adr-0005-install-sv.md` (Accepted) and an amendment line on ADR-0004 stating that executable dispatch for `--version`, a bare invocation, and unknown commands is ADR-0005. Update the ADR index. Update adopter docs so getting started contains the install steps and does not tell an adopter to clone Solo Vault in order to obtain `sv`. Keep contributor source-run steps in [CONTRIBUTING.md](../../CONTRIBUTING.md) and state that they are for contributors.
+**Structure Decision**: Keep the class library and the `sv` console project from R4. Put dispatch in `SvEntry` so tests can supply a release identity and a run delegate without launching Azure. Keep `RunCommand` as the `sv run` composer and do not retarget its existing unknown-command tests; the executable no longer uses that sentence for a bare or unknown invocation. Put install and removal in `scripts/`, matching the existing shell and PowerShell split. Extend `.github/workflows/release.yml` so a finished tag carries the four binaries and `SHA256SUMS`. With the implementing change, add `adr/adr-0005-install-sv.md` (Accepted) and an amendment line on ADR-0004 stating that executable dispatch for `--version`, a bare invocation, and unknown commands is ADR-0005. Update the ADR index. Update adopter docs so getting started contains the install steps and does not tell an adopter to clone Solo Dev Vault in order to obtain `sv`. Keep contributor source-run steps in [CONTRIBUTING.md](../../CONTRIBUTING.md) and state that they are for contributors.
 
 ## Complexity Tracking
 
@@ -119,7 +119,7 @@ No constitution violations require justification.
 - Publish properties (`PublishSingleFile`, `SelfContained`, `IncludeNativeLibrariesForSelfExtract`, `InformationalVersion`) belong on the release workflow command, not on everyday `dotnet build`.
 - The install commit point is an atomic rename of a checksum-verified file onto the destination. Until that rename, the previous `sv` stays in place. A checksum failure deletes only the temporary file.
 - The removal commit point is an atomic rename of the installed binary aside, then delete of that renamed file. Do not truncate the destination in place. Do not edit PATH before that rename. Do not delete a path that the receipt does not own.
-- Do not append to shell startup files. Linux uses `$HOME/.local/bin`, which a new terminal on the supported Linux environments already searches. Windows prepends `%LOCALAPPDATA%\SoloVault` to the user `Path` environment variable.
+- Do not append to shell startup files. Linux uses `$HOME/.local/bin`, which a new terminal on the supported Linux environments already searches. Windows prepends `%LOCALAPPDATA%\SoloDevVault` to the user `Path` environment variable.
 - Fixture environment variables in the scripts are for tests. The published steps do not set them and do not mention them.
 - Do not add a NuGet package, a `dotnet tool` manifest, winget, or a Dev Container feature that installs `sv`.
 - Out of scope: per-repository auto-install, Codespaces prebuilds, macOS, 32-bit, installing the .NET SDK, Azure CLI, or git, and any change to secret-read or child-process rules.

@@ -51,12 +51,23 @@ linux_binary_path() {
 }
 
 linux_support_dir() {
+  echo "$(home_dir)/.local/share/solo-dev-vault"
+}
+
+linux_legacy_support_dir() {
   echo "$(home_dir)/.local/share/solo-vault"
 }
 
 linux_receipt_path() {
   echo "$(linux_support_dir)/install-receipt.txt"
 }
+
+linux_legacy_receipt_path() {
+  echo "$(linux_legacy_support_dir)/install-receipt.txt"
+}
+
+PRODUCT_LINE="product=solo-dev-vault"
+LEGACY_PRODUCT_LINE="product=solo-vault"
 
 path_contains_dir() {
   local dir="$1"
@@ -93,11 +104,59 @@ read_receipt_product() {
   fi
   local line
   while IFS= read -r line || [[ -n "$line" ]]; do
-    if [[ "$line" == product=solo-vault ]]; then
+    if [[ "$line" == "$PRODUCT_LINE" ]]; then
       return 0
     fi
   done < "$receipt"
   return 1
+}
+
+read_legacy_receipt_product() {
+  local receipt="$1"
+  if [[ ! -f "$receipt" ]]; then
+    return 1
+  fi
+  local line
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    if [[ "$line" == "$LEGACY_PRODUCT_LINE" ]]; then
+      return 0
+    fi
+  done < "$receipt"
+  return 1
+}
+
+migrate_legacy_linux_if_needed() {
+  local dest="$1"
+  local receipt="$2"
+  local legacy_receipt legacy_binary support_dir legacy_support
+
+  if read_receipt_product "$receipt"; then
+    return 0
+  fi
+
+  if [[ ! -f "$dest" ]]; then
+    return 0
+  fi
+
+  legacy_receipt="$(linux_legacy_receipt_path)"
+  if ! read_legacy_receipt_product "$legacy_receipt"; then
+    return 0
+  fi
+
+  legacy_binary="$(read_receipt_binary "$legacy_receipt" || true)"
+  if [[ "$legacy_binary" != "$dest" ]]; then
+    return 0
+  fi
+
+  support_dir="$(linux_support_dir)"
+  legacy_support="$(linux_legacy_support_dir)"
+  mkdir -p "$support_dir"
+  write_receipt "$receipt" "$dest"
+  cp "$SCRIPT_DIR/uninstall-sv.sh" "$support_dir/uninstall-sv.sh"
+  chmod +x "$support_dir/uninstall-sv.sh"
+  rm -f "$legacy_receipt"
+  rm -f "$legacy_support/uninstall-sv.sh"
+  rmdir "$legacy_support" 2>/dev/null || true
 }
 
 read_receipt_binary() {
@@ -164,7 +223,7 @@ write_receipt() {
   local binary="$2"
   mkdir -p "$(dirname "$receipt")"
   {
-    echo "product=solo-vault"
+    echo "$PRODUCT_LINE"
     echo "binary=$binary"
   } > "$receipt"
 }
@@ -245,7 +304,7 @@ resolve_source_repo() {
   if ! resolved="$(cd "$candidate" 2>/dev/null && pwd)"; then
     fatal "The source path is not valid."
   fi
-  csproj="$resolved/src/SoloVault.Cli/SoloVault.Cli.csproj"
+  csproj="$resolved/src/SoloDevVault.Cli/SoloDevVault.Cli.csproj"
   if [[ ! -f "$csproj" ]]; then
     fatal "The source path is not valid."
   fi
@@ -269,7 +328,7 @@ build_source_fixture() {
   SOURCE_PUBLISH_DIR="$(mktemp -d)"
   SOURCE_FIXTURE_DIR="$(mktemp -d)"
 
-  csproj="$repo/src/SoloVault.Cli/SoloVault.Cli.csproj"
+  csproj="$repo/src/SoloDevVault.Cli/SoloDevVault.Cli.csproj"
   if ! dotnet publish "$csproj" -c Release -r "$rid" --self-contained true \
     -p:PublishSingleFile=true \
     -p:IncludeNativeLibrariesForSelfExtract=true \
@@ -312,6 +371,8 @@ main() {
   support_dir="$(linux_support_dir)"
   receipt="$(linux_receipt_path)"
 
+  migrate_legacy_linux_if_needed "$dest" "$receipt"
+
   local bin_dir
   bin_dir="$(dirname "$dest")"
   if ! path_contains_dir "$bin_dir" "${PATH:-}"; then
@@ -346,8 +407,8 @@ main() {
     copy_asset "$fixture_dir/SHA256SUMS" "$sums_file"
     copy_asset "$fixture_dir/$asset_name" "$tmp"
   else
-    sums_url="https://github.com/markheydon/solo-vault/releases/latest/download/SHA256SUMS"
-    asset_url="https://github.com/markheydon/solo-vault/releases/latest/download/$asset_name"
+    sums_url="https://github.com/markheydon/solo-dev-vault/releases/latest/download/SHA256SUMS"
+    asset_url="https://github.com/markheydon/solo-dev-vault/releases/latest/download/$asset_name"
     if ! fetch_asset "$sums_url" "$sums_file"; then
       rm -f "$tmp" "$sums_file"
       fatal "The release cannot be obtained."

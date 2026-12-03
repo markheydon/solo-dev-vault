@@ -8,16 +8,16 @@ nav_order: 2
 
 The required secret reader fetches the **current** value of named secrets from one Azure Key Vault using the developer's existing Microsoft Entra identity. The library returns values in memory only; it does not read `solo-vault.json`, start a child process, or write secrets to disk, logs, or telemetry.
 
-**Status:** Normative. The public API matches [specs/002-read-required-secrets/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/002-read-required-secrets/spec.md). `sv run` calls this reader through `RunCommand`.
+**Status:** Normative. The public API matches [specs/002-read-required-secrets/spec.md](https://github.com/markheydon/solo-dev-vault/blob/main/specs/002-read-required-secrets/spec.md). `sv run` calls this reader through `RunCommand`.
 
 ## Identity and vault
 
 | Rule | Value |
 | --- | --- |
-| Sign-in | **Azure CLI only** (`az login`); see [ADR-0002](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0002-read-required-secrets.md) |
+| Sign-in | **Azure CLI only** (`az login`); see [ADR-0002](https://github.com/markheydon/solo-dev-vault/blob/main/adr/adr-0002-read-required-secrets.md) |
 | Vault reference | Short vault name (same rules as the manifest `vault` field) |
 | Secret version | Current active value only (`GetSecretAsync` with no version id) |
-| Authorisation | Existing Azure RBAC on the vault; no Solo Vault client secret |
+| Authorisation | Existing Azure RBAC on the vault; no Solo Dev Vault client secret |
 
 The reader does not list secrets, create or update secrets, or change access policies.
 
@@ -29,7 +29,7 @@ Whitespace is not trimmed. Name failures return a fixed diagnostic and do not co
 
 ## Public API
 
-Namespace: `SoloVault.Secrets`. Types include:
+Namespace: `SoloDevVault.Secrets`. Types include:
 
 | Type | Role |
 | --- | --- |
@@ -70,14 +70,14 @@ The parameterless `RequiredSecretReader` constructor uses `AzureCliCredential` a
 Contributors can validate the library with:
 
 ```bash
-dotnet test SoloVault.slnx -c Release
+dotnet test SoloDevVault.slnx -c Release
 ```
 
-An optional live check with `az login` and a real vault is described in [specs/002-read-required-secrets/quickstart.md](https://github.com/markheydon/solo-vault/blob/main/specs/002-read-required-secrets/quickstart.md); do not paste secret values into logs or issues.
+An optional live check with `az login` and a real vault is described in [specs/002-read-required-secrets/quickstart.md](https://github.com/markheydon/solo-dev-vault/blob/main/specs/002-read-required-secrets/quickstart.md); do not paste secret values into logs or issues.
 
 ## Related reading
 
 - [Repository manifest](repository-manifest.md) - vault and secret naming in `solo-vault.json`
 - [Child process host](child-process-host.md) - where `sv run` applies fetched values
 - [Product model](../explanation/product.md) - how secret reads fit `sv run`
-- [ADR-0002: Read required secrets](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0002-read-required-secrets.md) - credential and package choices
+- [ADR-0002: Read required secrets](https://github.com/markheydon/solo-dev-vault/blob/main/adr/adr-0002-read-required-secrets.md) - credential and package choices

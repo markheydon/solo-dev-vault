@@ -13,7 +13,7 @@ Validation for the reader in [contracts/library.md](contracts/library.md). The d
 Run the suite:
 
 ```bash
-dotnet test SoloVault.slnx -c Release
+dotnet test SoloDevVault.slnx -c Release
 ```
 
 The secret-reader tests must pass with no network. They construct `RequiredSecretReader` with a substitute gateway and cover:

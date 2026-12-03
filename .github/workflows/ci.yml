@@ -32,10 +32,10 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore
-        run: dotnet restore SoloVault.slnx
+        run: dotnet restore SoloDevVault.slnx
 
       - name: Verify formatting
-        run: dotnet format SoloVault.slnx --no-restore --verify-no-changes --verbosity minimal
+        run: dotnet format SoloDevVault.slnx --no-restore --verify-no-changes --verbosity minimal
 
   docs-site:
     name: Documentation site
@@ -74,10 +74,10 @@ jobs:
 
       - name: Clean, restore, build, and test
         run: |
-          dotnet clean SoloVault.slnx
-          dotnet restore SoloVault.slnx
-          dotnet build SoloVault.slnx --no-restore --configuration Release -warnaserror
-          dotnet test SoloVault.slnx --no-build --configuration Release --report-trx --results-directory TestResults
+          dotnet clean SoloDevVault.slnx
+          dotnet restore SoloDevVault.slnx
+          dotnet build SoloDevVault.slnx --no-restore --configuration Release -warnaserror
+          dotnet test SoloDevVault.slnx --no-build --configuration Release --report-trx --results-directory TestResults
 
       - name: Upload test results
         uses: actions/upload-artifact@v7

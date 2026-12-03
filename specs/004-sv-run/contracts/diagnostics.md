@@ -1,6 +1,6 @@
 # Contract: `sv run` diagnostics
 
-Sentences for [command.md](command.md). A completed failure writes exactly one of these lines to the error stream, then a newline. The success path writes no Solo Vault line.
+Sentences for [command.md](command.md). A completed failure writes exactly one of these lines to the error stream, then a newline. The success path writes no Solo Dev Vault line.
 
 Sentences are UK English and do not use an em dash. They do not include a secret value, a token, an argument, file bytes, or platform exception text.
 
@@ -34,4 +34,4 @@ A cancellation during the manifest read or the secret read is not a diagnostic. 
 - Invocation failures do not read the manifest, so they cannot echo its contents.
 - Rejection, secret, and start lines are copied from the existing outcome messages. Those outcomes already omit values and platform text.
 - The composer does not pass a secret value to the error writer, to an exception message, or to a file.
-- The child may print a value itself. That stream is the child's. Solo Vault does not add a copy.
+- The child may print a value itself. That stream is the child's. Solo Dev Vault does not add a copy.

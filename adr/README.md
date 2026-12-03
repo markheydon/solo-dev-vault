@@ -35,8 +35,8 @@ Approved binding decisions use **Accepted**. Amend with an inline status note (s
 
 | ADR | Title | Status | Agent note |
 | --- | --- | --- | --- |
-| [adr-0001-repository-manifest.md](adr-0001-repository-manifest.md) | In-process repository manifest parser | Accepted | Binding - public `SoloVault.Manifest` API, no Azure in R1 |
-| [adr-0002-read-required-secrets.md](adr-0002-read-required-secrets.md) | Read required secrets (R2) | Accepted | Binding - public `SoloVault.Secrets`, `AzureCliCredential`, two Azure packages |
-| [adr-0003-child-process-host.md](adr-0003-child-process-host.md) | Child process host (R3) | Accepted | Binding - public `SoloVault.ChildProcess`, direct `Process` start, no shell |
-| [adr-0004-sv-run.md](adr-0004-sv-run.md) | sv run command (R4) | Accepted | Binding - `SoloVault.Cli` host, `SoloVault.Run.RunCommand` composer |
+| [adr-0001-repository-manifest.md](adr-0001-repository-manifest.md) | In-process repository manifest parser | Accepted | Binding - public `SoloDevVault.Manifest` API, no Azure in R1 |
+| [adr-0002-read-required-secrets.md](adr-0002-read-required-secrets.md) | Read required secrets (R2) | Accepted | Binding - public `SoloDevVault.Secrets`, `AzureCliCredential`, two Azure packages |
+| [adr-0003-child-process-host.md](adr-0003-child-process-host.md) | Child process host (R3) | Accepted | Binding - public `SoloDevVault.ChildProcess`, direct `Process` start, no shell |
+| [adr-0004-sv-run.md](adr-0004-sv-run.md) | sv run command (R4) | Accepted | Binding - `SoloDevVault.Cli` host, `SoloDevVault.Run.RunCommand` composer |
 | [adr-0005-install-sv.md](adr-0005-install-sv.md) | Install `sv` (R5) | Accepted | Binding - user-local install, `SvEntry`, release assets, install scripts |

@@ -12,7 +12,7 @@ Validation for [contracts/command.md](contracts/command.md). The default command
 Invoke the command as:
 
 ```bash
-dotnet run --project src/SoloVault.Cli --no-build -- run <program> [arguments...]
+dotnet run --project src/SoloDevVault.Cli --no-build -- run <program> [arguments...]
 ```
 
 Build first with the Release configuration used below. Installing `sv` on a fresh machine is slice R5 and is not part of this quickstart.
@@ -22,7 +22,7 @@ Build first with the Release configuration used below. Installing `sv` on a fres
 Run the suite:
 
 ```bash
-dotnet test SoloVault.slnx -c Release
+dotnet test SoloDevVault.slnx -c Release
 ```
 
 The `sv run` tests must pass with no network. They cover:
@@ -35,10 +35,10 @@ The `sv run` tests must pass with no network. They cover:
 6. A substitute gateway that fails the first mapped secret returns 1 with that reader's message only. No child starts. No secret value appears in the message or the parent environment.
 7. The same substitute pattern covers each required secret-read diagnostic kind offline (not signed in, not allowed, no current value, vault could not be reached, and secret could not be read for ambiguous cases). Each returns 1, writes the reader's fixed sentence, and starts no child.
 8. When the substitute returns the first mapped value and fails the second name in manifest order, no child starts, exit code is 1, and text from the successful read is absent from the parent environment and from stderr.
-9. A substitute gateway that returns two values, including an empty value and one value shared by two environment names, starts `/bin/sh`. The child exits 0 only when it sees those values, and exits 3 when the script asks for 3. Solo Vault writes nothing. The parent environment and working directory are unchanged.
+9. A substitute gateway that returns two values, including an empty value and one value shared by two environment names, starts `/bin/sh`. The child exits 0 only when it sees those values, and exits 3 when the script asks for 3. Solo Dev Vault writes nothing. The parent environment and working directory are unchanged.
 10. A program name that cannot be started, after a successful substitute read, prints the host start sentence, returns 1, and does not include a sentinel value.
 11. The composer sources do not call `SetEnvironmentVariable`, `Kill`, `CancelKeyPress`, or `DefaultAzureCredential`, and do not catch `Exception` to print `Exception.Message`. `Program.cs` uses only the public `RequiredSecretReader` constructor.
-12. `docs/reference/sv-run.md` states the short-lived exposure required by the spec: values live only in the program environment, inspection can read them, this is not secure or invisible storage, the shell is unchanged, and Solo Vault does not keep the values afterwards.
+12. `docs/reference/sv-run.md` states the short-lived exposure required by the spec: values live only in the program environment, inspection can read them, this is not secure or invisible storage, the shell is unchanged, and Solo Dev Vault does not keep the values afterwards.
 
 Tests that change the current directory or the process environment sit in one collection that does not run in parallel.
 
@@ -50,7 +50,7 @@ This check is not part of `dotnet test`. It needs `az login` and a vault the sig
 
 1. In a temporary directory, write the canonical `solo-vault.json` from the spec, using a vault and secret names that already exist for that developer.
 2. Run `sv run` with a program that exits 0 only when the two mapped variables hold the current values, and that prints nothing.
-3. Confirm the process exit code is 0, Solo Vault wrote nothing, the typed command contains neither value, and the shell environment is unchanged.
+3. Confirm the process exit code is 0, Solo Dev Vault wrote nothing, the typed command contains neither value, and the shell environment is unchanged.
 4. Repeat with a program that exits 3 and confirm the shell receives 3.
 5. Repeat with no sign-in, with a secret name that has no current value, and with a vault name that cannot be reached. Confirm exit code 1, no child, and an error line that names the vault and, where the read contract allows it, the secret. Confirm the line does not contain a value.
 6. Read `docs/reference/sv-run.md` and confirm the exposure statement without a second explanation.

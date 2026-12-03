@@ -2,7 +2,7 @@
 
 In-process API for [data-model.md](../data-model.md). There is no CLI and no HTTP surface in this slice.
 
-Namespace: `SoloVault.ChildProcess`. Assembly: `SoloVault`.
+Namespace: `SoloDevVault.ChildProcess`. Assembly: `SoloDevVault`.
 
 ## Types
 
@@ -53,7 +53,7 @@ RunAsync(program, arguments, environment) -> Task<ChildRunOutcome>
 
 `ChildProcessHost` has a public constructor with no arguments. That constructor uses `System.Diagnostics.Process` as described in [research.md](../research.md).
 
-An internal start-info builder is visible to `SoloVault.Tests` through the existing `InternalsVisibleTo`. It is not a public type. Production callers use `RunAsync` only.
+An internal start-info builder is visible to `SoloDevVault.Tests` through the existing `InternalsVisibleTo`. It is not a public type. Production callers use `RunAsync` only.
 
 ## Errors the API does not use for a rejected request or a failed start
 

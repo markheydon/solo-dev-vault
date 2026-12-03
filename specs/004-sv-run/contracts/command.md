@@ -6,15 +6,15 @@ Command contract for [data-model.md](../data-model.md). Diagnostics are [diagnos
 
 | Item | Value |
 | --- | --- |
-| Project | `src/SoloVault.Cli` |
+| Project | `src/SoloDevVault.Cli` |
 | Assembly name | `sv` |
-| Arguments | The words after the executable. `dotnet run --project src/SoloVault.Cli -- run …` passes `run` and the following words. |
+| Arguments | The words after the executable. `dotnet run --project src/SoloDevVault.Cli -- run …` passes `run` and the following words. |
 
 `Main` constructs `RepositoryManifestReader`, `RequiredSecretReader`, and `ChildProcessHost` with their public constructors, calls `RunCommand.ExecuteAsync`, and returns that integer. It does not catch exceptions. It does not register a cancel-key handler. It passes no cancellation token.
 
 ## Composer
 
-Namespace: `SoloVault.Run`. Assembly: `SoloVault`.
+Namespace: `SoloDevVault.Run`. Assembly: `SoloDevVault`.
 
 ```text
 ExecuteAsync(arguments, error, cancellationToken) -> Task<int>
@@ -55,10 +55,10 @@ There is no timeout. Elapsing 30 seconds is not a failure.
 | Completed outcome | Process exit code | Error stream |
 | --- | --- | --- |
 | Unknown command, missing program, options, missing manifest, rejected manifest, failed secret read, or child start failure | 1 | One diagnostic line |
-| Child started and the machine reports status N, including 0 and 1 | N | Empty of Solo Vault text |
+| Child started and the machine reports status N, including 0 and 1 | N | Empty of Solo Dev Vault text |
 
 An interrupt while the vault is still being contacted is not a row in this table. The process ends with the status the machine reports for that interrupt, and the program does not start.
 
 ## Streams
 
-When the developer's input, output, and error are a terminal, the child uses that terminal. When they are pipes, the child uses those pipes. The host leaves redirects unset. Solo Vault text is written only with the error writer, and only when the program does not start.
+When the developer's input, output, and error are a terminal, the child uses that terminal. When they are pipes, the child uses those pipes. The host leaves redirects unset. Solo Dev Vault text is written only with the error writer, and only when the program does not start.

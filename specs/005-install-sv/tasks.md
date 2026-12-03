@@ -31,7 +31,7 @@ Single repository: `src/`, `tests/`, `scripts/`, `docs/`, `adr/`, `.github/workf
 
 - [X] T001 Add accepted ADR for release layout and user-local install in `adr/adr-0005-install-sv.md`
 - [X] T002 Amend `adr/adr-0004-sv-run.md` with a line that executable dispatch for `--version`, bare invocation, and unknown commands is ADR-0005; update `adr/README.md` index
-- [X] T003 [P] Set assembly informational version `1.0.0+source` for local builds in `src/SoloVault.Cli/SoloVault.Cli.csproj` per `data-model.md` **Release identity** (`sv 1.0.0+source`)
+- [X] T003 [P] Set assembly informational version `1.0.0+source` for local builds in `src/SoloDevVault.Cli/SoloDevVault.Cli.csproj` per `data-model.md` **Release identity** (`sv 1.0.0+source`)
 - [X] T004 [P] Document finished-release asset names and `SHA256SUMS` layout in `plan/RELEASE.md` and cross-link R5 in `VERSIONING.md`
 
 ---
@@ -42,8 +42,8 @@ Single repository: `src/`, `tests/`, `scripts/`, `docs/`, `adr/`, `.github/workf
 
 **⚠️ CRITICAL**: User story work that depends on a real GitHub download still needs T007; fixture-based tests can proceed after T008–T011.
 
-- [X] T005 Implement `SoloVault.Run.SvEntry` in `src/SoloVault/Run/SvEntry.cs` per `contracts/command.md` (bare hint, `--version`, unknown refusal, then `run` delegate only)
-- [X] T006 Refactor `src/SoloVault.Cli/Program.cs` to read informational version, call `SvEntry`, and construct `RunCommand` with Azure types only when the first word is `run` (per [plan.md](plan.md) implementation notes)
+- [X] T005 Implement `SoloDevVault.Run.SvEntry` in `src/SoloDevVault/Run/SvEntry.cs` per `contracts/command.md` (bare hint, `--version`, unknown refusal, then `run` delegate only)
+- [X] T006 Refactor `src/SoloDevVault.Cli/Program.cs` to read informational version, call `SvEntry`, and construct `RunCommand` with Azure types only when the first word is `run` (per [plan.md](plan.md) implementation notes)
 - [X] T007 Extend `.github/workflows/release.yml` to `dotnet publish` four RIDs, rename hosts to contract asset names, emit `SHA256SUMS`, and upload to the tag release per `contracts/release-assets.md` and `data-model.md` **Release asset**
 - [X] T008 [P] Implement `scripts/install-sv.sh` per `contracts/install.md` including fixture variables `SV_INSTALL_FIXTURE`, `SV_INSTALL_HOME`, and `SV_INSTALL_RID`; honour `data-model.md` **Installed command**, **Install receipt** (`product`, `binary`), and **Current release** ordering
 - [X] T009 [P] Implement `scripts/uninstall-sv.sh` per `contracts/install.md` removal order (rename commit point, fixed destinations only)
@@ -62,9 +62,9 @@ Single repository: `src/`, `tests/`, `scripts/`, `docs/`, `adr/`, `.github/workf
 
 ### Implementation for User Story 1
 
-- [X] T012 [P] [US1] Add `tests/SoloVault.Tests/Run/SvEntryTests.cs` covering `contracts/command.md` dispatch rows (no words, `--version`, unknown words, `run` delegates) per `quickstart.md` items 1–4
+- [X] T012 [P] [US1] Add `tests/SoloDevVault.Tests/Run/SvEntryTests.cs` covering `contracts/command.md` dispatch rows (no words, `--version`, unknown words, `run` delegates) per `quickstart.md` items 1–4
 - [X] T013 [US1] Add `docs/how-to/install-sv.md` with Windows PowerShell and Linux bash published steps (save script, run local file, new-terminal note) per `contracts/install.md` **Published steps**; state that default CI runs bash install fixtures only and that Windows script parity is validated via T031 and adoptor docs until optional Windows automation exists (SC-004)
-- [X] T014 [US1] Update `docs/tutorial/getting-started.md` to include per-environment install steps, then clone, `az login`, and `sv run`; must not tell adopters to clone Solo Vault to obtain `sv` (FR-012, SC-003 trace for the post-install epic)
+- [X] T014 [US1] Update `docs/tutorial/getting-started.md` to include per-environment install steps, then clone, `az login`, and `sv run`; must not tell adopters to clone Solo Dev Vault to obtain `sv` (FR-012, SC-003 trace for the post-install epic)
 - [X] T015 [US1] Update `docs/reference/sv-run.md` so executable-level rows (`--version`, bare invocation, unknown commands) match `SvEntry` and `contracts/command.md` instead of R4 composer-only text
 
 **Checkpoint**: Docs describe install; default tests prove entry dispatch; adopters can follow getting started after first finished release exists.
@@ -79,7 +79,7 @@ Single repository: `src/`, `tests/`, `scripts/`, `docs/`, `adr/`, `.github/workf
 
 ### Implementation for User Story 2
 
-- [X] T016 [P] [US2] Add `tests/SoloVault.Tests/Run/InstallScriptTests.cs` with bash fixtures under `tests/SoloVault.Tests/Run/Fixtures/install/` (skip when `bash` absent) per `quickstart.md` items 6–11 and 15, including Linux missing `$HOME/.local/bin` on `PATH` (`sv cannot be started by name.`), PATH precedence, and `The name sv is already taken.` for `contracts/install.md` install steps 2 and 4–5 (FR-002, FR-009)
+- [X] T016 [P] [US2] Add `tests/SoloDevVault.Tests/Run/InstallScriptTests.cs` with bash fixtures under `tests/SoloDevVault.Tests/Run/Fixtures/install/` (skip when `bash` absent) per `quickstart.md` items 6–11 and 15, including Linux missing `$HOME/.local/bin` on `PATH` (`sv cannot be started by name.`), PATH precedence, and `The name sv is already taken.` for `contracts/install.md` install steps 2 and 4–5 (FR-002, FR-009)
 - [X] T017 [US2] Extend `InstallScriptTests.cs` for checksum failure leaving an existing good `sv` byte-for-byte and message `The release cannot be obtained. The checksum check failed.` per `contracts/install.md`
 - [X] T018 [US2] Extend `InstallScriptTests.cs` to assert install transcripts never contain a sentinel vault or secret name and never write under a sample application directory fixture
 - [X] T019 [P] [US2] Extend `SvEntryTests.cs` so `sv --version` with identity `1.0.0+source` output line contains no vault or secret name (`quickstart.md` item 5)
@@ -128,7 +128,7 @@ Single repository: `src/`, `tests/`, `scripts/`, `docs/`, `adr/`, `.github/workf
 **Purpose**: Contributor path, release docs, and repository quality gates.
 
 - [X] T029 [P] Confirm contributor source-run steps in `CONTRIBUTING.md` remain contributor-only and are labelled accordingly (FR-012)
-- [X] T030 Run `bash scripts/verify-no-em-dash.sh`, `dotnet format SoloVault.slnx --verify-no-changes`, `dotnet build SoloVault.slnx -c Release -warnaserror`, and `dotnet test SoloVault.slnx -c Release --no-build` per `quickstart.md` default checks
+- [X] T030 Run `bash scripts/verify-no-em-dash.sh`, `dotnet format SoloDevVault.slnx --verify-no-changes`, `dotnet build SoloDevVault.slnx -c Release -warnaserror`, and `dotnet test SoloDevVault.slnx -c Release --no-build` per `quickstart.md` default checks
 - [X] T031 [P] Walk through `specs/005-install-sv/quickstart.md` optional live install checklist manually when a finished release exists, including SC-003 (clone, `az login`, `sv run` after install) and SC-004 Windows paths where available; record gaps in `specs/005-install-sv/quickstart.md` only if steps diverge from scripts
 
 ---
@@ -226,4 +226,4 @@ Task: T027 Removal documentation
 - Do not add NuGet packages, `dotnet tool`, winget, or Dev Container features that install `sv` ([plan.md](plan.md)).
 - PowerShell scripts implement the same contract as bash; default CI does not execute them ([research.md](research.md)).
 - Public messages and docs: UK English; no em dash ([plan.md](plan.md) constraints).
-- Receipt fields: only `product=solo-vault` and `binary=<absolute path>` per `data-model.md` **Install receipt**.
+- Receipt fields: only `product=solo-dev-vault` and `binary=<absolute path>` per `data-model.md` **Install receipt**.

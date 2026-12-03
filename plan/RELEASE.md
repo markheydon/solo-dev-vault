@@ -27,6 +27,10 @@ Each finished tag (`vMAJOR.MINOR.PATCH` without a hyphenated prerelease suffix) 
 
 Adopters install with the scripts and steps in [docs/how-to/install-sv.md](../docs/how-to/install-sv.md). The install script is fetched from the `main` branch URL in that guide; it downloads binaries from `releases/latest`. If a release changes the install contract, ship the script and documentation together in the tagged tree that receives the Pages deploy for that tag.
 
+## `v1.0.1` (install paths)
+
+Tag when install support paths, receipts, and migration from `v1.0.0` folders ship on `main` (see [ADR-0005](../adr/adr-0005-install-sv.md) **IMP-004**). Release notes: support directories are `solo-dev-vault` / `SoloDevVault`; repeat install upgrades in place and migrates legacy receipts automatically.
+
 ## After `v1.0.0`
 
-Epic **E1** is complete. Use installed `sv` on real projects before starting Epic **E2** slice work. Raise bugs from the field with [`.github/ISSUE_TEMPLATE/bug_report.yml`](../.github/ISSUE_TEMPLATE/bug_report.yml). Planned E2 stories live on [milestone 2](https://github.com/markheydon/solo-vault/milestone/2) (see [ROADMAP.md](../ROADMAP.md)).
+Epic **E1** is complete. Use installed `sv` on real projects before starting Epic **E2** slice work. Raise bugs from the field with [`.github/ISSUE_TEMPLATE/bug_report.yml`](../.github/ISSUE_TEMPLATE/bug_report.yml). Planned E2 stories live on [milestone 2](https://github.com/markheydon/solo-dev-vault/milestone/2) (see [ROADMAP.md](../ROADMAP.md)).

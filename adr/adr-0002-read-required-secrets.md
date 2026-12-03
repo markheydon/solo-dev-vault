@@ -2,7 +2,7 @@
 title: "ADR-0002: Read required secrets (R2)"
 status: "Accepted"
 date: "2026-12-02"
-authors: "Solo Vault maintainers"
+authors: "Solo Dev Vault maintainers"
 tags: ["architecture", "secrets", "azure", "r2"]
 ---
 
@@ -16,12 +16,12 @@ Slice R2 must read the current value of each secret the caller names in one vaul
 
 ## Decision
 
-- Implement the reader in the existing `SoloVault` project under public namespace `SoloVault.Secrets`.
+- Implement the reader in the existing `SoloDevVault` project under public namespace `SoloDevVault.Secrets`.
 - Expose `RequiredSecretReader.ReadAsync` returning `SecretReadOutcome` (`Succeeded` with `CurrentSecretValue` entries or `Failed` with `SecretReadFailure`). Do not throw for name or vault failures.
 - Reuse internal `ManifestNameValidator` for vault and secret name checks before any sign-in or network call.
 - Use `Azure.Identity.AzureCliCredential` only. Do not use `DefaultAzureCredential`, managed identity, or client-secret credentials.
 - Call `SecretClient.GetSecretAsync` with a null version only. Pin `Azure.Identity` 1.21.0 and `Azure.Security.KeyVault.Secrets` 4.12.0 in central package management.
-- Hide the Azure boundary behind internal `IRequiredSecretGateway`. Grant `InternalsVisibleTo` for `SoloVault.Tests` and `DynamicProxyGenAssembly2` so NSubstitute can substitute the gateway.
+- Hide the Azure boundary behind internal `IRequiredSecretGateway`. Grant `InternalsVisibleTo` for `SoloDevVault.Tests` and `DynamicProxyGenAssembly2` so NSubstitute can substitute the gateway.
 - Classify platform signals with fixed kinds and messages defined in the feature diagnostics contract.
 
 ## Consequences
@@ -49,14 +49,14 @@ Slice R2 must read the current value of each secret the caller names in one vaul
 - **ALT-003**: **Description**: Invoke the Azure CLI to print secret JSON.
 - **ALT-004**: **Rejection Reason**: CLI stdout is a leak path for secret values.
 
-### Separate `SoloVault.Azure` project
+### Separate `SoloDevVault.Azure` project
 
 - **ALT-005**: **Description**: Isolate Azure SDK types in another assembly.
 - **ALT-006**: **Rejection Reason**: No second host exists yet; one project matches plan and ADR-0001 precedent.
 
 ## Implementation Notes
 
-- **IMP-001**: Production types live under `src/SoloVault/Secrets/`; tests under `tests/SoloVault.Tests/Secrets/`.
+- **IMP-001**: Production types live under `src/SoloDevVault/Secrets/`; tests under `tests/SoloDevVault.Tests/Secrets/`.
 - **IMP-002**: `CurrentSecretValue.ToString()` returns the fixed label `CurrentSecretValue` only.
 - **IMP-003**: Merge gates are Release build with warnings as errors and full `dotnet test`.
 

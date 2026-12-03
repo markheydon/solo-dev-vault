@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>SoloDevVault.Cli</RootNamespace>
+    <AssemblyName>sv</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <InformationalVersion>1.0.0+source</InformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SoloDevVault\SoloDevVault.csproj" />
+  </ItemGroup>
+
+</Project>

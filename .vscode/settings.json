@@ -24,7 +24,7 @@
         "**/obj/**": true,
         "**/.vs/**": true
     },
-    "dotnet.defaultSolution": "SoloVault.slnx",
+    "dotnet.defaultSolution": "SoloDevVault.slnx",
     "dotnet.formatting.organizeImportsOnFormat": true,
     "editor.formatOnSave": true,
     "[csharp]": {

@@ -6,9 +6,9 @@ nav_order: 1
 
 # Repository manifest
 
-Repositories that use Solo Vault commit **non-secret** configuration at the repository root in a file named `solo-vault.json`. The file names one Azure Key Vault and maps environment variable names to Key Vault **secret names**. Secret **values** never belong in git.
+Repositories that use Solo Dev Vault commit **non-secret** configuration at the repository root in a file named `solo-vault.json`. The file names one Azure Key Vault and maps environment variable names to Key Vault **secret names**. Secret **values** never belong in git.
 
-**Status:** Normative. The shape matches [specs/001-repository-manifest/spec.md](https://github.com/markheydon/solo-vault/blob/main/specs/001-repository-manifest/spec.md).
+**Status:** Normative. The shape matches [specs/001-repository-manifest/spec.md](https://github.com/markheydon/solo-dev-vault/blob/main/specs/001-repository-manifest/spec.md).
 
 ## File identity
 
@@ -56,10 +56,10 @@ Two environment variable names that differ only by ASCII letter case are rejecte
 
 ## Library behaviour
 
-The `SoloVault.Manifest` namespace provides `RepositoryManifestReader` to parse bytes or read the root file. Rule failures return `ManifestOutcome.Rejected` with a fixed diagnostic; they do not throw. Checking a manifest does not contact Azure or read secret values.
+The `SoloDevVault.Manifest` namespace provides `RepositoryManifestReader` to parse bytes or read the root file. Rule failures return `ManifestOutcome.Rejected` with a fixed diagnostic; they do not throw. Checking a manifest does not contact Azure or read secret values.
 
 ## Related reading
 
 - [Required secret reader](required-secrets.md) - reads named secrets after manifest naming
 - [Product model](../explanation/product.md) - principles and `sv run` workflow
-- [ADR-0001: In-process repository manifest parser](https://github.com/markheydon/solo-vault/blob/main/adr/adr-0001-repository-manifest.md) - library design
+- [ADR-0001: In-process repository manifest parser](https://github.com/markheydon/solo-dev-vault/blob/main/adr/adr-0001-repository-manifest.md) - library design

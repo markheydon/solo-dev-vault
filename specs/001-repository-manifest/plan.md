@@ -10,7 +10,7 @@
 
 Slice R1 accepts or rejects a committed `solo-vault.json` at a repository root. The file names one Azure Key Vault and maps environment variable names to Key Vault secret names. It never holds secret values, and checking it never contacts Azure.
 
-Implement that contract in the existing `SoloVault` class library. Read at most the root file `solo-vault.json`. A missing file is absence, not a failure. Supplied content is checked for size, UTF-8, a single JSON object, the two allowed properties, and the naming rules in the spec. Rejections return a fixed diagnostic that states the rule and the location, and that diagnostic does not contain the rejected text. An accepted result preserves the vault name and the mappings as written, in file order.
+Implement that contract in the existing `SoloDevVault` class library. Read at most the root file `solo-vault.json`. A missing file is absence, not a failure. Supplied content is checked for size, UTF-8, a single JSON object, the two allowed properties, and the naming rules in the spec. Rejections return a fixed diagnostic that states the rule and the location, and that diagnostic does not contain the rejected text. An accepted result preserves the vault name and the mappings as written, in file order.
 
 ## Technical Context
 
@@ -72,7 +72,7 @@ specs/001-repository-manifest/
 ### Source Code (repository root)
 
 ```text
-src/SoloVault/
+src/SoloDevVault/
 ├── Manifest/
 │   ├── EnvironmentMapping.cs
 │   ├── RepositoryManifest.cs
@@ -85,9 +85,9 @@ src/SoloVault/
 │   ├── RepositoryManifestReader.cs
 │   ├── ManifestJsonParser.cs (internal)
 │   └── ManifestDiagnosticFactory.cs (internal)
-└── SoloVault.csproj
+└── SoloDevVault.csproj
 
-tests/SoloVault.Tests/
+tests/SoloDevVault.Tests/
 └── Manifest/
     ├── RepositoryManifestReaderTests.cs
     ├── RepositoryManifestReaderRejectionTests.cs
@@ -98,7 +98,7 @@ adr/adr-0001-repository-manifest.md
 docs/reference/repository-manifest.md
 ```
 
-**Structure Decision**: Keep the scaffold project `src/SoloVault` and the existing test project. Add a `Manifest` folder for the reader, the accepted model, and the diagnostic. Split tests by concern (accept, file rejection, `ReadAsync`, shape/case) so MTP filters stay clear; see `tasks.md`. Do not add a CLI project, a Core/Azure split, or an interface with one implementation. Remove `Placeholder` and its test once a real public type exists. With the implementing change, add `adr/adr-0001-repository-manifest.md` (Accepted) describing this in-process parser and the absence of an Azure dependency, and update the ADR index. Update `docs/reference/repository-manifest.md` so the published reference matches the spec instead of the earlier "schema TBD" illustration. `docs/index.md` and `docs/reference/index.md` should drop the "schema TBD" wording in the same change.
+**Structure Decision**: Keep the scaffold project `src/SoloDevVault` and the existing test project. Add a `Manifest` folder for the reader, the accepted model, and the diagnostic. Split tests by concern (accept, file rejection, `ReadAsync`, shape/case) so MTP filters stay clear; see `tasks.md`. Do not add a CLI project, a Core/Azure split, or an interface with one implementation. Remove `Placeholder` and its test once a real public type exists. With the implementing change, add `adr/adr-0001-repository-manifest.md` (Accepted) describing this in-process parser and the absence of an Azure dependency, and update the ADR index. Update `docs/reference/repository-manifest.md` so the published reference matches the spec instead of the earlier "schema TBD" illustration. `docs/index.md` and `docs/reference/index.md` should drop the "schema TBD" wording in the same change.
 
 ## Complexity Tracking
 
@@ -110,5 +110,5 @@ No constitution violations require justification.
 - Validation failures return `ManifestOutcome.Rejected`. They do not throw. `OperationCanceledException` from `ReadAsync` still propagates.
 - Parser exceptions are caught at the reader boundary. Their `Message` is never copied into a diagnostic, log, or rethrown exception.
 - A missing root file is `Absent`. Empty, unreadable, oversized, and non-UTF-8 content is `Rejected`.
-- Tests live in `tests/SoloVault.Tests` and follow `Method_State_Expected`. Assert the vault name, mapping order, rule, location, and that the diagnostic text does not contain a sentinel from the rejected input.
+- Tests live in `tests/SoloDevVault.Tests` and follow `Method_State_Expected`. Assert the vault name, mapping order, rule, location, and that the diagnostic text does not contain a sentinel from the rejected input.
 - Out of scope: `sv` commands, walking parent directories, Azure SDK calls, profiles, tags, and writing secrets anywhere.

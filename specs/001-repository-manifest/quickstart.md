@@ -20,7 +20,7 @@ Validate slice R1 locally. The behaviour under test is specified in [spec.md](sp
 From the repository root, after the slice is implemented:
 
 ```bash
-dotnet test SoloVault.slnx -c Release --filter "FullyQualifiedName~SoloVault.Tests.Manifest"
+dotnet test SoloDevVault.slnx -c Release --filter "FullyQualifiedName~SoloDevVault.Tests.Manifest"
 ```
 
 The filter limits the run to the manifest fixtures. The full Release suite remains the merge gate in `AGENTS.md`. Release build treats warnings as errors.

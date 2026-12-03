@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/SoloDevVault.Cli/SoloDevVault.Cli.csproj" />
+    <Project Path="src/SoloDevVault/SoloDevVault.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SoloDevVault.Tests/SoloDevVault.Tests.csproj" />
+  </Folder>
+</Solution>

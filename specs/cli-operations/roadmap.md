@@ -2,7 +2,7 @@
 
 **Parent roadmap**: [ROADMAP.md](../../ROADMAP.md) · Epic **E2**
 
-Design and implement secondary Solo Vault CLI capabilities after [Epic E1](../sv-run-mvp/roadmap.md) provides a working `sv run` foundation. These commands improve discoverability and occasional human access; they must not become the default way developers run applications day to day.
+Design and implement secondary Solo Dev Vault CLI capabilities after [Epic E1](../sv-run-mvp/roadmap.md) provides a working `sv run` foundation. These commands improve discoverability and occasional human access; they must not become the default way developers run applications day to day.
 
 **Status legend**: planned · in-progress · done
 
@@ -65,8 +65,8 @@ Complete E1 slice dependencies in each row's `Depends on` column before specifyi
 | R8 | `sv set` | Create or update a secret without value in argv or shell history | In: data-plane write as the signed-in user. Deferred: rotation, RBAC provisioning | R2 | planned | - |
 | R9 | `sv sync` | Optionally populate .NET user-secrets from Key Vault | In: persistent local copy (secondary to `sv run`). Deferred: non-.NET secret stores | R1, R2 | planned | - |
 | R10 | `sv env` | Optional export into current shell (e.g. `eval "$(sv env)"`) | In: credentials remain in shell; not preferred workflow. Deferred: recommending as default | R1, R2 | planned | - |
-| R11 | Vault discovery | List Key Vaults visible to current identity (e.g. via resource tags such as SoloVault markers - tag names TBD) | In: control plane discovery; no secret values. Deferred: creating vaults, applying tags, UI | R2 | planned | - |
-| R12 | `sv doctor` | Readiness check: auth, manifest, vault access, secret existence per mapping; no values | In: distinguish Solo Vault vs auth vs RBAC vs missing secret. Deferred: fixing issues automatically | R1, R2 | planned | - |
+| R11 | Vault discovery | List Key Vaults visible to current identity (e.g. via resource tags such as SoloDevVault markers - tag names TBD) | In: control plane discovery; no secret values. Deferred: creating vaults, applying tags, UI | R2 | planned | - |
+| R12 | `sv doctor` | Readiness check: auth, manifest, vault access, secret existence per mapping; no values | In: distinguish Solo Dev Vault vs auth vs RBAC vs missing secret. Deferred: fixing issues automatically | R1, R2 | planned | - |
 | R13 | `sv init` | Interactive creation of a safe non-secret repository manifest | In: prompt for vault, env var names, Key Vault secret names; never prompt for values. Deferred: vault pick from R11 | R1 | planned | - |
 | R14 | Profiles | Select environment context (e.g. `sv run --profile sandbox dotnet run`) | In: ordinary labels (`sandbox`, `development`, `test`); not a privileged `production` keyword. Deferred: schema for multi-profile manifest (see R1) | R1, R4 | planned | - |
 
@@ -102,8 +102,8 @@ Key Vault secret:
 
 ## Azure architecture note
 
-Users may maintain separate vaults per environment. Slice **R14** is the roadmap mechanism for selecting which vault/profile to use (for example `sv run --profile sandbox`). Profile names are not a security boundary: developers should not automatically receive production access because they can run Solo Vault. **Azure RBAC** remains authoritative. Secret values remain in Key Vault; these CLI commands are interfaces over Azure, not another store.
+Users may maintain separate vaults per environment. Slice **R14** is the roadmap mechanism for selecting which vault/profile to use (for example `sv run --profile sandbox`). Profile names are not a security boundary: developers should not automatically receive production access because they can run Solo Dev Vault. **Azure RBAC** remains authoritative. Secret values remain in Key Vault; these CLI commands are interfaces over Azure, not another store.
 
 ## Explicit deferrals
 
-Do not fold into E2 without a new roadmap entry: Blazor UI, secret sharing, automatic rotation, multi-cloud backends, cloud-hosted Solo Vault API, or elaborate provisioning. See [../../ROADMAP.md#outside-this-roadmap](../../ROADMAP.md#outside-this-roadmap).
+Do not fold into E2 without a new roadmap entry: Blazor UI, secret sharing, automatic rotation, multi-cloud backends, cloud-hosted Solo Dev Vault API, or elaborate provisioning. See [../../ROADMAP.md#outside-this-roadmap](../../ROADMAP.md#outside-this-roadmap).

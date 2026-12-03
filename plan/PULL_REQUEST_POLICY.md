@@ -18,7 +18,7 @@ Examples:
 
 ```text
 [Story] Implement repository manifest parsing (R1) (#1)
-[Documentation] Align CONTRIBUTING with Solo Vault workflow (#2)
+[Documentation] Align CONTRIBUTING with Solo Dev Vault workflow (#2)
 ```
 
 Do not use Conventional Commits prefixes (`feat:`, `fix:`) or raw label names in titles.
@@ -81,4 +81,4 @@ gh pr edit --milestone "E1: sv run (MVP)"
 3. Template completed.
 4. Labels applied (`type/*`, `priority/*`, `status/in-review`).
 5. Milestone set when the change maps to epic E1 or E2.
-6. `bash scripts/verify-no-em-dash.sh`, `dotnet format` / build / test pass for `SoloVault.slnx` (Release).
+6. `bash scripts/verify-no-em-dash.sh`, `dotnet format` / build / test pass for `SoloDevVault.slnx` (Release).

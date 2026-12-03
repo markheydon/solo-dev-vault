@@ -2,7 +2,7 @@
 title: "ADR-0004: sv run command (R4)"
 status: "Accepted"
 date: "2026-12-02"
-authors: "Solo Vault maintainers"
+authors: "Solo Dev Vault maintainers"
 tags: ["architecture", "cli", "r4"]
 ---
 
@@ -12,14 +12,14 @@ tags: ["architecture", "cli", "r4"]
 
 ## Context
 
-Slice R4 must expose `sv run` as the workflow that joins an accepted `solo-vault.json` in the current directory, a required-secret read with the developer's Azure CLI sign-in, and a child process start with mapped environment assignments. The parent shell must stay unchanged. Secret values must not appear in Solo Vault diagnostics. When the program starts, the process exit code is the program's status; when it does not start, the exit code is 1.
+Slice R4 must expose `sv run` as the workflow that joins an accepted `solo-vault.json` in the current directory, a required-secret read with the developer's Azure CLI sign-in, and a child process start with mapped environment assignments. The parent shell must stay unchanged. Secret values must not appear in Solo Dev Vault diagnostics. When the program starts, the process exit code is the program's status; when it does not start, the exit code is 1.
 
 ADR-0001 deferred a console host boundary until this slice. The class library already holds R1, R2, and R3.
 
 ## Decision
 
-- Add `src/SoloVault.Cli` with assembly name `sv`, referencing the existing `SoloVault` class library.
-- Add `SoloVault.Run.RunCommand` in the library as the sole composer for `sv run`.
+- Add `src/SoloDevVault.Cli` with assembly name `sv`, referencing the existing `SoloDevVault` class library.
+- Add `SoloDevVault.Run.RunCommand` in the library as the sole composer for `sv run`.
 - `Program.cs` constructs `RepositoryManifestReader`, `RequiredSecretReader`, and `ChildProcessHost` with public constructors only, calls `RunCommand.ExecuteAsync` with `Console.Error`, and returns the integer without catching exceptions or registering cancel-key handlers.
 - Invocation, manifest, secret, and child ordering follow [specs/004-sv-run/contracts/command.md](../specs/004-sv-run/contracts/command.md). Fixed failure sentences introduced by this command live in `RunMessages`; reused sentences come from existing outcome types only.
 - Record the honest short-lived child-environment exposure in `docs/reference/sv-run.md`.
@@ -35,12 +35,12 @@ ADR-0001 deferred a console host boundary until this slice. The class library al
 
 ### Negative
 
-- **NEG-001**: Fresh-machine PATH install remains slice R5; developers use `dotnet run --project src/SoloVault.Cli` until then.
+- **NEG-001**: Fresh-machine PATH install remains slice R5; developers use `dotnet run --project src/SoloDevVault.Cli` until then.
 - **NEG-002**: Only `run` is implemented; other verbs remain deferred.
 
 ## Alternatives Considered
 
-### `Main` inside `SoloVault.csproj`
+### `Main` inside `SoloDevVault.csproj`
 
 - **ALT-001**: **Description**: Ship the executable from the class library project.
 - **ALT-002**: **Rejection Reason**: The product executable name is `sv`, and the test project should not reference an executable host.
@@ -57,5 +57,5 @@ ADR-0001 deferred a console host boundary until this slice. The class library al
 
 ## Implementation Notes
 
-- **IMP-001**: Production types live under `src/SoloVault/Run/` and `src/SoloVault.Cli/`; tests under `tests/SoloVault.Tests/Run/`.
+- **IMP-001**: Production types live under `src/SoloDevVault/Run/` and `src/SoloDevVault.Cli/`; tests under `tests/SoloDevVault.Tests/Run/`.
 - **IMP-002**: `RunCommand` does not call `Environment.SetEnvironmentVariable`, does not catch generic `Exception`, and does not cancel vault reads.
